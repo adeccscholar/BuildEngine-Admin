@@ -1,0 +1,17 @@
+diff --git a/tools/clang/tools/CMakeLists.txt b/tools/clang/tools/CMakeLists.txt
+--- a/tools/clang/tools/CMakeLists.txt
++++ b/tools/clang/tools/CMakeLists.txt
+@@ -26,8 +26,12 @@
+ add_subdirectory(dxcompiler)
+ add_subdirectory(dxclib)
+ add_subdirectory(dxc)
+ add_subdirectory(dxcvalidator)
+-add_subdirectory(dxildll)
++# DXIL's public runtime is owned by the independent managed dxil-validator.
++# Keep the original upstream target for non-BCC64X toolchains.
++if(NOT ADECC_BCC64X_NATIVE_X64)
++  add_subdirectory(dxildll)
++endif()
+ add_subdirectory(dxa)
+ add_subdirectory(dxopt)
+ add_subdirectory(dxl)
