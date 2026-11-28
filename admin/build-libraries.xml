@@ -18632,7 +18632,7 @@
          <argument value="-DCPPWINRT_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="dxc" version="1.9.2609" category="graphics" timestamp="2026-11-28T21:29:59Z">\n      <dependency library="dxil-validator" version="1.9.2609"/>\n      <dependency library="spirv-headers" version="v1.202609.0"/>\n      <dependency library="spirv-tools" version="2026.4"/>
+   <library id="dxc" version="1.9.2609" category="graphics" timestamp="2026-11-28T21:31:26Z">\n      <dependency library="dxil-validator" version="1.9.2609"/>\n      <dependency library="spirv-headers" version="v1.202609.0"/>\n      <dependency library="spirv-tools" version="2026.4"/>
       <metadata artifactType="shared" name="Microsoft DirectX Shader Compiler (DXC)" supplier="Microsoft" homepage="https://github.com/microsoft/DirectXShaderCompiler" description="Full native HLSL LLVM-based compiler, DXIL toolchain and Windows compiler runtime targeted at BCC64X." licenseSignal="yellow"><license name="Upstream License" file="LICENSE.TXT"/></metadata>
       <security><repository url="https://github.com/microsoft/DirectXShaderCompiler.git" ref="v1.9.2609"/></security>
       <source>
@@ -18887,6 +18887,18 @@
             <argument value="-DPATCH_FILE:FILEPATH={Workspace}\.buildengine\patches\bcc64x-managed-dxc-loader.patch"/>
             <argument value="-P"/>
             <argument value="{BuildFileDir}\cmake\packages\ApplyIdempotentSourcePatch.cmake"/>
+         </execute>
+         <!-- Build the native compiler but do not compile a second DXIL
+              validator DLL; dxil-validator owns the public runtime. -->
+         <copy source="{BuildFileDir}\\patches\\dxc\\1.9.2609\\bcc64x-external-dxil-validator.patch"
+            target="{Workspace}\\.buildengine\\patches\\bcc64x-external-dxil-validator.patch"
+            overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="apply-bcc64x-external-dxil-validator" executable="{Tool:cmake}" workingDirectory="{Workspace}" showOutput="false">
+            <argument value="-DGIT_EXECUTABLE:FILEPATH={Tool:git}"/>
+            <argument value="-DSOURCE_ROOT:PATH={Workspace}"/>
+            <argument value="-DPATCH_FILE:FILEPATH={Workspace}\\.buildengine\\patches\\bcc64x-external-dxil-validator.patch"/>
+            <argument value="-P"/>
+            <argument value="{BuildFileDir}\\cmake\\packages\\ApplyIdempotentSourcePatch.cmake"/>
          </execute>
          <execute name="apply-bcc64x-system-spirv-imports" executable="{Tool:cmake}" workingDirectory="{Workspace}" showOutput="false">
             <argument value="-DSOURCE_ROOT:PATH={Workspace}"/>
