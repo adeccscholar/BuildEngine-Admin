@@ -181,13 +181,19 @@ the separate BCC64X-built DXC package also installed a differently hashed
 `dxil.dll`, causing strict PE closure staging to reject the duplicate.
 
 **The active DXC contract now declares `dxil-validator@1.9.2609` as a direct
-dependency.** The normal upstream CTest and CMake installation remain
-enabled. Immediately after each variant's installation, a native CMake
-`-E rm -f` action removes DXC's installed duplicate from the standard
-`bin/dxil.dll` and variant-specific `bin/win64/<configuration>/dxil.dll`
-paths. The original producer output and the upstream tests remain untouched.
-The `dxil-validator` package is the single runtime distributor for the
-`dxil.dll` basename.
+dependency.** The BCC64X-specific source patch
+`bcc64x-external-dxil-validator.patch` guards the upstream
+`add_subdirectory(dxildll)` statement, so DXC no longer builds a redundant
+public `dxil.dll` target. This does not disable its internally linked
+validator functions or the `dxcompiler` target. The producer's other
+upstream tests remain enabled, while any test requiring the removed
+`dxildll` CMake target must be evaluated separately rather than silently
+suppressed. The normal CMake installation remains enabled, with a narrowly
+scoped, idempotent removal of a previously installed `dxil.dll` and its
+associated import libraries to support incremental migration of old
+install roots. No second validator implementation is built for BCC64X.
+The `dxil-validator` package remains the sole public distributor of
+`dxil.dll`.
 
 The DXC Release package consumer smoke checks that no DXC-owned `dxil.dll`
 remains in either runtime layout, that the official Release validator exists
