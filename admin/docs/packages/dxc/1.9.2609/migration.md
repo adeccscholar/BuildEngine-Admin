@@ -164,3 +164,42 @@ DXC is the native HLSL shader compiler and provides DXIL and SPIR-V compilation 
 **Operational boundary:** The operator reported that the developer and Windows Server 2025 integration environments now complete their library work. This is an operator-reported outcome, not a newly executed BCC64X build in this documentation update. Shader compilation, graphics-card selection, measured frame rate and future showcase acceptance remain independent checks. Do not replace the managed C++Builder 13 / BCC64X toolchain, change another library's timestamp or disable upstream tests to obtain a visual result.
 
 [Engineering retrospective](/news/2026-11-28/) · [Library catalog](/manual/libraries.md) · [Showcases](/showcases/)
+
+## DXIL runtime ownership and native-package boundary (28 November 2026)
+
+The original DXC 1.9.2609 upstream build creates two separate shared
+components: `dxcompiler.dll` from the DXC compiler target and `dxil.dll`
+from the `dxildll` validator target. They may be needed during the DXC
+producer build and upstream tests, but this does not authorize two independent
+installed **runtime owners** of the same public DLL name.
+
+The active BuildEngine catalog already installs the official Microsoft DXIL
+validator, from the pinned `dxc_2026_09_29.zip` release, in
+`dxil-validator@1.9.2609`. Mesa OpenGL 26.2.1 explicitly depends on that
+package. The Shader Foundry consumer exposed the contradictory ownership:
+the separate BCC64X-built DXC package also installed a differently hashed
+`dxil.dll`, causing strict PE closure staging to reject the duplicate.
+
+**The active DXC contract now declares `dxil-validator@1.9.2609` as a direct
+dependency.** The normal upstream CTest and CMake installation remain
+enabled. Immediately after each variant's installation, a native CMake
+`-E rm -f` action removes DXC's installed duplicate from the standard
+`bin/dxil.dll` and variant-specific `bin/win64/<configuration>/dxil.dll`
+paths. The original producer output and the upstream tests remain untouched.
+The `dxil-validator` package is the single runtime distributor for the
+`dxil.dll` basename.
+
+The DXC Release package consumer smoke checks that no DXC-owned `dxil.dll`
+remains in either runtime layout, that the official Release validator exists
+under its declared dependency root, and that DXC still provides its own
+`dxcompiler.dll`. The global PE collision detector is not relaxed. A
+duplicate from any other component still fails explicitly, and no additional
+scripts, compiler toolchains, SDK dependencies or alternate DLL selectors
+were introduced.
+
+**[not verified]** The updated installation/removal and smoke contracts have
+not yet passed a new native BCC64X BuildEngine run. The exact official
+validator/compiled compiler runtime compatibility must be established by
+the subsequent Shader Foundry HLSL compilation smoke and managed Mesa
+graphics tests; identical package versions alone are not an ABI proof.
+
