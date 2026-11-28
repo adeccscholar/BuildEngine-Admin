@@ -189,7 +189,7 @@ The 152 versioned `<library>` entries represent **116 unique library IDs**, excl
 | `openal-soft` | `1.25.2` | Windows OpenAL 3D audio engine, native DLL, LGPL-compliant distribution obligations. | — | yellow | [Migration](/package/openal-soft/1.25.2/migration) |
 | `directx-headers` | `1.619.1` | Pinned D3D12 API headers, supporting helper libraries and native BCC64X upstream tests; required by Mesa Gallium D3D12. | googletest@1.18.0 | green | [Migration](/package/directx-headers/1.619.1/migration) |
 | `directxmesh` | `1.7.2` | Native D3D12 mesh processing DLL, adjacency, normals, optimization and meshconvert. | directxmath@3.21, directx-headers@1.619.1 | yellow | [Migration](/package/directxmesh/1.7.2/migration) |
-| `dxc` | `1.9.2609` | Full native HLSL LLVM-based compiler, DXIL toolchain and Windows compiler runtime targeted at BCC64X. | spirv-headers@v1.202609.0, spirv-tools@2026.4 | yellow | [Migration](/package/dxc/1.9.2609/migration) |
+| `dxc` | `1.9.2609` | Full native HLSL LLVM-based compiler and Windows DXC runtime; the independent DXIL validator owns the public `dxil.dll`. | dxil-validator@1.9.2609, spirv-headers@v1.202609.0, spirv-tools@2026.4 | yellow | [Migration](/package/dxc/1.9.2609/migration) |
 | `directxtk12` | `1.6.6` | Native Direct3D 12 rendering utilities, effects, shaders and input support, with managed DXC and DirectX dependencies. | directxmath@3.21, directx-headers@1.619.1, dxc@1.9.2609, spirv-tools@2026.4 | yellow | [Migration](/package/directxtk12/1.6.6/migration) |
 
 ### image (11 versions)
