@@ -1,7 +1,7 @@
 diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
 --- a/test/CMakeLists.txt
 +++ b/test/CMakeLists.txt
-@@ -1,63 +1,45 @@
+@@ -1,63 +1,44 @@
  function(add_kissfft_test_executable NAME)
      add_kissfft_executable(${NAME} ${ARGN})
      target_include_directories(${NAME} PRIVATE ..)
