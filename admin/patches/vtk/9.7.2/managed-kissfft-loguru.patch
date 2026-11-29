@@ -77,7 +77,7 @@ diff --git a/ThirdParty/loguru/CMakeLists.txt b/ThirdParty/loguru/CMakeLists.txt
 +    TARGETS loguru::loguru
 +    STANDARD_INCLUDE_DIRS)
 +
-+configure_file
++configure_file(
    "${CMAKE_CURRENT_SOURCE_DIR}/vtk_loguru.h.in"
    "${CMAKE_CURRENT_BINARY_DIR}/vtk_loguru.h")
  
