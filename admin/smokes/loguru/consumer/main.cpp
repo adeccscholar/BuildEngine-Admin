@@ -1,4 +1,4 @@
-#include <loguru/loguru.hpp>
+#include <loguru.hpp>
 #include <print>
 int main() {
    LOG_F(INFO, "BuildEngine Loguru consumer");
