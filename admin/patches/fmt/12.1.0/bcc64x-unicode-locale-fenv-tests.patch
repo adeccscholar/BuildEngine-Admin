@@ -34,8 +34,9 @@ diff --git a/test/format-test.cc b/test/format-test.cc
 @@ -124,1 +124,1 @@
 -  fexcept_t fe;
 +  auto const fe = fetestexcept(FE_ALL_EXCEPT);
-@@ -125,1 +125,0 @@
+@@ -125,1 +125,1 @@
 -  fegetexceptflag(&fe, FE_ALL_EXCEPT);
++  // The exception mask is read directly by fetestexcept above.
 @@ -210,1 +210,1 @@
 -  auto u = fmt::detail::utf8_to_utf16("лошадка");
 +  auto u = fmt::detail::utf8_to_utf16("\xD0\xBB\xD0\xBE\xD1\x88\xD0\xB0\xD0\xB4\xD0\xBA\xD0\xB0");
