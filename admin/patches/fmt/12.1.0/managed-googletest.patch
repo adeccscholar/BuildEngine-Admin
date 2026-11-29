@@ -6,7 +6,7 @@ diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
 +# BuildEngine: use the already packaged GTest; never build fmt's bundled copy.
 +find_package(GTest CONFIG REQUIRED)
 +add_library(gtest INTERFACE)
-+target_link_libraries(gtest INTERFACE GTest::gtest)
++target_link_libraries(gtest INTERFACE GTest::gmock GTest::gtest)
  
  include(CheckSymbolExists)
  
