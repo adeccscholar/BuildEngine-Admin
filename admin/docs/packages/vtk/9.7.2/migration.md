@@ -282,3 +282,14 @@ VTK 9.7.2's internal-only `vtkkissfft` and `vtkloguru` modules are adapted throu
 The original four bcc64x source patches and existing rendering/SMP settings are retained. Source staging runs `git apply --check` before applying the version-bound adapter. Revision UTC: `2026-11-29T22:20:00Z`.
 
 **Validation status:** Source audit completed, but native BCC64X Release/Debug configure, compile, installed CMake exports, DLL import closure, and consumer/runtime smokes are **[not verified]**. A commit alone must not be treated as a successful integration. In particular, external loguru's VTK logger ABI and shared/double KissFFT header propagation require actual compiler verification.
+
+
+## 29 November 2026 — complete new-package dependency integration
+
+VTK 9.7.2 now declares **all seven independently packaged libraries from 29 November 2026** as BuildEngine dependencies: `jsoncpp@1.9.6`, `verdict@1.4.5`, `scn@4.0.1`, `kissfft@131.1.0`, `fmt@12.1.0`, `pegtl@2.8.3`, and `loguru@2.2.0`. `fast_float@8.3.3` is explicitly declared for deterministic scn package-config discovery. Existing managed OpenGL, oneTBB, and LLVM OpenMP dependencies are retained.
+
+VTK's external toggles are explicitly enabled for `vtkjsoncpp`, `vtkverdict`, `vtkscn`, `vtkfmt`, `vtkpegtl`, `vtkkissfft`, and `vtkloguru`. Their CMake package directories are provided from BuildEngine's exact configuration-specific dependency roots. Broad `VTK_USE_EXTERNAL` remains OFF, avoiding opportunistic system discovery.
+
+The version-bound source adapter `managed-pegtl-target.patch` reconciles VTK's expected `PEGTL::PEGTL` with the actual managed package export `taocpp::pegtl`, by selecting CMake package `pegtl` and the actual exported target. This must be source-checked and validated by a native build. Earlier VTK patches and the KissFFT/loguru adapter are preserved. Revision: `2026-11-29T22:50:00Z`.
+
+Validation remains **[not verified]** for bcc64x Release/Debug builds, external dependency CMake exports, package transitive dependencies, PE DLL closure and consumer smokes. In particular, ensure `JsonCpp_INCLUDE_DIR`, `vtk_jsoncpp.h` forwarding, `fast_float` discovery, and the shared-library ABI match the packaged versions.

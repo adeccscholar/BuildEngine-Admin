@@ -1,0 +1,17 @@
+diff --git a/ThirdParty/pegtl/CMakeLists.txt b/ThirdParty/pegtl/CMakeLists.txt
+--- a/ThirdParty/pegtl/CMakeLists.txt
++++ b/ThirdParty/pegtl/CMakeLists.txt
+@@ -20,9 +20,10 @@
+     VERSION
+       "${pegtl_version}"
+   EXTERNAL
+-    PACKAGE PEGTL
+-    VERSION 2.0.0
+-    TARGETS PEGTL::PEGTL
++    PACKAGE pegtl
++    CONFIG_MODE
++    VERSION 2.0.0
++    TARGETS taocpp::pegtl
+     STANDARD_INCLUDE_DIRS)
+ 
+ configure_file(
