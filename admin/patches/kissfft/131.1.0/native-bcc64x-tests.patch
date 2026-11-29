@@ -1,7 +1,7 @@
 diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
 --- a/test/CMakeLists.txt
 +++ b/test/CMakeLists.txt
-@@ -1,63 +1,51 @@
+@@ -1,63 +1,45 @@
  function(add_kissfft_test_executable NAME)
      add_kissfft_executable(${NAME} ${ARGN})
      target_include_directories(${NAME} PRIVATE ..)
@@ -57,14 +57,15 @@ diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
      endif()
  endif()
  
- find_package(PythonInterp REQUIRED)
- add_test(NAME testkiss.py COMMAND "${PYTHON_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/testkiss.py")
- list(APPEND TESTKISS_PY_ENV "KISSFFT_DATATYPE=${KISSFFT_DATATYPE}")
- list(APPEND TESTKISS_PY_ENV "KISSFFT_OPENMP=${KISSFFT_OPENMP}")
- set_tests_properties(testkiss.py PROPERTIES
-     TIMEOUT 3600
-     ENVIRONMENT "${TESTKISS_PY_ENV}"
-     WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
+-find_package(PythonInterp REQUIRED)
+-add_test(NAME testkiss.py COMMAND "${PYTHON_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/testkiss.py")
+-list(APPEND TESTKISS_PY_ENV "KISSFFT_DATATYPE=${KISSFFT_DATATYPE}")
+-list(APPEND TESTKISS_PY_ENV "KISSFFT_OPENMP=${KISSFFT_OPENMP}")
+-set_tests_properties(testkiss.py PROPERTIES
+-    TIMEOUT 3600
+-    ENVIRONMENT "${TESTKISS_PY_ENV}"
+-    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
++add_kissfft_test_executable(testfftnd test_fftnd.cpp)
 diff --git a/test/test_real.c b/test/test_real.c
 --- a/test/test_real.c
 +++ b/test/test_real.c
@@ -343,3 +344,91 @@ diff --git a/test/testcpp.cc b/test/testcpp.cc
      }
      return 0;
  }
+diff --git a/test/test_fftnd.cpp b/test/test_fftnd.cpp
+new file mode 100644
+--- /dev/null
++++ b/test/test_fftnd.cpp
+@@ -0,0 +1,83 @@
++#include "kiss_fftnd.h"
++#include <array>
++#include <cmath>
++#include <complex>
++#include <cstdlib>
++#include <iostream>
++#include <vector>
++
++template <std::size_t N>
++bool TestDimensions(std::array<int, N> const& arrDimensions)
++{
++   std::size_t uCount = 1;
++   for (int const iDimension : arrDimensions)
++      uCount *= static_cast<std::size_t>(iDimension);
++
++   std::vector<kiss_fft_cpx> vecInput(uCount);
++   std::vector<kiss_fft_cpx> vecOutput(uCount);
++   for (std::size_t uIndex = 0; uIndex < uCount; ++uIndex) {
++      vecInput[uIndex].r = std::sin(static_cast<double>(uIndex + 1));
++      vecInput[uIndex].i = std::cos(static_cast<double>(uIndex * 2 + 1));
++   }
++
++   kiss_fftnd_cfg const aConfig = kiss_fftnd_alloc(
++      arrDimensions.data(), static_cast<int>(N), 0, nullptr, nullptr);
++   if (!aConfig) {
++      std::cerr << "kiss_fftnd_alloc failed\n";
++      return false;
++   }
++
++   kiss_fftnd(aConfig, vecInput.data(), vecOutput.data());
++   std::free(aConfig);
++
++   long double constexpr flTolerance = 1e-8L;
++   long double const flPi = std::acos(-1.0L);
++   for (std::size_t uOutput = 0; uOutput < uCount; ++uOutput) {
++      std::complex<long double> aReference {};
++      for (std::size_t uInput = 0; uInput < uCount; ++uInput) {
++         std::size_t uInputCoord = uInput;
++         std::size_t uOutputCoord = uOutput;
++         long double flPhase = 0.0L;
++         for (std::size_t uAxis = N; uAxis > 0; --uAxis) {
++            int const iDimension = arrDimensions[uAxis - 1];
++            int const iInputCoord = static_cast<int>(uInputCoord % iDimension);
++            int const iOutputCoord = static_cast<int>(uOutputCoord % iDimension);
++            uInputCoord /= iDimension;
++            uOutputCoord /= iDimension;
++            flPhase += static_cast<long double>(iInputCoord) *
++               static_cast<long double>(iOutputCoord) / iDimension;
++         }
++         long double const flAngle = -2.0L * flPi * flPhase;
++         std::complex<long double> const aSample {
++            static_cast<long double>(vecInput[uInput].r),
++            static_cast<long double>(vecInput[uInput].i)
++         };
++         aReference += aSample * std::complex<long double> {
++            std::cos(flAngle), std::sin(flAngle)
++         };
++      }
++
++      std::complex<long double> const aActual {
++         static_cast<long double>(vecOutput[uOutput].r),
++         static_cast<long double>(vecOutput[uOutput].i)
++      };
++      if (std::abs(aActual - aReference) >
++          flTolerance * (1.0L + std::abs(aReference))) {
++         std::cerr << "Multidimensional FFT mismatch at output "
++                   << uOutput << "\n";
++         return false;
++      }
++   }
++   return true;
++}
++
++int main()
++{
++   bool const bPassed =
++      TestDimensions(std::array {5}) &&
++      TestDimensions(std::array {3, 4}) &&
++      TestDimensions(std::array {2, 3, 4});
++   std::cout << "Native 1D, 2D and 3D DFT comparison: "
++             << (bPassed ? "PASS" : "FAIL") << '\n';
++   return bPassed ? 0 : 1;
++}
