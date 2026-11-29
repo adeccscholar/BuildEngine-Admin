@@ -18,7 +18,6 @@ diff --git a/src/scn/impl.cpp b/src/scn/impl.cpp
  
          return static_cast<fast_float::chars_format>(format_flags);
      }
-
 diff --git a/tests/unittests/impl_tests/float_reader_test.cpp b/tests/unittests/impl_tests/float_reader_test.cpp
 --- a/tests/unittests/impl_tests/float_reader_test.cpp
 +++ b/tests/unittests/impl_tests/float_reader_test.cpp
@@ -36,7 +35,6 @@ diff --git a/tests/unittests/impl_tests/float_reader_test.cpp b/tests/unittests/
  // PPC long double is wonky
  #define SCN_LONG_DOUBLE_WIDTH 0
  #else
-
 diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and_fill_test.cpp
 --- a/tests/unittests/align_and_fill_test.cpp
 +++ b/tests/unittests/align_and_fill_test.cpp
@@ -51,8 +49,6 @@ diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and
      EXPECT_EQ(r->value(), 1);
      EXPECT_EQ(*r->begin(), '\0');
  }
-
-
 diff --git a/tests/unittests/compilefail_tests/CMakeLists.txt b/tests/unittests/compilefail_tests/CMakeLists.txt
 --- a/tests/unittests/compilefail_tests/CMakeLists.txt
 +++ b/tests/unittests/compilefail_tests/CMakeLists.txt
@@ -64,8 +60,6 @@ diff --git a/tests/unittests/compilefail_tests/CMakeLists.txt b/tests/unittests/
      icm_add_multiple_build_failure_tests(
              SOURCES ${buildfail_sources}
              PREFIX scn-compilefail
-
-
 diff --git a/tests/unittests/unicode_test.cpp b/tests/unittests/unicode_test.cpp
 --- a/tests/unittests/unicode_test.cpp
 +++ b/tests/unittests/unicode_test.cpp
@@ -93,8 +87,6 @@ diff --git a/tests/unittests/unicode_test.cpp b/tests/unittests/unicode_test.cpp
 +    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive_valid("\xF0\x9F\x98\x80"),
                char32_t{0x1f600});
  }
-
-
 diff --git a/tests/unittests/scan_test.cpp b/tests/unittests/scan_test.cpp
 --- a/tests/unittests/scan_test.cpp
 +++ b/tests/unittests/scan_test.cpp
@@ -107,8 +99,6 @@ diff --git a/tests/unittests/scan_test.cpp b/tests/unittests/scan_test.cpp
      ASSERT_TRUE(result);
      EXPECT_EQ(result->value(), 0xe4);
  }
-
-
 diff --git a/tests/unittests/impl_tests/string_reader_test.cpp b/tests/unittests/impl_tests/string_reader_test.cpp
 --- a/tests/unittests/impl_tests/string_reader_test.cpp
 +++ b/tests/unittests/impl_tests/string_reader_test.cpp
@@ -138,7 +128,6 @@ diff --git a/tests/unittests/impl_tests/string_reader_test.cpp b/tests/unittests
 -    EXPECT_TRUE(this->check_value(val, "öä"));
 +    EXPECT_TRUE(this->check_value(val, "\xC3\xB6\xC3\xA4"));
  }
-
 diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and_fill_test.cpp
 --- a/tests/unittests/align_and_fill_test.cpp
 +++ b/tests/unittests/align_and_fill_test.cpp
@@ -157,7 +146,6 @@ diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and
  }
  
  TEST(CustomPrecisionTest, DoubleWidthEmoji)
-
 diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
 --- a/tests/unittests/impl_tests/text_width_test.cpp
 +++ b/tests/unittests/impl_tests/text_width_test.cpp
@@ -171,7 +159,6 @@ diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/im
  {
      EXPECT_EQ(scn::impl::calculate_valid_text_width("😀"sv), 2);
  }
-
 diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
 --- a/tests/unittests/impl_tests/text_width_test.cpp
 +++ b/tests/unittests/impl_tests/text_width_test.cpp
@@ -180,7 +167,6 @@ diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/im
 -    EXPECT_EQ(scn::impl::calculate_valid_text_width("😀"sv), 2);
 +    EXPECT_EQ(scn::impl::calculate_valid_text_width("\xF0\x9F\x98\x80"sv), 2);
  }
-
 diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
 --- a/tests/unittests/impl_tests/text_width_test.cpp
 +++ b/tests/unittests/impl_tests/text_width_test.cpp
@@ -189,7 +175,6 @@ diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/im
 -    auto v = scn::impl::take_width("åäö"sv, 1);
 +    auto v = scn::impl::take_width("\xC3\xA5\xC3\xA4\xC3\xB6"sv, 1);
      EXPECT_THAT(v, testing::ElementsAre(0xc3, 0xa5));
-
 diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
 --- a/tests/unittests/impl_tests/text_width_test.cpp
 +++ b/tests/unittests/impl_tests/text_width_test.cpp
@@ -198,7 +183,6 @@ diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/im
 -    auto v = scn::impl::take_width("åäö"sv, 2);
 +    auto v = scn::impl::take_width("\xC3\xA5\xC3\xA4\xC3\xB6"sv, 2);
      EXPECT_THAT(v, testing::ElementsAre(0xc3, 0xa5, 0xc3, 0xa4));
-
 diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
 --- a/tests/unittests/impl_tests/text_width_test.cpp
 +++ b/tests/unittests/impl_tests/text_width_test.cpp
@@ -207,7 +191,6 @@ diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/im
 -    auto v = scn::impl::take_width("åäö"sv, 2);
 +    auto v = scn::impl::take_width("\xC3\xA5\xC3\xA4\xC3\xB6"sv, 2);
      for (auto it = v.begin(); it != v.end(); ++it) {
-
 diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
 --- a/tests/unittests/impl_tests/text_width_test.cpp
 +++ b/tests/unittests/impl_tests/text_width_test.cpp
@@ -215,26 +198,17 @@ diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/im
  {
 -    auto v = scn::impl::take_width("aä"sv, 2);
 +    auto v = scn::impl::take_width("a\xC3\xA4"sv, 2);
- 
-
 diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and_fill_test.cpp
 --- a/tests/unittests/align_and_fill_test.cpp
 +++ b/tests/unittests/align_and_fill_test.cpp
-@@ -626,3 +626,3 @@
+@@ -626,5 +626,5 @@
  {
 -    auto r = scn::scan<std::string>("😂a", "{:.2}");
 +    auto r = scn::scan<std::string>("\xF0\x9F\x98\x82" "a", "{:.2}");
      ASSERT_TRUE(r);
-
-diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and_fill_test.cpp
---- a/tests/unittests/align_and_fill_test.cpp
-+++ b/tests/unittests/align_and_fill_test.cpp
-@@ -628,3 +628,3 @@
-     ASSERT_TRUE(r);
 -    EXPECT_EQ(r->value(), "😂");
 +    EXPECT_EQ(r->value(), "\xF0\x9F\x98\x82");
      EXPECT_STREQ(r->begin(), "a");
-
 diff --git a/tests/unittests/impl_tests/read_algorithms_test.cpp b/tests/unittests/impl_tests/read_algorithms_test.cpp
 --- a/tests/unittests/impl_tests/read_algorithms_test.cpp
 +++ b/tests/unittests/impl_tests/read_algorithms_test.cpp
@@ -308,7 +282,6 @@ diff --git a/tests/unittests/impl_tests/read_algorithms_test.cpp b/tests/unittes
 -    auto src = make_non_contiguous_buffer_range("😊ab");
 +    auto src = make_non_contiguous_buffer_range("\xF0\x9F\x98\x8A""ab");
      auto it = scn::impl::read_until_code_point(src, is_smiling_emoji);
-
 diff --git a/tests/unittests/impl_tests/find_fast_test.cpp b/tests/unittests/impl_tests/find_fast_test.cpp
 --- a/tests/unittests/impl_tests/find_fast_test.cpp
 +++ b/tests/unittests/impl_tests/find_fast_test.cpp
