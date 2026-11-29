@@ -19365,11 +19365,15 @@
       <smoke id="consumer" scope="package" source="smokes\scn\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="scn-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\scn\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="scn-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="kissfft" version="131.1.0" category="math" timestamp="2026-11-29T15:35:00Z">
+   <library id="kissfft" version="131.1.0" category="math" timestamp="2026-11-29T16:08:00Z">
       <metadata name="kissfft" supplier="KissFFT contributors" homepage="https://github.com/mborgerding/kissfft" description="FFT transform library, double precision shared ABI for VTK." licenseSignal="green"><license name="BSD-3-Clause" spdx="BSD-3-Clause" file="COPYING"/></metadata>
       <source>
          <download url="https://github.com/mborgerding/kissfft/archive/refs/tags/{LibraryVersion}.tar.gz" archive="kissfft-{LibraryVersion}.tar.gz"/>
          <extract format="libarchive" root="kissfft-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="kiss_fft.h"/><require path="COPYING"/></extract>
+         <copy source="{BuildFileDir}\patches\kissfft\131.1.0\native-bcc64x-tests.patch" target="{Workspace}\.buildengine\patches\kissfft-native-tests.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="native-tests-patch-check" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\kissfft-native-tests.patch"/></execute>
+         <execute name="native-tests-patch-apply" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\kissfft-native-tests.patch"/></execute>
+         <execute name="native-tests-patch-verify" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--reverse"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\kissfft-native-tests.patch"/></execute>
       </source>
       <build testsAffectBuild="true">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
@@ -19430,7 +19434,7 @@
       <smoke id="consumer" scope="package" source="smokes\fmt\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="fmt-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
    <library id="pegtl" version="2.8.3" category="data" timestamp="2026-11-29T15:35:00Z">
-      <metadata name="pegtl" supplier="taocpp contributors" homepage="https://github.com/taocpp/PEGTL" description="Header-only Parsing Expression Grammar Template Library." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
+      <metadata artifactType="interface" name="pegtl" supplier="taocpp contributors" homepage="https://github.com/taocpp/PEGTL" description="Header-only Parsing Expression Grammar Template Library." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
       <source>
          <download url="https://github.com/taocpp/PEGTL/archive/refs/tags/{LibraryVersion}.tar.gz" archive="pegtl-{LibraryVersion}.tar.gz"/>
          <extract format="libarchive" root="PEGTL-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="include\tao\pegtl.hpp"/><require path="LICENSE"/></extract>
@@ -19455,5 +19459,44 @@
       <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include" optional="false"/><cmake source="lib\win64\{Configuration}\cmake" target="lib\cmake" optional="false"/></publish>
       <smoke id="consumer" scope="package" source="smokes\pegtl\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="pegtl-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\pegtl\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="pegtl-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+   </library>
+   <library id="loguru" version="2.2.0" category="logging" timestamp="2026-11-29T16:08:00Z">
+      <dependency library="fmt" version="12.1.0"/>
+      <metadata name="Loguru" supplier="Emil Ernerfeldt and contributors" homepage="https://github.com/emilk/loguru" description="Lightweight C++ logging library, standalone shared DLL linked to managed fmt." licenseSignal="green"><license name="The Unlicense" spdx="Unlicense" file="LICENSE"/></metadata>
+      <source>
+         <download url="https://github.com/emilk/loguru/archive/refs/tags/v{LibraryVersion}.tar.gz" archive="loguru-{LibraryVersion}.tar.gz"/>
+         <extract format="libarchive" root="loguru-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="loguru.hpp"/><require path="loguru.cpp"/><require path="LICENSE"/></extract>
+         <copy source="{BuildFileDir}\patches\loguru\2.2.0\bcc64x-shared-exports.patch" target="{Workspace}\.buildengine\patches\loguru-shared-exports.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="shared-exports-patch-check" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\loguru-shared-exports.patch"/></execute>
+         <execute name="shared-exports-patch-apply" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\loguru-shared-exports.patch"/></execute>
+         <execute name="shared-exports-patch-verify" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--reverse"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\loguru-shared-exports.patch"/></execute>
+      </source>
+      <build testsAffectBuild="true">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/><argument value="-Wno-dev"/><argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}"/>
+         <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DLOGURU_INSTALL:BOOL=ON"/>
+         <argument value="-DLOGURU_BUILD_EXAMPLES:BOOL=OFF"/>
+         <argument value="-DLOGURU_BUILD_TESTS:BOOL=OFF"/>
+         <argument value="-DLOGURU_ENABLE_COMPILER_WARNINGS:BOOL=OFF"/>
+         <argument value="-DLOGURU_USE_FMTLIB:BOOL=ON"/>
+         <argument value="-DLOGURU_FMT_HEADER_ONLY:BOOL=OFF"/>
+         <argument value="-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:fmt}"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/><argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/><argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/></variant>
+         <install><perVariant><cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}" kind="directory"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}" kind="directory"/></perVariant><common><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\loguru\loguru.hpp"/></common></install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include" optional="false"/><files source="lib\win64\{Configuration}" target="lib" extensions=".lib" optional="false"/><files source="bin\win64\{Configuration}" target="bin" extensions=".dll" optional="false"/><cmake source="lib\win64\{Configuration}\cmake" target="lib\cmake" optional="false"/></publish>
+      <smoke id="consumer" scope="package" source="smokes\loguru\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="loguru-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_FMT_ROOT:PATH={DependencyRoot:fmt}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+      <smoke id="consumer" scope="package" source="smokes\loguru\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="loguru-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_FMT_ROOT:PATH={DependencyRoot:fmt}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
 </buildLibraries>
