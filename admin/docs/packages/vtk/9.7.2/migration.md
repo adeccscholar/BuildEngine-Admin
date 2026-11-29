@@ -273,3 +273,12 @@ The smoke emits `SMOKE|CHECK` lines and a single `SMOKE|RESULT` line; nonzero re
 - `admin/smokes/vtk/9.7.2/consumer/CMakeLists.txt`
 - `admin/smokes/vtk/9.7.2/consumer/main.cpp`
 - Upstream VTK `v9.7.2`: `Common/Core/vtk.module`, `Common/DataModel/vtk.module`, `Common/Cache/vtk.module`, `Filters/Core/vtk.module`, `CMake/vtkModule.cmake`.
+
+
+## 29 November 2026 — managed KissFFT and loguru VTK source adapter
+
+VTK 9.7.2's internal-only `vtkkissfft` and `vtkloguru` modules are adapted through a version-bound patch. The adapter uses VTK's existing `vtk_module_third_party(INTERNAL ... EXTERNAL ...)` mechanism with `kissfft::kissfft` (SHARED/double) and `loguru::loguru`; `vtkFFT.h` resolves the external `kiss_fftr.h` rather than the VTK-bundled `tools/kiss_fftr.h` path. The VTK producer specifies configuration-specific `kissfft_DIR`, `loguru_DIR`, and `fmt_DIR` and declares all package dependencies. Broad external discovery remains disabled.
+
+The original four bcc64x source patches and existing rendering/SMP settings are retained. Source staging runs `git apply --check` before applying the version-bound adapter. Revision UTC: `2026-11-29T22:20:00Z`.
+
+**Validation status:** Source audit completed, but native BCC64X Release/Debug configure, compile, installed CMake exports, DLL import closure, and consumer/runtime smokes are **[not verified]**. A commit alone must not be treated as a successful integration. In particular, external loguru's VTK logger ABI and shared/double KissFFT header propagation require actual compiler verification.
