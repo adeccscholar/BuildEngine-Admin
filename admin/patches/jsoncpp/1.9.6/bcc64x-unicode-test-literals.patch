@@ -10,7 +10,7 @@ diff --git a/src/test_lib_json/main.cpp b/src/test_lib_json/main.cpp
    bool ok = reader->parse(doc, doc + std::strlen(doc), &root, &errs);
    JSONTEST_ASSERT(!ok);
    JSONTEST_ASSERT(errs ==
-@@ -3702,8 +3702,8 @@
+@@ -3702,7 +3702,7 @@
    root[4] = "\n";
    root[5] = "\r";
    root[6] = "\t";
