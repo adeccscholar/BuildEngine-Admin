@@ -19332,7 +19332,7 @@
       <smoke id="consumer" scope="package" source="smokes\verdict\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="verdict-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\verdict\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="verdict-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="scn" version="4.0.1" category="data" timestamp="2026-11-29T19:50:00Z">
+   <library id="scn" version="4.0.1" category="data" timestamp="2026-11-29T19:50:01Z">
       <dependency library="fast_float" version="8.3.3"/>
       <dependency library="googletest" version="1.18.0"/>
       <metadata name="scn" supplier="scnlib contributors" homepage="https://github.com/eliaskosunen/scnlib" description="Modern formatted input and scanning library." licenseSignal="green"><license name="Apache-2.0" spdx="Apache-2.0" file="LICENSE"/></metadata>
