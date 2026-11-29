@@ -1,0 +1,36 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -90,6 +90,10 @@
+ 
+ add_library(loguru loguru.cpp) # allow BUILD_SHARED_LIBS to decide STATIC/SHARED
+ 
+
++if(BUILD_SHARED_LIBS)
++  target_compile_definitions(loguru PUBLIC LOGURU_SHARED=1 PRIVATE LOGURU_BUILDING_DLL=1)
++endif()
++
+ if (NOT PROJECT_IS_TOP_LEVEL)
+   add_library(${_namespace}::loguru ALIAS loguru)
+ endif()
+diff --git a/loguru.hpp b/loguru.hpp
+--- a/loguru.hpp
++++ b/loguru.hpp
+@@ -111,8 +111,15 @@
+ // ----------------------------------------------------------------------------
+ 
+ #ifndef LOGURU_EXPORT
+-	// Define to your project's export declaration if needed for use in a shared library.
+-	#define LOGURU_EXPORT
++	#if defined(_WIN32) && defined(LOGURU_SHARED)
++		#if defined(LOGURU_BUILDING_DLL)
++			#define LOGURU_EXPORT __declspec(dllexport)
++		#else
++			#define LOGURU_EXPORT __declspec(dllimport)
++		#endif
++	#else
++		#define LOGURU_EXPORT
++	#endif
+ #endif
+ 
+ #ifndef LOGURU_SCOPE_TEXT_SIZE
