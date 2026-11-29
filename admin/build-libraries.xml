@@ -19380,7 +19380,7 @@
       <smoke id="consumer" scope="package" source="smokes\scn\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="scn-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DFastFloat_DIR:PATH={DependencyRoot:fast_float}\lib\win64\{Configuration}\cmake\FastFloat"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\scn\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="scn-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DFastFloat_DIR:PATH={DependencyRoot:fast_float}\lib\win64\{Configuration}\cmake\FastFloat"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="kissfft" version="131.1.0" category="math" timestamp="2026-11-29T21:15:00Z">
+   <library id="kissfft" version="131.1.0" category="math" timestamp="2026-11-29T21:34:00Z">
       <metadata name="kissfft" supplier="KissFFT contributors" homepage="https://github.com/mborgerding/kissfft" description="FFT transform library, double precision shared ABI for VTK." licenseSignal="green"><license name="BSD-3-Clause" spdx="BSD-3-Clause" file="COPYING"/></metadata>
       <security><repository url="https://github.com/mborgerding/kissfft.git" ref="131.1.0" commit="8f47a67f595a6641c566087bf5277034be64f24d"/></security>
       <source>
@@ -19490,7 +19490,7 @@
       <smoke id="consumer" scope="package" source="smokes\pegtl\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="pegtl-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\pegtl\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="pegtl-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="loguru" version="2.2.0" category="logging" timestamp="2026-11-29T21:15:01Z">
+   <library id="loguru" version="2.2.0" category="logging" timestamp="2026-11-29T21:34:01Z">
       <dependency library="fmt" version="12.1.0"/>
       <metadata name="Loguru" supplier="Emil Ernerfeldt and contributors" homepage="https://github.com/emilk/loguru" description="Lightweight C++ logging library, standalone shared DLL linked to managed fmt." licenseSignal="green"><license name="The Unlicense" spdx="Unlicense" file="LICENSE"/></metadata>
       <security><repository url="https://github.com/emilk/loguru.git" ref="v2.2.0" commit="ba2240d19baedc5a6727383040ff309810f0f825"/></security>
