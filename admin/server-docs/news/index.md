@@ -8,6 +8,8 @@ A chronological engineering account of BuildEngine's growth from an August BCC64
 
 ## Timeline (newest first)
 
+- **[2026-11-29](/news/2026-11-29/)** — Windows Server BuildEngine HTTP/PostgreSQL startup confirmed; independent browser assessment editing with reader/writer separation, privileged network policy and new shared dashboard/REST security assessment aggregation (**new source integration not yet BCC64X regression-verified**)
+
 - **[2026-11-28](/news/2026-11-28/)** — 118 distinct library IDs / 154 retained versions; developer and production BCC64X milestone, verified Mesa D3D12 Intel/NVIDIA DirectX Prism benchmark (5.062 ms versus 0.157 ms median, 32.24× GPU-pass duration ratio), new DXIL validator and hardware adapter selection, updated GPU showcase controls
 
 - **[2026-11-22](/news/2026-11-22/)** — Earlier operator-reported 141/141 clean-room completion; extended Microsoft native source catalog includes Detours, DirectXMath, DirectXMesh, DirectXTex, DXC, DirectXTK12, WinMD, C++/WinRT and the open DirectStorage GDeflate reference (**117 declared libraries / 153 versions; new packages not verified**)
