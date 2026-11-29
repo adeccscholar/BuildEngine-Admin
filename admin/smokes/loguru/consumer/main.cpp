@@ -1,2 +1,8 @@
 #include <loguru/loguru.hpp>
-int main() { LOG_F(INFO,"BuildEngine Loguru consumer"); return 0; }
+#include <print>
+int main() {
+   LOG_F(INFO, "BuildEngine Loguru consumer");
+   std::println("SMOKE|CHECK|loguru-logging|PASS");
+   std::println("SMOKE|RESULT|PASS");
+   return 0;
+}
