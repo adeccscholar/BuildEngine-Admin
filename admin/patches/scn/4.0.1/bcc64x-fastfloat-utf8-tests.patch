@@ -157,13 +157,6 @@ diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/im
  }
  TEST(CalculateTextWidthTest, EmojiWidth)
  {
-     EXPECT_EQ(scn::impl::calculate_valid_text_width("😀"sv), 2);
- }
-diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
---- a/tests/unittests/impl_tests/text_width_test.cpp
-+++ b/tests/unittests/impl_tests/text_width_test.cpp
-@@ -37,3 +37,3 @@
- {
 -    EXPECT_EQ(scn::impl::calculate_valid_text_width("😀"sv), 2);
 +    EXPECT_EQ(scn::impl::calculate_valid_text_width("\xF0\x9F\x98\x80"sv), 2);
  }
@@ -198,6 +191,7 @@ diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/im
  {
 -    auto v = scn::impl::take_width("aä"sv, 2);
 +    auto v = scn::impl::take_width("a\xC3\xA4"sv, 2);
+ 
 diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and_fill_test.cpp
 --- a/tests/unittests/align_and_fill_test.cpp
 +++ b/tests/unittests/align_and_fill_test.cpp
@@ -309,3 +303,4 @@ diff --git a/tests/unittests/impl_tests/find_fast_test.cpp b/tests/unittests/imp
  {
 -    auto input = "😂\n"sv;
 +    auto input = "\xF0\x9F\x98\x82\n"sv;
+ 
