@@ -19292,7 +19292,7 @@
       <smoke id="consumer" scope="package" source="smokes\jsoncpp\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="jsoncpp-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\jsoncpp\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="jsoncpp-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="verdict" version="1.4.5" category="math" timestamp="2026-11-29T15:35:00Z">
+   <library id="verdict" version="1.4.5" category="math" timestamp="2026-11-29T16:30:00Z">
       <dependency library="googletest" version="1.18.0"/>
       <metadata name="verdict" supplier="Sandia National Laboratories" homepage="https://github.com/sandialabs/verdict" description="Finite element mesh quality metrics." licenseSignal="green"><license name="BSD-3-Clause" spdx="BSD-3-Clause" file="LICENSE"/></metadata>
       <source>
@@ -19307,6 +19307,7 @@
          <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
          <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
          <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DGTest_DIR:PATH={DependencyRoot:googletest}\lib\win64\{Configuration}\cmake\GTest"/>
          <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}"/>
          <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}"/>
          <argument value="-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:googletest}"/>
@@ -19325,7 +19326,7 @@
       <smoke id="consumer" scope="package" source="smokes\verdict\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="verdict-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\verdict\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="verdict-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="scn" version="4.0.1" category="data" timestamp="2026-11-29T15:35:00Z">
+   <library id="scn" version="4.0.1" category="data" timestamp="2026-11-29T16:30:00Z">
       <dependency library="fast_float" version="8.3.3"/>
       <dependency library="googletest" version="1.18.0"/>
       <metadata name="scn" supplier="scnlib contributors" homepage="https://github.com/eliaskosunen/scnlib" description="Modern formatted input and scanning library." licenseSignal="green"><license name="Apache-2.0" spdx="Apache-2.0" file="LICENSE"/></metadata>
@@ -19341,6 +19342,8 @@
          <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
          <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
          <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DFastFloat_DIR:PATH={DependencyRoot:fast_float}\lib\win64\{Configuration}\cmake\FastFloat"/>
+         <argument value="-DGTest_DIR:PATH={DependencyRoot:googletest}\lib\win64\{Configuration}\cmake\GTest"/>
          <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}"/>
          <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}"/>
          <argument value="-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:fast_float};{DependencyRoot:googletest}"/>
@@ -19460,7 +19463,7 @@
       <smoke id="consumer" scope="package" source="smokes\pegtl\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="pegtl-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\pegtl\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="pegtl-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="loguru" version="2.2.0" category="logging" timestamp="2026-11-29T16:08:00Z">
+   <library id="loguru" version="2.2.0" category="logging" timestamp="2026-11-29T16:30:00Z">
       <dependency library="fmt" version="12.1.0"/>
       <metadata name="Loguru" supplier="Emil Ernerfeldt and contributors" homepage="https://github.com/emilk/loguru" description="Lightweight C++ logging library, standalone shared DLL linked to managed fmt." licenseSignal="green"><license name="The Unlicense" spdx="Unlicense" file="LICENSE"/></metadata>
       <source>
@@ -19481,6 +19484,7 @@
          <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}"/>
          <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}"/>
          <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-Dfmt_DIR:PATH={DependencyRoot:fmt}\lib\win64\{Configuration}\cmake\fmt"/>
          <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
          <argument value="-DLOGURU_INSTALL:BOOL=ON"/>
          <argument value="-DLOGURU_BUILD_EXAMPLES:BOOL=OFF"/>
