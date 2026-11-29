@@ -1,6 +1,9 @@
 -- Update_5: independent library-level security assessment history
 -- Requires all preceding schema migrations.
 BEGIN;
+-- Enforce the designated application owner even when applied by postgres.
+-- The migration operator must be allowed to SET ROLE buildengine_user.
+SET LOCAL ROLE buildengine_user;
 CREATE TABLE buildengine.library_security_assessment (
   library_id bigint NOT NULL,
   version_no bigint NOT NULL,
