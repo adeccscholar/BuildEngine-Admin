@@ -271,13 +271,16 @@ diff --git a/test/testcpp.cc b/test/testcpp.cc
  #include <cstdlib>
  #include <typeinfo>
  
- #include <sys/time.h>
+-#include <sys/time.h>
++#include <chrono>
  static inline
  double curtime(void)
  {
-     struct timeval tv;
-     gettimeofday(&tv, NULL);
-     return (double)tv.tv_sec + (double)tv.tv_usec*.000001;
+-    struct timeval tv;
+-    gettimeofday(&tv, NULL);
+-    return (double)tv.tv_sec + (double)tv.tv_usec*.000001;
++    using clock_type = std::chrono::steady_clock;
++    return std::chrono::duration<double>(clock_type::now().time_since_epoch()).count();
  }
  
  using namespace std;
