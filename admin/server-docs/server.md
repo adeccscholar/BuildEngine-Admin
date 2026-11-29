@@ -4,8 +4,11 @@
 
 ## Server diagnostic log rotation (29 November 2026)
 
-The Common HTTP server's `ServerLog()` writes to the console, the Windows
-debug output and an open session log file. Instead of continuously appending
+Both the server executable (`StartupLog()`, including scheduled CVE scans)
+and the Common HTTP server (`ServerLog()`) use the exported
+`WriteServerDiagnostic()` logging entry point and its single synchronized
+session log file. Records are also sent to Windows debug output; console
+output remains disabled for executable startup events in service mode. Instead of continuously appending
 to `BuildEngineServer.startup.log`, it stores diagnostic files below the
 `Logs` directory beside the server executable. This includes startup,
 HTTP routing failures, access decisions and shutdown diagnostics emitted via
