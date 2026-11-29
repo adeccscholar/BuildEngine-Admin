@@ -1,0 +1,52 @@
+# VTK 9.7.2 — external dependencies and managed Mesa integration
+
+Date: 2026-11-29. Status: source audit, **not** validated by a native BCC64X rebuild.
+
+## Evidence
+
+The exact upstream `Kitware/VTK` tag `v9.7.2` was inspected under `ThirdParty/<name>/CMakeLists.txt`. VTK supports `VTK_USE_EXTERNAL` and per-module `VTK_MODULE_USE_EXTERNAL_<name>` switches, but only where the module declares an external backend. All package roots and CMake package configuration must be supplied at the first configure. Default system discovery is prohibited in BuildEngine.
+
+## External-capable dependencies and targets
+
+| VTK module | Upstream external package and target | BuildEngine action |
+| --- | --- | --- |
+| vtkzlib | ZLIB, ZLIB::ZLIB | Reuse existing zlib package |
+| vtkpng | PNG, PNG::PNG | Reuse existing libpng package; verify exact module CMake |
+| vtktiff | TIFF, TIFF::TIFF | Reuse managed libtiff if independently packaged |
+| vtkjpeg | JPEG | Reuse managed libjpeg-turbo; verify exact module CMake |
+| vtklz4 | LZ4, LZ4::LZ4 | Reuse existing lz4 package |
+| vtklzma | LZMA | Reuse existing xz/liblzma package; verify target |
+| vtkjsoncpp | JsonCpp, JsonCpp::JsonCpp (>= 0.7.0) | Confirm catalog identity or package JsonCpp independently |
+| vtkverdict | Verdict, Verdict::verdict (>= 1.4.4) | New independently packaged candidate |
+| vtkscn | scn, scn::scn (>= 4.0.0) | New independently packaged candidate |
+| vtktoken | token, token | New independently packaged candidate, check upstream VTK fork/API |
+| vtkfmt | fmt, fmt::fmt (>= 11.0.0) | Check catalog identity and package independently if absent |
+| vtknlohmannjson | nlohmann_json, nlohmann_json::nlohmann_json | Check catalog identity |
+| vtkpegtl | PEGTL, PEGTL::PEGTL (>= 2.0.0) | Check catalog identity; header-only package is acceptable when upstream is header-only |
+
+The target names and minimum versions for JsonCpp, Verdict, scn, token, fmt, nlohmann_json, PEGTL, ZLIB, LZ4 and TIFF were inspected in the v9.7.2 source. Entries marked 'verify' have not been checked against their complete module CMake or the current BuildEngine XML.
+
+## VTK third-party dependencies without an upstream EXTERNAL path
+
+- `vtkkissfft`: v9.7.2 uses `vtk_module_third_party_internal`; declaring an external package requires a version-bound VTK source adapter, not `VTK_MODULE_USE_EXTERNAL_vtkkissfft=ON` alone.
+- `vtkloguru`: likewise internal-only in this version. A pinned independent Loguru package plus tested module adapter is required before VTK's internal build is removed.
+
+Do not misclassify `vtkRenderingOpenGL2`, `vtkRenderingVolumeOpenGL2`, `vtkCommonCore`, or other VTK implementation modules as third-party dependencies. They remain part of VTK.
+
+## Required BuildEngine producer contract
+
+1. Declare each external library as a catalog dependency with the exact installed configuration-specific root. Do not rely on the development machine's SDK, VS, system registries or global CMake package discovery.
+2. Configure with `VTK_USE_EXTERNAL=OFF` initially and explicitly enable **only validated packages** using `VTK_MODULE_USE_EXTERNAL_<name>=ON`. This prevents an unrelated dependency being resolved opportunistically when a broad `VTK_USE_EXTERNAL=ON` is used.
+3. Supply each approved external package's `*_DIR`, `*_ROOT`, or exact import/header locations before the first VTK CMake configure, consistent with upstream CMake. Match Release/Debug variants.
+4. Preserve `BUILD_SHARED_LIBS=ON`, all existing VTK bcc64x patches, managed OpenGL package linkage, and D3D11 WRL interop OFF. Invalidate the VTK source/configure stage with a UTC revision timestamp when the producer declaration is actually changed.
+5. Inspect `CMakeCache.txt`, imported VTK targets, staged DLL import closure and the complete installed `vtk-config.cmake` dependency discovery. A missing external package must fail configuration; never silently build bundled fallback copies.
+6. Run producer build/install and installed consumers on development and reduced production hosts; run managed Mesa WGL renderer checks separately on a GPU-capable desktop.
+7. Record exact library versions, source provenance, license, SBOM components and transitive DLL closure. Removing a `libvtk*.dll` only counts as successful externalization when the resulting external import is verified.
+
+## Showcase
+
+`BuildEngine-Tests/vtk-visualization` now has an opt-in-to-previously-optional managed Mesa runtime enabled by default, two Win32 selectors, process-restart semantics, GL_VENDOR/GL_RENDERER reports and a rolling 64-sample host Render() average. This is not a GPU timer query. Zink retains automatic Vulkan-device choice until device-specific selection is implemented and verified. Selected backend is an intent; GL strings and loaded `opengl32.dll` are evidence.
+
+## Validation status
+
+No VTK XML producer declaration or patch was modified as part of this audit because the full current `admin/build-libraries.xml` content could not be retrieved through the GitHub connector. This must be inspected and modified atomically; do not regenerate an incomplete library catalog from guesswork. No BCC64X build or native Windows graphics test was executed in this audit.
