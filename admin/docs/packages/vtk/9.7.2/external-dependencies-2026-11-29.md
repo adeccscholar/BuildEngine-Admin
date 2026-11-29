@@ -1,5 +1,19 @@
 # VTK 9.7.2 — external dependencies and managed Mesa integration
 
+## 29 November 2026 — run BuildLog_20261129_183031_971.zip
+
+Direct archive inspection (13 contained logs):
+
+- The user sent Ctrl+C after scn Release CTest remained active for roughly six minutes. The main BuildEngine log ended with `[SHUTDOWN] ... workers stopped; finalizing diagnostics archive`, followed by completed ZIP creation. The code path in `BuildEngine-Common/src/WinProcessRunner.cpp` uses Windows Job Objects with `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`; on cancellation, it invokes `TerminateJobObject` and waits for the parent. The archive **does not prove the application remained alive after cancellation**.
+- The independent scn Debug CTest failed with 22/24 passing. The exact crashing upstream test cases are `ScanTest.CodePoint` and `StringCharacterSetReaderTest/0.LiteralAWithDiaeresis`. The debug output asserts when a literal `ä` is represented by a non-UTF-8 execution byte. A source patch now preserves original Unicode assertions using explicit UTF-8 byte sequences. The scn CTest invocation now uses `--timeout 90 --stop-on-failure` to bound and shorten unsuccessful test runs; this **does not replace the semantic fixes**.
+- All new consumer smokes emitted **incorrect field counts**. The validator requires `SMOKE|CHECK|id|PASS-or-FAIL|detail` and `SMOKE|RESULT|PASS-or-FAIL|detail`. All seven independent consumer sources have been corrected without loosening the validator.
+- KissFFT Debug and Release C++ builds failed in upstream tests due to `sys/times.h` and `M_PIl`. A new version-bound patch ports `test_real.c` CPU timing to `clock()` under Windows, replaces the nonstandard `M_PIl` in `testcpp.cc` with `acos(-1.0L)`, and excludes only the POSIX-oriented `bm_kiss` and FFTW comparison benchmarks, not the numerical tests or upstream Python/NumPy test.
+- fmt Debug and Release still fail 4 of 21 CTest executables (`chrono-test`, `format-test`, `format-impl-test`, `std-test`). Their failure logs include real locale/UTF-8 and floating-point behavior differences. None are marked PASS and none are disabled.
+
+The new source patches and the scn CTest policy are committed, **not verified by a native bcc64x rebuild**. Do not infer a successful shutdown after the archive creation solely from the logged message; the process did report orderly cancellation and archive completion.
+
+---
+
 ## Second development-machine run: BuildLog_20261129_145226_303.zip
 
 The archive was opened and its individual producer, CTest and consumer-smoke logs inspected. The following findings are directly supported by that run:
