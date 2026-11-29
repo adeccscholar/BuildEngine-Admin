@@ -1,5 +1,15 @@
 # VTK 9.7.2 — external dependencies and managed Mesa integration
 
+## 29 November 2026 — correction: upstream Python tools and tests
+
+BuildEngine's **no Python glue** rule prohibits introducing new, assistant-authored Python scripts as an ad-hoc replacement for native CMake/Ninja/CTest workflows. It **does not prohibit** invoking upstream-supplied Python configuration scripts, generators, or tests with the Python installation already provisioned by BuildEngine.
+
+KissFFT 131.1.0's `test/testkiss.py` must remain registered in upstream CTest through `find_package(PythonInterp REQUIRED)`. The earlier source patch mistakenly removed this test. That part of the patch has now been reverted. The patch only removes the FFTW-specific `bm_fftw` comparison setup; whether FFTW should be added as an independent package and restored for benchmark parity is a separate dependency decision, not a Python/toolchain constraint.
+
+KissFFT's remaining native tests and the upstream Python test are **not yet verified** on the reduced Windows server. Do not label the presence of Python scripts itself as a build blocker.
+
+---
+
 ## 29 November 2026 — independent package registration (current)
 
 The BuildEngine XML now declares the following additional independent identities on `main`:
@@ -9,7 +19,7 @@ The BuildEngine XML now declares the following additional independent identities
 | jsoncpp | 1.9.6 | Shared CMake JSON parser, existing upstream test suite |
 | verdict | 1.4.5 | Shared mesh quality library, managed GTest 1.18.0 |
 | scn | 4.0.1 | Shared scanner, managed fast_float 8.3.3 and managed GTest 1.18.0 |
-| kissfft | 131.1.0 | Shared double-precision FFT; native CTest tests retained with version-bound patch excluding FFTW benchmark and Python integration test |
+| kissfft | 131.1.0 | Shared double-precision FFT; native CTest tests and the original upstream Python test retained; version-bound patch currently excludes only the FFTW comparison benchmark |
 | fmt | 12.1.0 | Shared fmt DLL; version-bound patch reuses managed GTest 1.18.0 for upstream tests |
 | pegtl | 2.8.3 | Header-only interface package, upstream tests and examples |
 | loguru | 2.2.0 | Shared logging DLL with explicit Win32 DLL exports and managed fmt 12.1.0; upstream 2.2 CMake declares its tests but does not implement them, so package consumer smoke is the real functional gate |
