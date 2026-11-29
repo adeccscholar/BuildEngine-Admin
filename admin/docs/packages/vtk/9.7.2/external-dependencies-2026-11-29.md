@@ -1,5 +1,19 @@
 # VTK 9.7.2 — external dependencies and managed Mesa integration
 
+## Second development-machine run: BuildLog_20261129_145226_303.zip
+
+The archive was opened and its individual producer, CTest and consumer-smoke logs inspected. The following findings are directly supported by that run:
+
+- **jsoncpp and verdict:** Release/Debug producer and consumer execution reached smoke validation, with return code 0 but zero `SMOKE|CHECK` lines. Consumer sources now emit both mandatory `SMOKE|CHECK` and `SMOKE|RESULT` records. The five other newly added consumers (scn, kissfft, fmt, pegtl, loguru) have been audited and corrected proactively for the same protocol violation.
+- **kissfft:** `pkg-config-lite` was found but `tools/CMakeLists.txt` required a missing `libpng.pc` module for the optional `psdpng` executable. `KISSFFT_TOOLS=OFF` now skips this optional tool dependency while **KISSFFT_TEST=ON**, native tests and the original Python/NumPy `testkiss.py` remain enabled. The Python test creates `fastfilt-double` through the test directory, not the optional tools subdirectory. No additional libpng dependency is necessary for the FFT library.
+- **pegtl:** the package had been configured to install CMake under `lib/win64/<Configuration>/cmake/pegtl`, whereas its consumer erroneously searched `share/pegtl/cmake`. Consumer path corrected.
+- **scn:** 16/24 CTest executables failed in Debug; most compile-failure tests correctly rejected invalid code but incorrectly required Clang/GCC diagnostic text that BCC64X renders differently. A version-bound patch retains the **negative compilation checks**, but validates their exit failure rather than exact frontend diagnostic prose when `CB_BCC64X` is set. The run additionally showed byte `0xE4` for source literal `ä`, not UTF-8; Unicode literals were corrected in the direct Unicode test and the producer now requests `-fexec-charset=UTF-8`. The two main runtime test executables exited `0xC0000409` from assertions; this still needs a new native run.
+- **fmt:** 17/21 CTest executables passed in both configurations. The remaining failures include UTF-8 vs Windows single-byte locale output, invalid Unicode handling, `std::filesystem::path` replacement behavior and floating-point exception flags. The producer now requests UTF-8 execution encoding explicitly; there is **no claim** that this addresses locale conversion or floating-point exceptions, and failing upstream tests have not been disabled.
+
+**Verification limits:** Static CMake patch-context checks passed. A fresh BCC64X rebuild/CTest is needed. No test was marked PASS based on a code commit alone. Resource compiler path shown in this run is a separate global toolchain concern, not the immediate failure trigger.
+
+---
+
 ## 29 November 2026 — BCC64X initial integration log review
 
 Evidence: `BuildLog_20261129_143301_884.zip` supplied by the user, including complete producer errors for Debug and Release.
