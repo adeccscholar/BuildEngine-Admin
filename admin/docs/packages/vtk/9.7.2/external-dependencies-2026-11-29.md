@@ -1,5 +1,28 @@
 # VTK 9.7.2 — external dependencies and managed Mesa integration
 
+## 29 November 2026 — independent package registration (current)
+
+The BuildEngine XML now declares the following additional independent identities on `main`:
+
+| Package | Pinned version | Build contract |
+| --- | --- | --- |
+| jsoncpp | 1.9.6 | Shared CMake JSON parser, existing upstream test suite |
+| verdict | 1.4.5 | Shared mesh quality library, managed GTest 1.18.0 |
+| scn | 4.0.1 | Shared scanner, managed fast_float 8.3.3 and managed GTest 1.18.0 |
+| kissfft | 131.1.0 | Shared double-precision FFT; native CTest tests retained with version-bound patch excluding FFTW benchmark and Python integration test |
+| fmt | 12.1.0 | Shared fmt DLL; version-bound patch reuses managed GTest 1.18.0 for upstream tests |
+| pegtl | 2.8.3 | Header-only interface package, upstream tests and examples |
+| loguru | 2.2.0 | Shared logging DLL with explicit Win32 DLL exports and managed fmt 12.1.0; upstream 2.2 CMake declares its tests but does not implement them, so package consumer smoke is the real functional gate |
+
+Each release tag was resolved to an exact upstream Git commit and recorded in `<security><repository ... commit="..."/></security>`. The source archive SHA256 values have not yet been established; tag-based download is not equivalent to byte-level archive integrity verification. No native BCC64X build results have been claimed.
+
+`token` is **not registered** yet: Kitware's project is published at `gitlab.kitware.com/utils/token`, with a known `24.09` release and VTK-specific `for/vtk` branch. Their ABI / CMake install contract and an independently accessible pinned source archive must be verified before selecting one, so it does not poison the otherwise reproducible catalog.
+
+The VTK 9.7.2 producer has **not yet been switched to any new external dependency**. This is deliberate: first validate independent Release+Debug builds, DLL imports and consumer smokes, then wire the actual installed CMake exports into the VTK producer and revisit VTK's internal-only KissFFT/Loguru adapters. Existing VTK package behavior remains unchanged.
+
+---
+
+
 Date: 2026-11-29. Status: source audit, **not** validated by a native BCC64X rebuild.
 
 ## Evidence
