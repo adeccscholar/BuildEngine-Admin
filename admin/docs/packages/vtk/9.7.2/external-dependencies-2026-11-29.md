@@ -1,5 +1,24 @@
 # VTK 9.7.2 — external dependencies and managed Mesa integration
 
+## 29 November 2026 — BCC64X initial integration log review
+
+Evidence: `BuildLog_20261129_143301_884.zip` supplied by the user, including complete producer errors for Debug and Release.
+
+Seven new independent packages failed for distinct reasons. Source-level corrections on `main`, **not yet verified by a second native Windows run**:
+
+- **fmt 12.1.0:** `ostream-test.exe` failed to resolve `testing::InSequence` and `UntypedFunctionMockerBase`. The managed GTest adapter now links `GTest::gmock` in addition to `GTest::gtest`. Do not delete upstream tests.
+- **Loguru 2.2.0:** the first DLL export patch failed at `CMakeLists.txt:90`. Its context and hunk positions were corrected against the exact `v2.2.0` upstream source.
+- **KissFFT 131.1.0:** `tools/CMakeLists.txt` requires `pkg-config` for its PNG visualization tool, while upstream `testkiss.py` requires PythonInterp. Both are provisioned by BuildEngine; the producer now passes `{Tool:pkg-config}`, `{Tool:python}`, and managed libpng/zlib dependency roots. The Python test remains enabled. The separate FFTW comparison benchmark is still excluded by the existing narrowly scoped patch, pending an explicit independent FFTW dependency decision.
+- **JsonCpp 1.9.6:** 120/122 functional tests passed; failures involved UTF-8 source literals, `parseChineseWithOneError` and `writeEscapeSequence`. The patch expresses the original UTF-8 bytes as C++ byte escapes without changing their expected values or omitting any test.
+- **scnlib 4.0.1:** the installed `fast_float` 8.3.3 exposes scoped `chars_format` enumerators; its old `fast_float::fixed` and `fast_float::scientific` references were adapted with explicit casts. The double-wide fill test now uses explicit UTF-8 bytes; the long-double test's expected width now accounts for the compiler's `__LDBL_MANT_DIG__` and `__DBL_MANT_DIG__`. All upstream tests remain registered.
+- **Verdict 1.4.5 and PEGTL 2.8.3:** package metadata generation failed because the root-level declared license file had not been copied. All seven new packages now install their declared license into the package root.
+
+All modified upstream patch hunks (fmt, loguru, KissFFT, JsonCpp and scn) were checked programmatically for exact matching source lines and old/new hunk counts against the pinned upstream tags. This establishes **patch-context correctness only**; it is not evidence of a BCC64X compilation, successful CTest or functional GPU runtime.
+
+A separate toolchain warning identifies the Windows SDK `rc.exe` as the active resource compiler. This should be reviewed under BuildEngine's global resource compiler policy, but the supplied new-package build errors were not caused by resource compilation.
+
+---
+
 ## 29 November 2026 — correction: upstream Python tools and tests
 
 BuildEngine's **no Python glue** rule prohibits introducing new, assistant-authored Python scripts as an ad-hoc replacement for native CMake/Ninja/CTest workflows. It **does not prohibit** invoking upstream-supplied Python configuration scripts, generators, or tests with the Python installation already provisioned by BuildEngine.
