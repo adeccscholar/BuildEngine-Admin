@@ -1,11 +1,12 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -90,6 +90,10 @@
+@@ -88,8 +88,12 @@
+ # --- add loguru target
+ # ----------------------------------------------------------
  
  add_library(loguru loguru.cpp) # allow BUILD_SHARED_LIBS to decide STATIC/SHARED
  
-
 +if(BUILD_SHARED_LIBS)
 +  target_compile_definitions(loguru PUBLIC LOGURU_SHARED=1 PRIVATE LOGURU_BUILDING_DLL=1)
 +endif()
