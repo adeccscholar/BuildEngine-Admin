@@ -35,3 +35,22 @@ diff --git a/loguru.hpp b/loguru.hpp
  #endif
  
  #ifndef LOGURU_SCOPE_TEXT_SIZE
+diff --git a/loguru.hpp b/loguru.hpp
+--- a/loguru.hpp
++++ b/loguru.hpp
+@@ -304,3 +304,2 @@
+ 	template<typename... Args>
+-	LOGURU_EXPORT
+ 	Text textprintf(LOGURU_FORMAT_STRING_TYPE format, const Args&... args) {
+@@ -636,3 +636,2 @@
+ 	template <typename... Args>
+-	LOGURU_EXPORT
+ 	void log(Verbosity verbosity, const char* file, unsigned line, LOGURU_FORMAT_STRING_TYPE format, const Args &... args) {
+@@ -643,3 +643,2 @@
+ 	template <typename... Args>
+-	LOGURU_EXPORT
+ 	void raw_log(Verbosity verbosity, const char* file, unsigned line, LOGURU_FORMAT_STRING_TYPE format, const Args &... args) {
+@@ -725,3 +725,2 @@
+ 	template <typename... Args>
+-	LOGURU_EXPORT
+ 	LOGURU_NORETURN void log_and_abort(int stack_trace_skip, const char* expr, const char* file, unsigned line, LOGURU_FORMAT_STRING_TYPE format, const Args&... args) {
