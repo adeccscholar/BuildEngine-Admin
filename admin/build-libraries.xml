@@ -19332,7 +19332,7 @@
       <smoke id="consumer" scope="package" source="smokes\verdict\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="verdict-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\verdict\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="verdict-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="scn" version="4.0.1" category="data" timestamp="2026-11-29T18:00:00Z">
+   <library id="scn" version="4.0.1" category="data" timestamp="2026-11-29T18:30:00Z">
       <dependency library="fast_float" version="8.3.3"/>
       <dependency library="googletest" version="1.18.0"/>
       <metadata name="scn" supplier="scnlib contributors" homepage="https://github.com/eliaskosunen/scnlib" description="Modern formatted input and scanning library." licenseSignal="green"><license name="Apache-2.0" spdx="Apache-2.0" file="LICENSE"/></metadata>
@@ -19353,6 +19353,7 @@
          <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
          <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
          <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DCMAKE_CXX_FLAGS:STRING=-fexec-charset=UTF-8"/>
          <argument value="-DFastFloat_DIR:PATH={DependencyRoot:fast_float}\lib\win64\{Configuration}\cmake\FastFloat"/>
          <argument value="-DGTest_DIR:PATH={DependencyRoot:googletest}\lib\win64\{Configuration}\cmake\GTest"/>
          <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}"/>
@@ -19418,7 +19419,7 @@
       <smoke id="consumer" scope="package" source="smokes\kissfft\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="kissfft-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\kissfft\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="kissfft-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="fmt" version="12.1.0" category="data" timestamp="2026-11-29T18:00:00Z">
+   <library id="fmt" version="12.1.0" category="data" timestamp="2026-11-29T18:30:00Z">
       <dependency library="googletest" version="1.18.0"/>
       <metadata name="fmt" supplier="fmtlib contributors" homepage="https://github.com/fmtlib/fmt" description="Format string processing library as shared DLL." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
       <security><repository url="https://github.com/fmtlib/fmt.git" ref="12.1.0" commit="407c905e45ad75fc29bf0f9bb7c5c2fd3475976f"/></security>
@@ -19438,6 +19439,7 @@
          <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
          <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
          <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DCMAKE_CXX_FLAGS:STRING=-fexec-charset=UTF-8"/>
          <argument value="-DGTest_DIR:PATH={DependencyRoot:googletest}\lib\win64\{Configuration}\cmake\GTest"/>
          <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}"/>
          <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}"/>
