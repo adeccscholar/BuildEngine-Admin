@@ -19408,12 +19408,17 @@
       <smoke id="consumer" scope="package" source="smokes\kissfft\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="kissfft-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\kissfft\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="kissfft-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="fmt" version="12.1.0" category="data" timestamp="2026-11-29T16:50:00Z">
+   <library id="fmt" version="12.1.0" category="data" timestamp="2026-11-29T17:05:00Z">
+      <dependency library="googletest" version="1.18.0"/>
       <metadata name="fmt" supplier="fmtlib contributors" homepage="https://github.com/fmtlib/fmt" description="Format string processing library as shared DLL." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
       <security><repository url="https://github.com/fmtlib/fmt.git" ref="12.1.0" commit="407c905e45ad75fc29bf0f9bb7c5c2fd3475976f"/></security>
       <source>
          <download url="https://github.com/fmtlib/fmt/archive/refs/tags/{LibraryVersion}.tar.gz" archive="fmt-{LibraryVersion}.tar.gz"/>
          <extract format="libarchive" root="fmt-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="include\fmt\format.h"/><require path="LICENSE"/></extract>
+         <copy source="{BuildFileDir}\patches\fmt\12.1.0\managed-googletest.patch" target="{Workspace}\.buildengine\patches\fmt-managed-googletest.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="managed-googletest-patch-check" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-managed-googletest.patch"/></execute>
+         <execute name="managed-googletest-patch-apply" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-managed-googletest.patch"/></execute>
+         <execute name="managed-googletest-patch-verify" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--reverse"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-managed-googletest.patch"/></execute>
       </source>
       <build testsAffectBuild="true">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
@@ -19423,6 +19428,7 @@
          <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
          <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
          <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DGTest_DIR:PATH={DependencyRoot:googletest}\lib\win64\{Configuration}\cmake\GTest"/>
          <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}"/>
          <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}"/>
          <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
