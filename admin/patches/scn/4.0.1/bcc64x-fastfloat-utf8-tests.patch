@@ -61,3 +61,31 @@ diff --git a/tests/unittests/compilefail_tests/CMakeLists.txt b/tests/unittests/
      icm_add_multiple_build_failure_tests(
              SOURCES ${buildfail_sources}
              PREFIX scn-compilefail
+
+diff --git a/tests/unittests/unicode_test.cpp b/tests/unittests/unicode_test.cpp
+--- a/tests/unittests/unicode_test.cpp
++++ b/tests/unittests/unicode_test.cpp
+@@ -47,17 +47,17 @@
+               static_cast<char32_t>('a'));
+ 
+-    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive("ä"),
++    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive("\xC3\xA4"),
+               char32_t{0xe4});
+-    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive_valid("ä"),
++    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive_valid("\xC3\xA4"),
+               char32_t{0xe4});
+ 
+-    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive("�"),
++    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive("\xEF\xBF\xBD"),
+               char32_t{0xfffd});
+-    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive_valid("�"),
++    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive_valid("\xEF\xBF\xBD"),
+               char32_t{0xfffd});
+ 
+-    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive("😀"),
++    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive("\xF0\x9F\x98\x80"),
+               char32_t{0x1f600});
+-    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive_valid("😀"),
++    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive_valid("\xF0\x9F\x98\x80"),
+               char32_t{0x1f600});
+ }
