@@ -89,3 +89,46 @@ diff --git a/tests/unittests/unicode_test.cpp b/tests/unittests/unicode_test.cpp
 +    EXPECT_EQ(scn::detail::decode_utf8_code_point_exhaustive_valid("\xF0\x9F\x98\x80"),
                char32_t{0x1f600});
  }
+
+diff --git a/tests/unittests/scan_test.cpp b/tests/unittests/scan_test.cpp
+--- a/tests/unittests/scan_test.cpp
++++ b/tests/unittests/scan_test.cpp
+@@ -83,7 +83,7 @@
+ 
+ TEST(ScanTest, CodePoint)
+ {
+-    auto result = scn::scan<char32_t>("ä", "{}");
++    auto result = scn::scan<char32_t>("\xC3\xA4", "{}");
+     ASSERT_TRUE(result);
+     EXPECT_EQ(result->value(), 0xe4);
+ }
+
+diff --git a/tests/unittests/impl_tests/string_reader_test.cpp b/tests/unittests/impl_tests/string_reader_test.cpp
+--- a/tests/unittests/impl_tests/string_reader_test.cpp
++++ b/tests/unittests/impl_tests/string_reader_test.cpp
+@@ -411,19 +411,19 @@
+ 
+ TYPED_TEST(StringCharacterSetReaderTest, LiteralAWithDiaeresis)
+ {
+-    auto src = this->set_source("äa"sv);
++    auto src = this->set_source("\xC3\xA4\x61"sv);
+-    auto [ret, val] = this->read(this->make_specs_from_set("[ä]"));
++    auto [ret, val] = this->read(this->make_specs_from_set("[\xC3\xA4]"));
+ 
+     ASSERT_TRUE(ret);
+     EXPECT_NE(*ret, src.end());
+-    EXPECT_TRUE(this->check_value(val, "ä"));
++    EXPECT_TRUE(this->check_value(val, "\xC3\xA4"));
+ }
+ TYPED_TEST(StringCharacterSetReaderTest, MultipleLiteralNonAsciiCharacters)
+ {
+-    auto src = this->set_source("öäa"sv);
++    auto src = this->set_source("\xC3\xB6\xC3\xA4\x61"sv);
+-    auto [ret, val] = this->read(this->make_specs_from_set("[äö]"));
++    auto [ret, val] = this->read(this->make_specs_from_set("[\xC3\xA4\xC3\xB6]"));
+ 
+     ASSERT_TRUE(ret);
+     EXPECT_NE(*ret, src.end());
+-    EXPECT_TRUE(this->check_value(val, "öä"));
++    EXPECT_TRUE(this->check_value(val, "\xC3\xB6\xC3\xA4"));
+ }
