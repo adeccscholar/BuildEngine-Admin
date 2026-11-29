@@ -2,6 +2,38 @@
 
 [TOC|Content]
 
+## Server role and assessment configuration (29 November 2026)
+
+The central `<parameters>` element now supports independent listener
+and allowed HTTP Host identities through `serverAddress`, `serverName`,
+`serverPort` and comma-separated `serverAllowedHosts`.
+
+`serverDownloadsEnabled` and `serverDownloadAllowedNetworks` control
+ZIP export separately from read access. `serverAssessmentsEnabled` and
+`serverAssessmentAllowedNetworks` control the embedded browser editor.
+`serverPrivilegedDeniedNetworks` overrides privileged CIDR permissions.
+`serverTrustedProxies` and `serverTrustForwardedClientIp` optionally
+permit validated forwarded client identities from explicitly trusted
+reverse proxies; direct VPN access uses the observed TCP peer address.
+
+The read-only PostgreSQL account remains `databaseReaderUser` with
+`databasePasswordEnv`. Assessment writes and CVE refresh use
+`databaseWriterUser`, optionally with distinct
+`databaseWriterPasswordEnv`. Secrets remain environment-sourced in
+password mode; `databaseAuth="integrated"` requires real PostgreSQL
+Windows/SSPI role mappings. The writer is not a promotion of the reader
+session. If assessment writer authentication or table permission checks
+fail, the browser editor is disabled while the public read-only site
+continues to operate.
+
+For current routes and security semantics see
+[server architecture](/manual/server.md) and the
+[assessment implementation guide](https://github.com/adeccscholar/BuildEngine-Server/blob/main/docs/ASSESSMENT-EDITOR.md).
+
+The historical November 10/October sections below describe earlier
+deployment contracts and do not supersede this newer extension.
+
+
 **Catalog snapshot, 10 November 2026:** Schema 17 declares **95 versioned library records across 62 logical IDs** and **32 `supersededBy` entries**. Execution evidence applies only to its exact FSM and binary revision. [Full catalog](/manual/libraries.md) · [Change history](/news/).
 
 **Status:** configuration reviewed **21 October 2026**. The Library-FSM is active and `admin/build-libraries.xml` now declares schema version **17**.
