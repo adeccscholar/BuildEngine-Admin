@@ -2,6 +2,59 @@
 
 [TOC|Content]
 
+## Current PostgreSQL control plane and privileged assessments (29 November 2026)
+
+The November 29 operator log confirms the Windows production listener was started
+on `10.1.1.2:8765`, four HTTP workers were ready, the PostgreSQL reader was
+enabled and the separate assessment writer was initialized. Direct VPN client
+`10.2.2.15` was admitted. These observations verify startup and authentication,
+not a complete ZIP download or assessment POST.
+
+The current server is PostgreSQL-backed for structured catalog, CVE and review
+information, including the Dashboard and REST status projections. Generated
+documentation and physical package ZIP payloads are still served from the
+managed production filesystem. New assessment editors operate inside the
+existing website under privileged network authorization; no second application
+is deployed. All unrelated GET routes remain read-only.
+
+The version-level assessment aggregates CVE decisions and independent library
+security reviews. The most restrictive component determines the combined
+red/yellow/green result. An incomplete scan, stale or high-risk CVE, or stale
+library review cannot be cleared by a favourable review in another dimension.
+The Dashboard and status page show SQL-derived counts, and the Dashboard
+includes all version decisions in an expandable history-aware inventory.
+
+**GET REST:** `/api/v1/assessments`, `/api/v1/assessments/summary`,
+`/api/v1/status`, `/api/v1/security`, `/api/v1/risk/{library}/{version}`,
+and the existing independent assessment history routes. The REST output
+includes `cveStatus` and `libraryAssessment` components. Read-only GET
+calls require no assessment write permission.
+
+**Protected POST:** `/api/v1/assessment/{library}/{version}` and
+`/api/v1/assessment/{library}/{version}/{cve}` require the assessment writer,
+matching CIDR permission and same-origin JSON validation. Reader and writer
+use independent PostgreSQL connections and explicitly configured roles.
+
+Configuration additionally supports `serverAllowedHosts`,
+`serverAssessmentsEnabled`, `serverAssessmentAllowedNetworks`,
+`serverTrustForwardedClientIp`, `serverTrustedProxies`,
+`serverPrivilegedDeniedNetworks`, and
+`databaseWriterPasswordEnv`. The ordinary listener and privileges are
+separate: `serverAllowedNetworks` may allow more clients than export
+or assessment policies. Forwarded identity is considered only for an
+explicitly trusted proxy, never from arbitrary inbound headers.
+
+[Assessment configuration, status algorithm and API](https://github.com/adeccscholar/BuildEngine-Server/blob/main/docs/ASSESSMENT-EDITOR.md)
+· [PostgreSQL design](/manual/postgresql-catalog.md)
+· [29 November operational news](/news/2026-11-29/)
+
+**Verification:** Current source integration, combined-status rendering and
+REST extensions have not yet passed a fresh production BCC64X/regression run.
+The sections below preserve earlier dated historical implementation states;
+their older read-only/GET-only statements do not describe the newer
+assessment-specific write routes.
+
+
 **Current catalog, 17 November 2026:** Schema 17 declares **116 versioned library records across 81 logical IDs**. The 10 November historical snapshot comprised 95 records across 62 IDs, including 32 `supersededBy` entries. Build success evidence remains tied to its exact FSM and binary revision. [Full catalog](/manual/libraries.md) · [Change history](/news/).
 
 **Status:** server contract reviewed 21 October 2026. The server is Common-based, but several extension/package details are still open implementation issues and are explicitly identified below.
