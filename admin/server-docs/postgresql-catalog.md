@@ -1,5 +1,37 @@
 # PostgreSQL-backed BuildEngine catalog: simplified greenfield model
 
+## Current assessment projection and database ownership (29 November 2026)
+
+The production HTTP startup was confirmed from an operator log: the
+`buildengine_reader` catalog connection and `buildengine_user`
+assessment writer were initialized successfully. The newer browser
+implementation is not a fully read-only HTTP application: it deliberately
+permits tightly scoped review writes through separate privileged POST routes.
+
+The current independent `library_security_assessment` and `cve_assessment`
+tables retain dated reviewer history and build-contract timestamps. Their
+current version-specific decisions are combined by the PostgreSQL reader
+using `AssessmentTrafficLights()`. A green library review cannot hide
+unresolved CVEs or incomplete scanning. Database-derived status and
+history drive the dashboard, library/package/security presentations,
+operations status and read-only REST projections; no relational security
+judgments are reconstructed from file directories.
+
+The current SQL assessment status is exposed through
+`GET /api/v1/assessments` (full inventory),
+`GET /api/v1/assessments/summary` (counts),
+`GET /api/v1/risk/{library}/{version}` (version detail) and
+the existing history GET routes. Individual authorized review edits
+use separate PostgreSQL writer connections. The assessment XML
+watcher is disabled when browser editing is configured to prevent
+a legacy XML replace/delete from competing with browser history.
+
+This is an additive current-state note. The older dated greenfield
+implementation sections below are retained for historical context.
+The new C++/REST aggregation is committed but **[not verified]** by
+a full current BCC64X/build-server regression test.
+
+
 ## Scope
 
 The optional central server catalog uses PostgreSQL in the local database `BuildEngine` (default localhost:5432). All tables, value lists, foreign keys and views are defined in **one** file: [BuildEngine-Admin/admin/buildengine.sql](https://github.com/adeccscholar/BuildEngine-Admin/blob/main/admin/buildengine.sql). Superseded `001-buildengine.sql`, `002-security.sql` and `verify-baseline.sql` have been deleted.
