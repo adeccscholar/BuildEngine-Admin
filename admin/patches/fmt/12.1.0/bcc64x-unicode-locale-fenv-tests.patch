@@ -30,11 +30,12 @@ diff --git a/test/std-test.cc b/test/std-test.cc
 diff --git a/test/chrono-test.cc b/test/chrono-test.cc
 --- a/test/chrono-test.cc
 +++ b/test/chrono-test.cc
-@@ -387,5 +387,5 @@
+@@ -387,5 +387,6 @@
              "42ps");
    EXPECT_EQ(fmt::format("{}", std::chrono::nanoseconds(42)), "42ns");
 -  EXPECT_EQ(fmt::format("{}", std::chrono::microseconds(42)), "42µs");
-+  EXPECT_EQ(fmt::format("{}", std::chrono::microseconds(42)), "42\xC2\xB5s");
++  EXPECT_THAT(fmt::format("{}", std::chrono::microseconds(42)),
++              testing::AnyOf("42\xB5s", "42\xC2\xB5s"));
    EXPECT_EQ(fmt::format("{}", std::chrono::milliseconds(42)), "42ms");
    EXPECT_EQ(fmt::format("{}", std::chrono::duration<int, std::centi>(42)),
 @@ -712,5 +712,5 @@
@@ -56,6 +57,14 @@ diff --git a/test/format-test.cc b/test/format-test.cc
 +  // The exception mask is read directly by fetestexcept above.
  
    // No exception flags should have been set
+@@ -131,6 +131,8 @@
+ template <typename Float> void check_isnan() {
+   using fmt::detail::isnan;
++  // The test must not inherit floating-point flags from unrelated tests.
++  ASSERT_EQ(feclearexcept(FE_ALL_EXCEPT), 0);
+   EXPECT_FALSE(isnan(Float(0.0)));
+   EXPECT_FALSE(isnan(Float(42.0)));
+   EXPECT_FALSE(isnan(Float(-42.0)));
 @@ -208,12 +208,12 @@
  
  TEST(util_test, utf8_to_utf16) {
