@@ -2,6 +2,38 @@
 
 [TOC|Content]
 
+## Server diagnostic log rotation (29 November 2026)
+
+The Common HTTP server's `ServerLog()` writes to the console, the Windows
+debug output and an open session log file. Instead of continuously appending
+to `BuildEngineServer.startup.log`, it stores diagnostic files below the
+`Logs` directory beside the server executable. This includes startup,
+HTTP routing failures, access decisions and shutdown diagnostics emitted via
+the same logger.
+
+Each new server process starts a separate file. The filename includes the
+local calendar date, startup time to milliseconds and Windows process ID:
+
+```text
+Logs/BuildEngineServer_2026-11-29_213041_152_pid-1234.log
+```
+
+A server process crossing local midnight opens a new file on its **next log
+entry**. No timer, additional worker or separate service is needed.
+Rotation and writes are synchronized by the existing mutex; the file remains
+open and flushes after each message. Older log files are retained unchanged;
+there is no automatic cleanup or retention period.
+
+The directory is derived from the executable path and is created on demand.
+If that directory is unavailable, console and Windows debugger output
+continue; file logging can only succeed when the service identity has write
+access to the executable-adjacent `Logs` directory. The previous
+`BuildEngineServer.startup.log` remains untouched by this change.
+
+**Verification:** Source committed; production BCC64X compilation, service
+account filesystem permissions and day-boundary operation remain to be
+validated on the target Windows server.
+
 ## Current PostgreSQL control plane and privileged assessments (29 November 2026)
 
 The November 29 operator log confirms the Windows production listener was started
