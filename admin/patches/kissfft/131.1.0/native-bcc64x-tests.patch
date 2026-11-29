@@ -432,3 +432,14 @@ new file mode 100644
 +             << (bPassed ? "PASS" : "FAIL") << '\n';
 +   return bPassed ? 0 : 1;
 +}
+diff --git a/kissfft-config.cmake.in b/kissfft-config.cmake.in
+--- a/kissfft-config.cmake.in
++++ b/kissfft-config.cmake.in
+@@ -24,6 +24,6 @@
+ 
+ @PACKAGE_INIT@
+ 
+-cmake_minimum_required(VERSION 3.3)
++cmake_minimum_required(VERSION 3.5)
+ 
+ # Set include glob of config files using SHARED/static component, BUILD_SHARED_LIBS by default
