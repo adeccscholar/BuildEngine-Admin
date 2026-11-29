@@ -1,2 +1,8 @@
 #include <fmt/format.h>
-int main() { return fmt::format("{}", 42) == "42" ? 0 : 1; }
+#include <print>
+int main() {
+   bool const bPassed = fmt::format("{}", 42) == "42";
+   std::println("SMOKE|CHECK|fmt-format|{}",bPassed?"PASS":"FAIL");
+   std::println("SMOKE|RESULT|{}",bPassed?"PASS":"FAIL");
+   return bPassed ? 0 : 1;
+}
