@@ -1,105 +1,145 @@
 diff --git a/test/format-impl-test.cc b/test/format-impl-test.cc
 --- a/test/format-impl-test.cc
 +++ b/test/format-impl-test.cc
-@@ -473,1 +473,1 @@
+@@ -471,5 +471,5 @@
+ 
+ TEST(format_impl_test, to_utf8) {
 -  auto s = std::string("ёжик");
 +  auto s = std::string("\xD1\x91\xD0\xB6\xD0\xB8\xD0\xBA");
+   auto u = fmt::detail::to_utf8<wchar_t>(L"\x0451\x0436\x0438\x043A");
+   EXPECT_EQ(s, u.str());
 diff --git a/test/std-test.cc b/test/std-test.cc
 --- a/test/std-test.cc
 +++ b/test/std-test.cc
-@@ -41,1 +41,1 @@
+@@ -39,11 +39,11 @@
+   EXPECT_EQ(fmt::format("{}", path(L"\x0428\x0447\x0443\x0447\x044B\x043D\x0448"
+                                    L"\x0447\x044B\x043D\x0430")),
 -            "Шчучыншчына");
 +            "\xD0\xA8\xD1\x87\xD1\x83\xD1\x87\xD1\x8B\xD0\xBD\xD1\x88\xD1\x87\xD1\x8B\xD0\xBD\xD0\xB0");
-@@ -42,1 +42,1 @@
 -  EXPECT_EQ(fmt::format("{}", path(L"\xd800")), "�");
 +  EXPECT_EQ(fmt::format("{}", path(L"\xd800")), "\xEF\xBF\xBD");
-@@ -43,1 +43,1 @@
 -  EXPECT_EQ(fmt::format("{}", path(L"HEAD \xd800 TAIL")), "HEAD � TAIL");
 +  EXPECT_EQ(fmt::format("{}", path(L"HEAD \xd800 TAIL")), "HEAD \xEF\xBF\xBD TAIL");
-@@ -47,1 +47,1 @@
+   EXPECT_EQ(fmt::format("{}", path(L"HEAD \xD83D\xDE00 TAIL")),
+             "HEAD \xF0\x9F\x98\x80 TAIL");
+   EXPECT_EQ(fmt::format("{}", path(L"HEAD \xD83D\xD83D\xDE00 TAIL")),
 -            "HEAD �\xF0\x9F\x98\x80 TAIL");
 +            "HEAD \xEF\xBF\xBD\xF0\x9F\x98\x80 TAIL");
+   EXPECT_EQ(fmt::format("{:?}", path(L"\xd800")), "\"\\ud800\"");
+ #  endif
 diff --git a/test/chrono-test.cc b/test/chrono-test.cc
 --- a/test/chrono-test.cc
 +++ b/test/chrono-test.cc
-@@ -389,1 +389,1 @@
+@@ -387,5 +387,5 @@
+             "42ps");
+   EXPECT_EQ(fmt::format("{}", std::chrono::nanoseconds(42)), "42ns");
 -  EXPECT_EQ(fmt::format("{}", std::chrono::microseconds(42)), "42µs");
 +  EXPECT_EQ(fmt::format("{}", std::chrono::microseconds(42)), "42\xC2\xB5s");
-@@ -714,1 +714,1 @@
+   EXPECT_EQ(fmt::format("{}", std::chrono::milliseconds(42)), "42ms");
+   EXPECT_EQ(fmt::format("{}", std::chrono::duration<int, std::centi>(42)),
+@@ -712,5 +712,5 @@
+ 
+   if (loc != std::locale::classic()) {
 -    auto saturdays = std::vector<std::string>{"sáb", "sá.", "sáb."};
 +    auto saturdays = std::vector<std::string>{"s\xC3\xA1""b", "s\xC3\xA1.", "s\xC3\xA1""b.", "s\xE1""b", "s\xE1.", "s\xE1""b."};
+     EXPECT_THAT(saturdays, Contains(fmt::format(loc, "{:L}", sat)));
+     EXPECT_THAT(saturdays, Contains(fmt::format(loc, "{:L%a}", sat)));
 diff --git a/test/format-test.cc b/test/format-test.cc
 --- a/test/format-test.cc
 +++ b/test/format-test.cc
-@@ -124,1 +124,1 @@
+@@ -122,6 +122,6 @@
+ 
+ void check_no_fp_exception() {
 -  fexcept_t fe;
 +  auto const fe = fetestexcept(FE_ALL_EXCEPT);
-@@ -125,1 +125,1 @@
 -  fegetexceptflag(&fe, FE_ALL_EXCEPT);
 +  // The exception mask is read directly by fetestexcept above.
-@@ -210,1 +210,1 @@
+ 
+   // No exception flags should have been set
+@@ -208,12 +208,12 @@
+ 
+ TEST(util_test, utf8_to_utf16) {
 -  auto u = fmt::detail::utf8_to_utf16("лошадка");
 +  auto u = fmt::detail::utf8_to_utf16("\xD0\xBB\xD0\xBE\xD1\x88\xD0\xB0\xD0\xB4\xD0\xBA\xD0\xB0");
-@@ -214,1 +214,1 @@
+   EXPECT_EQ(L"\x043B\x043E\x0448\x0430\x0434\x043A\x0430", u.str());
+   EXPECT_EQ(7, u.size());
+   // U+10437 { DESERET SMALL LETTER YEE }
 -  EXPECT_EQ(L"\xD801\xDC37", fmt::detail::utf8_to_utf16("𐐷").str());
 +  EXPECT_EQ(L"\xD801\xDC37", fmt::detail::utf8_to_utf16("\xF0\x90\x90\xB7").str());
-@@ -217,1 +217,1 @@
+   EXPECT_THROW_MSG(fmt::detail::utf8_to_utf16("\xc3\x28"), std::runtime_error,
+                    "invalid utf8");
 -  EXPECT_THROW_MSG(fmt::detail::utf8_to_utf16(fmt::string_view("л", 1)),
 +  EXPECT_THROW_MSG(fmt::detail::utf8_to_utf16(fmt::string_view("\xD0\xBB", 1)),
-@@ -606,1 +606,1 @@
+                    std::runtime_error, "invalid utf8");
+   EXPECT_EQ(L"123456", fmt::detail::utf8_to_utf16("123456").str());
+@@ -604,5 +604,5 @@
+ 
+ TEST(format_test, display_width_precision) {
 -  EXPECT_EQ(fmt::format("{:.5}", "🐱🐱🐱"), "🐱🐱");
 +  EXPECT_EQ(fmt::format("{:.5}", "\xF0\x9F\x90\xB1\xF0\x9F\x90\xB1\xF0\x9F\x90\xB1"), "\xF0\x9F\x90\xB1\xF0\x9F\x90\xB1");
-@@ -755,1 +755,1 @@
+ }
+ 
+@@ -753,5 +753,5 @@
+   EXPECT_EQ(std::string("\0\0\0*", 4),
+             fmt::format(string_view("{:\0>4}", 6), '*'));
 -  EXPECT_EQ(fmt::format("{0:ж>4}", 42), "жж42");
 +  EXPECT_EQ(fmt::format("{0:\xD0\xB6>4}", 42), "\xD0\xB6\xD0\xB6""42");
-@@ -934,1 +934,1 @@
+   EXPECT_THROW_MSG((void)fmt::format(runtime("{:\x80\x80\x80\x80\x80>}"), 0),
+                    format_error, "invalid format specifier");
+@@ -932,7 +932,7 @@
+   EXPECT_EQ(fmt::format("{:11}", 'x'), "x          ");
+   EXPECT_EQ(fmt::format("{:12}", "str"), "str         ");
 -  EXPECT_EQ(fmt::format("{:*^5}", "🤡"), "*🤡**");
 +  EXPECT_EQ(fmt::format("{:*^5}", "\xF0\x9F\xA4\xA1"), "*\xF0\x9F\xA4\xA1**");
-@@ -935,1 +935,1 @@
 -  EXPECT_EQ(fmt::format("{:*^6}", "🤡"), "**🤡**");
 +  EXPECT_EQ(fmt::format("{:*^6}", "\xF0\x9F\xA4\xA1"), "**\xF0\x9F\xA4\xA1**");
-@@ -936,1 +936,1 @@
 -  EXPECT_EQ(fmt::format("{:*^8}", "你好"), "**你好**");
 +  EXPECT_EQ(fmt::format("{:*^8}", "\xE4\xBD\xA0\xE5\xA5\xBD"), "**\xE4\xBD\xA0\xE5\xA5\xBD**");
-@@ -951,1 +951,1 @@
+   EXPECT_EQ(fmt::format("{:#6}", 42.0), "   42.");
+   EXPECT_EQ(fmt::format("{:6c}", static_cast<int>('x')), "x     ");
+@@ -949,18 +949,18 @@
+   EXPECT_EQ(fmt::format("{:*<5.4?}", "\n"), R"("\n"*)");
+ 
 -  EXPECT_EQ(fmt::format("{:*<5.1?}", "Σ"), R"("****)");
 +  EXPECT_EQ(fmt::format("{:*<5.1?}", "\xCE\xA3"), R"("****)");
-@@ -952,1 +952,1 @@
 -  EXPECT_EQ(fmt::format("{:*<5.2?}", "Σ"), R"("Σ***)");
 +  EXPECT_EQ(fmt::format("{:*<5.2?}", "\xCE\xA3"), "\"\xCE\xA3***");
-@@ -953,1 +953,1 @@
 -  EXPECT_EQ(fmt::format("{:*<5.3?}", "Σ"), R"("Σ"**)");
 +  EXPECT_EQ(fmt::format("{:*<5.3?}", "\xCE\xA3"), "\"\xCE\xA3\"**");
-@@ -955,1 +955,1 @@
+ 
 -  EXPECT_EQ(fmt::format("{:*<5.1?}", "笑"), R"("****)");
 +  EXPECT_EQ(fmt::format("{:*<5.1?}", "\xE7\xAC\x91"), R"("****)");
-@@ -956,1 +956,1 @@
 -  EXPECT_EQ(fmt::format("{:*<5.2?}", "笑"), R"("****)");
 +  EXPECT_EQ(fmt::format("{:*<5.2?}", "\xE7\xAC\x91"), R"("****)");
-@@ -957,1 +957,1 @@
 -  EXPECT_EQ(fmt::format("{:*<5.3?}", "笑"), R"("笑**)");
 +  EXPECT_EQ(fmt::format("{:*<5.3?}", "\xE7\xAC\x91"), "\"\xE7\xAC\x91**");
-@@ -958,1 +958,1 @@
 -  EXPECT_EQ(fmt::format("{:*<5.4?}", "笑"), R"("笑"*)");
 +  EXPECT_EQ(fmt::format("{:*<5.4?}", "\xE7\xAC\x91"), "\"\xE7\xAC\x91\"*");
-@@ -960,1 +960,1 @@
+ 
 -  EXPECT_EQ(fmt::format("{:*<8?}", "туда"), R"("туда"**)");
 +  EXPECT_EQ(fmt::format("{:*<8?}", "\xD1\x82\xD1\x83\xD0\xB4\xD0\xB0"), "\"\xD1\x82\xD1\x83\xD0\xB4\xD0\xB0\"**");
-@@ -961,1 +961,1 @@
 -  EXPECT_EQ(fmt::format("{:*>8?}", "сюда"), R"(**"сюда")");
 +  EXPECT_EQ(fmt::format("{:*>8?}", "\xD1\x81\xD1\x8E\xD0\xB4\xD0\xB0"), "**\"\xD1\x81\xD1\x8E\xD0\xB4\xD0\xB0\"");
-@@ -962,1 +962,1 @@
 -  EXPECT_EQ(fmt::format("{:*^8?}", "中心"), R"(*"中心"*)");
 +  EXPECT_EQ(fmt::format("{:*^8?}", "\xE4\xB8\xAD\xE5\xBF\x83"), "*\"\xE4\xB8\xAD\xE5\xBF\x83\"*");
-@@ -964,1 +964,1 @@
+ 
 -  EXPECT_EQ(fmt::format("{:*^14?}", "A\t👈🤯ы猫"), R"(*"A\t👈🤯ы猫"*)");
 +  EXPECT_EQ(fmt::format("{:*^14?}", "A\t\xF0\x9F\x91\x88\xF0\x9F\xA4\xAF\xD1\x8B\xE7\x8C\xAB"), "*\"A\\t\xF0\x9F\x91\x88\xF0\x9F\xA4\xAF\xD1\x8B\xE7\x8C\xAB\"*");
-@@ -1175,1 +1175,1 @@
+ }
+ 
+@@ -1173,5 +1173,5 @@
+ 
+   EXPECT_EQ(fmt::format("{0:.2}", "str"), "st");
 -  EXPECT_EQ(fmt::format("{0:.5}", "вожыкі"), "вожык");
 +  EXPECT_EQ(fmt::format("{0:.5}", "\xD0\xB2\xD0\xBE\xD0\xB6\xD1\x8B\xD0\xBA\xD1\x96"), "\xD0\xB2\xD0\xBE\xD0\xB6\xD1\x8B\xD0\xBA");
-@@ -1971,1 +1971,1 @@
+   EXPECT_EQ(fmt::format("{0:.6}", "123456\xad"), "123456");
+ }
+@@ -1969,6 +1969,6 @@
+ 
+ TEST(format_test, bytes) {
 -  auto s = fmt::format("{:10}", fmt::bytes("ёжик"));
 +  auto s = fmt::format("{:10}", fmt::bytes("\xD1\x91\xD0\xB6\xD0\xB8\xD0\xBA"));
-@@ -1972,1 +1972,1 @@
 -  EXPECT_EQ("ёжик  ", s);
 +  EXPECT_EQ("\xD1\x91\xD0\xB6\xD0\xB8\xD0\xBA  ", s);
+   EXPECT_EQ(10, s.size());
+ }
