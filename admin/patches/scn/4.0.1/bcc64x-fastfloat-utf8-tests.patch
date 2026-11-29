@@ -132,3 +132,34 @@ diff --git a/tests/unittests/impl_tests/string_reader_test.cpp b/tests/unittests
 -    EXPECT_TRUE(this->check_value(val, "öä"));
 +    EXPECT_TRUE(this->check_value(val, "\xC3\xB6\xC3\xA4"));
  }
+diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and_fill_test.cpp
+--- a/tests/unittests/align_and_fill_test.cpp
++++ b/tests/unittests/align_and_fill_test.cpp
+@@ -615,11 +615,11 @@
+ }
+ 
+ TEST(CustomPrecisionTest, SingleWidthText)
+ {
+-    auto r = scn::scan<std::string>("åäö", "{:.2}");
++    auto r = scn::scan<std::string>("\xC3\xA5\xC3\xA4\xC3\xB6", "{:.2}");
+     ASSERT_TRUE(r);
+-    EXPECT_EQ(r->value(), "åä");
++    EXPECT_EQ(r->value(), "\xC3\xA5\xC3\xA4");
+-    EXPECT_STREQ(r->begin(), "ö");
++    EXPECT_STREQ(r->begin(), "\xC3\xB6");
+ }
+ 
+ TEST(CustomPrecisionTest, DoubleWidthEmoji)
+diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
+--- a/tests/unittests/impl_tests/text_width_test.cpp
++++ b/tests/unittests/impl_tests/text_width_test.cpp
+@@ -32,8 +32,8 @@
+ TEST(CalculateTextWidthTest, SingleWidthCodePoint)
+ {
+-    EXPECT_EQ(scn::impl::calculate_valid_text_width("ä"sv), 1);
++    EXPECT_EQ(scn::impl::calculate_valid_text_width("\xC3\xA4"sv), 1);
+ }
+ TEST(CalculateTextWidthTest, EmojiWidth)
+ {
+     EXPECT_EQ(scn::impl::calculate_valid_text_width("😀"sv), 2);
+ }
