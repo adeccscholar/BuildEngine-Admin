@@ -18,6 +18,7 @@ diff --git a/src/scn/impl.cpp b/src/scn/impl.cpp
  
          return static_cast<fast_float::chars_format>(format_flags);
      }
+
 diff --git a/tests/unittests/impl_tests/float_reader_test.cpp b/tests/unittests/impl_tests/float_reader_test.cpp
 --- a/tests/unittests/impl_tests/float_reader_test.cpp
 +++ b/tests/unittests/impl_tests/float_reader_test.cpp
@@ -35,6 +36,7 @@ diff --git a/tests/unittests/impl_tests/float_reader_test.cpp b/tests/unittests/
  // PPC long double is wonky
  #define SCN_LONG_DOUBLE_WIDTH 0
  #else
+
 diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and_fill_test.cpp
 --- a/tests/unittests/align_and_fill_test.cpp
 +++ b/tests/unittests/align_and_fill_test.cpp
@@ -50,6 +52,7 @@ diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and
      EXPECT_EQ(*r->begin(), '\0');
  }
 
+
 diff --git a/tests/unittests/compilefail_tests/CMakeLists.txt b/tests/unittests/compilefail_tests/CMakeLists.txt
 --- a/tests/unittests/compilefail_tests/CMakeLists.txt
 +++ b/tests/unittests/compilefail_tests/CMakeLists.txt
@@ -61,6 +64,7 @@ diff --git a/tests/unittests/compilefail_tests/CMakeLists.txt b/tests/unittests/
      icm_add_multiple_build_failure_tests(
              SOURCES ${buildfail_sources}
              PREFIX scn-compilefail
+
 
 diff --git a/tests/unittests/unicode_test.cpp b/tests/unittests/unicode_test.cpp
 --- a/tests/unittests/unicode_test.cpp
@@ -90,6 +94,7 @@ diff --git a/tests/unittests/unicode_test.cpp b/tests/unittests/unicode_test.cpp
                char32_t{0x1f600});
  }
 
+
 diff --git a/tests/unittests/scan_test.cpp b/tests/unittests/scan_test.cpp
 --- a/tests/unittests/scan_test.cpp
 +++ b/tests/unittests/scan_test.cpp
@@ -102,6 +107,7 @@ diff --git a/tests/unittests/scan_test.cpp b/tests/unittests/scan_test.cpp
      ASSERT_TRUE(result);
      EXPECT_EQ(result->value(), 0xe4);
  }
+
 
 diff --git a/tests/unittests/impl_tests/string_reader_test.cpp b/tests/unittests/impl_tests/string_reader_test.cpp
 --- a/tests/unittests/impl_tests/string_reader_test.cpp
@@ -132,6 +138,7 @@ diff --git a/tests/unittests/impl_tests/string_reader_test.cpp b/tests/unittests
 -    EXPECT_TRUE(this->check_value(val, "öä"));
 +    EXPECT_TRUE(this->check_value(val, "\xC3\xB6\xC3\xA4"));
  }
+
 diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and_fill_test.cpp
 --- a/tests/unittests/align_and_fill_test.cpp
 +++ b/tests/unittests/align_and_fill_test.cpp
@@ -150,6 +157,7 @@ diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and
  }
  
  TEST(CustomPrecisionTest, DoubleWidthEmoji)
+
 diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
 --- a/tests/unittests/impl_tests/text_width_test.cpp
 +++ b/tests/unittests/impl_tests/text_width_test.cpp
@@ -163,108 +171,168 @@ diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/im
  {
      EXPECT_EQ(scn::impl::calculate_valid_text_width("😀"sv), 2);
  }
+
 diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
 --- a/tests/unittests/impl_tests/text_width_test.cpp
 +++ b/tests/unittests/impl_tests/text_width_test.cpp
-@@ -38,1 +38,1 @@
+@@ -37,3 +37,3 @@
+ {
 -    EXPECT_EQ(scn::impl::calculate_valid_text_width("😀"sv), 2);
 +    EXPECT_EQ(scn::impl::calculate_valid_text_width("\xF0\x9F\x98\x80"sv), 2);
+ }
+
 diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
 --- a/tests/unittests/impl_tests/text_width_test.cpp
 +++ b/tests/unittests/impl_tests/text_width_test.cpp
-@@ -53,1 +53,1 @@
+@@ -52,3 +52,3 @@
+ {
 -    auto v = scn::impl::take_width("åäö"sv, 1);
 +    auto v = scn::impl::take_width("\xC3\xA5\xC3\xA4\xC3\xB6"sv, 1);
+     EXPECT_THAT(v, testing::ElementsAre(0xc3, 0xa5));
+
 diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
 --- a/tests/unittests/impl_tests/text_width_test.cpp
 +++ b/tests/unittests/impl_tests/text_width_test.cpp
-@@ -58,1 +58,1 @@
+@@ -57,3 +57,3 @@
+ {
 -    auto v = scn::impl::take_width("åäö"sv, 2);
 +    auto v = scn::impl::take_width("\xC3\xA5\xC3\xA4\xC3\xB6"sv, 2);
+     EXPECT_THAT(v, testing::ElementsAre(0xc3, 0xa5, 0xc3, 0xa4));
+
 diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
 --- a/tests/unittests/impl_tests/text_width_test.cpp
 +++ b/tests/unittests/impl_tests/text_width_test.cpp
-@@ -68,1 +68,1 @@
+@@ -67,3 +67,3 @@
+ {
 -    auto v = scn::impl::take_width("åäö"sv, 2);
 +    auto v = scn::impl::take_width("\xC3\xA5\xC3\xA4\xC3\xB6"sv, 2);
+     for (auto it = v.begin(); it != v.end(); ++it) {
+
 diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
 --- a/tests/unittests/impl_tests/text_width_test.cpp
 +++ b/tests/unittests/impl_tests/text_width_test.cpp
-@@ -109,1 +109,1 @@
+@@ -108,3 +108,3 @@
+ {
 -    auto v = scn::impl::take_width("aä"sv, 2);
 +    auto v = scn::impl::take_width("a\xC3\xA4"sv, 2);
+ 
+
 diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and_fill_test.cpp
 --- a/tests/unittests/align_and_fill_test.cpp
 +++ b/tests/unittests/align_and_fill_test.cpp
-@@ -627,1 +627,1 @@
+@@ -626,3 +626,3 @@
+ {
 -    auto r = scn::scan<std::string>("😂a", "{:.2}");
 +    auto r = scn::scan<std::string>("\xF0\x9F\x98\x82" "a", "{:.2}");
+     ASSERT_TRUE(r);
+
 diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and_fill_test.cpp
 --- a/tests/unittests/align_and_fill_test.cpp
 +++ b/tests/unittests/align_and_fill_test.cpp
-@@ -629,1 +629,1 @@
+@@ -628,3 +628,3 @@
+     ASSERT_TRUE(r);
 -    EXPECT_EQ(r->value(), "😂");
 +    EXPECT_EQ(r->value(), "\xF0\x9F\x98\x82");
+     EXPECT_STREQ(r->begin(), "a");
+
 diff --git a/tests/unittests/impl_tests/read_algorithms_test.cpp b/tests/unittests/impl_tests/read_algorithms_test.cpp
 --- a/tests/unittests/impl_tests/read_algorithms_test.cpp
 +++ b/tests/unittests/impl_tests/read_algorithms_test.cpp
-@@ -148,1 +148,1 @@
+@@ -147,3 +147,3 @@
+ {
 -    auto src = "äö"sv;
 +    auto src = "\xC3\xA4\xC3\xB6"sv;
-@@ -151,1 +151,1 @@
+     auto [it, cp] = scn::impl::read_code_point_into(src);
+@@ -150,3 +150,3 @@
+     EXPECT_EQ(it, src.begin() + 2);
 -    EXPECT_EQ(cp, "ä"sv);
 +    EXPECT_EQ(cp, "\xC3\xA4"sv);
-@@ -155,1 +155,1 @@
+ }
+@@ -154,3 +154,3 @@
+ {
 -    auto src = make_non_contiguous_buffer_range("äö");
 +    auto src = make_non_contiguous_buffer_range("\xC3\xA4\xC3\xB6");
-@@ -158,1 +158,1 @@
+     auto [it, cp] = scn::impl::read_code_point_into(src);
+@@ -157,3 +157,3 @@
+     EXPECT_EQ(it, scn::ranges::next(src.begin(), 2));
 -    EXPECT_EQ(cp, "ä"sv);
 +    EXPECT_EQ(cp, "\xC3\xA4"sv);
-@@ -165,1 +165,1 @@
+ }
+@@ -164,3 +164,3 @@
+ {
 -    auto src = "aäö"sv;
 +    auto src = "a\xC3\xA4\xC3\xB6"sv;
-@@ -172,1 +172,1 @@
+     auto it = scn::impl::read_exactly_n_code_points(src, 3);
+@@ -171,3 +171,3 @@
+ {
 -    auto src = make_non_contiguous_buffer_range("aäö");
 +    auto src = make_non_contiguous_buffer_range("a\xC3\xA4\xC3\xB6");
-@@ -179,1 +179,1 @@
+     auto it = scn::impl::read_exactly_n_code_points(src, 3);
+@@ -178,3 +178,3 @@
+ {
 -    auto src = "aäö"sv;
 +    auto src = "a\xC3\xA4\xC3\xB6"sv;
-@@ -186,1 +186,1 @@
+     auto it = scn::impl::read_exactly_n_code_points(src, 2);
+@@ -185,3 +185,3 @@
+ {
 -    auto src = make_non_contiguous_buffer_range("aäö");
 +    auto src = make_non_contiguous_buffer_range("a\xC3\xA4\xC3\xB6");
-@@ -193,1 +193,1 @@
+     auto it = scn::impl::read_exactly_n_code_points(src, 2);
+@@ -192,3 +192,3 @@
+ {
 -    auto src = "aäö"sv;
 +    auto src = "a\xC3\xA4\xC3\xB6"sv;
-@@ -199,1 +199,1 @@
+     auto it = scn::impl::read_exactly_n_code_points(src, 4);
+@@ -198,3 +198,3 @@
+ {
 -    auto src = make_non_contiguous_buffer_range("aäö");
 +    auto src = make_non_contiguous_buffer_range("a\xC3\xA4\xC3\xB6");
-@@ -353,1 +353,1 @@
+     auto it = scn::impl::read_exactly_n_code_points(src, 4);
+@@ -352,3 +352,3 @@
+ {
 -    auto src = "a😊b"sv;
 +    auto src = "a\xF0\x9F\x98\x8A""b"sv;
-@@ -359,1 +359,1 @@
+     auto it = scn::impl::read_until_code_point(src, is_smiling_emoji);
+@@ -358,3 +358,3 @@
+ {
 -    auto src = make_non_contiguous_buffer_range("a😊b");
 +    auto src = make_non_contiguous_buffer_range("a\xF0\x9F\x98\x8A""b");
-@@ -365,1 +365,1 @@
+     auto it = scn::impl::read_until_code_point(src, is_smiling_emoji);
+@@ -364,3 +364,3 @@
+ {
 -    auto src = "😊ab"sv;
 +    auto src = "\xF0\x9F\x98\x8A""ab"sv;
-@@ -371,1 +371,1 @@
+     auto it = scn::impl::read_until_code_point(src, is_smiling_emoji);
+@@ -370,3 +370,3 @@
+ {
 -    auto src = make_non_contiguous_buffer_range("😊ab");
 +    auto src = make_non_contiguous_buffer_range("\xF0\x9F\x98\x8A""ab");
+     auto it = scn::impl::read_until_code_point(src, is_smiling_emoji);
+
 diff --git a/tests/unittests/impl_tests/find_fast_test.cpp b/tests/unittests/impl_tests/find_fast_test.cpp
 --- a/tests/unittests/impl_tests/find_fast_test.cpp
 +++ b/tests/unittests/impl_tests/find_fast_test.cpp
-@@ -48,1 +48,1 @@
+@@ -47,3 +47,3 @@
+     auto src =
 -        "\360,l\377\377\377\377\377\377\377\377ን ጉሮሮ ?T  ላU\213\230\263\255\341\341ጋed sample plain-te\341\213\265\341"sv;
 +        "\360,l\377\377\377\377\377\377\377\377\xE1\x8A\x95 \xE1\x8C\x89\xE1\x88\xAE\xE1\x88\xAE ?T  \xE1\x88\x8BU\213\230\263\255\341\341\xE1\x8C\x8B""ed sample plain-te\341\213\265\341"sv;
-@@ -87,1 +87,1 @@
+     ASSERT_EQ(src.size(), 64);
+@@ -86,3 +86,3 @@
+     auto src =
 -        "\360,l\215\210ተውን ጉሮሮ ?T  ላU\213\230\263\255\341\341ጋed sample plain\214\211ሮ\265\341"sv;
 +        "\360,l\215\210\xE1\x89\xB0\xE1\x8B\x8D\xE1\x8A\x95 \xE1\x8C\x89\xE1\x88\xAE\xE1\x88\xAE ?T  \xE1\x88\x8BU\213\230\263\255\341\341\xE1\x8C\x8B""ed sample plain\214\211\xE1\x88\xAE\265\341"sv;
-@@ -125,1 +125,1 @@
+     ASSERT_EQ(src.size(), 64);
+@@ -124,3 +124,3 @@
+ {
 -    auto src = "plain\214\211ሮ\265\341"sv;
 +    auto src = "plain\214\211\xE1\x88\xAE\265\341"sv;
-@@ -130,1 +130,1 @@
+     EXPECT_EQ(scn::impl::find_classic_space_narrow_fast(src), src.end());
+@@ -129,3 +129,3 @@
+ {
 -    auto src = "plain\214\211ሮ\265Ṗn̹\226n̰\002"sv;
 +    auto src = "plain\214\211\xE1\x88\xAE\265\xE1\xB9\x96n\xCC\xB9\226n\xCC\xB0\002"sv;
-@@ -136,1 +136,1 @@
+     EXPECT_EQ(scn::impl::find_classic_space_narrow_fast(src), src.end());
+@@ -135,3 +135,3 @@
+ {
 -    auto input = "😂\n"sv;
 +    auto input = "\xF0\x9F\x98\x82\n"sv;
