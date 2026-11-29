@@ -37,6 +37,26 @@ access to the executable-adjacent `Logs` directory. The previous
 account filesystem permissions and day-boundary operation remain to be
 validated on the target Windows server.
 
+## Cooperative shutdown of CVE refresh and nonblocking log-file mutex
+
+Server and CVE progress messages share one process-wide file logger. Console and
+Windows debugger writes are outside its file mutex; file creation, rotation
+and append/flush remain serialized. Existing daily and per-start filenames
+and historical retention are unchanged.
+
+Windows Service Control Manager stop requests propagate through the server
+stop token into the CVE scanning worker. The scanner now checks cancellation
+between libraries and CVE enrichment records. Provider JSON downloads via
+libcurl have a transfer progress cancellation callback; NVD rate limits
+and transient provider retry delays use stop-aware waits instead of
+uninterruptible sleeps. Existing HTTP timeouts still bound transport failures
+when no stop is requested. A cancelled scan does not publish an incomplete
+final provider-enrichment result as a successful refresh.
+
+This does not forcibly terminate a running PostgreSQL write, XML file read,
+or an unrelated HTTP request handler. The scanner and logger shutdown behavior
+must still be validated under the target BCC64X Windows service runtime.
+
 ## Current PostgreSQL control plane and privileged assessments (29 November 2026)
 
 The November 29 operator log confirms the Windows production listener was started
