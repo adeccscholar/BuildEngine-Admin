@@ -19259,8 +19259,9 @@
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
          <argument value="-DLibdeflateGDeflate_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\libdeflate-gdeflate\cmake"/>
       </smoke></library>
-   <library id="jsoncpp" version="1.9.6" category="data" timestamp="2026-11-29T15:35:00Z">
+   <library id="jsoncpp" version="1.9.6" category="data" timestamp="2026-11-29T16:50:00Z">
       <metadata name="jsoncpp" supplier="JsonCpp contributors" homepage="https://github.com/open-source-parsers/jsoncpp" description="JSON parser and writer with shared-library CMake package." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
+      <security><repository url="https://github.com/open-source-parsers/jsoncpp.git" ref="1.9.6" commit="89e2973c754a9c02a49974d839779b151e95afd6"/></security>
       <source>
          <download url="https://github.com/open-source-parsers/jsoncpp/archive/refs/tags/{LibraryVersion}.tar.gz" archive="jsoncpp-{LibraryVersion}.tar.gz"/>
          <extract format="libarchive" root="jsoncpp-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="include\json\json.h"/><require path="LICENSE"/></extract>
@@ -19292,9 +19293,10 @@
       <smoke id="consumer" scope="package" source="smokes\jsoncpp\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="jsoncpp-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\jsoncpp\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="jsoncpp-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="verdict" version="1.4.5" category="math" timestamp="2026-11-29T16:30:00Z">
+   <library id="verdict" version="1.4.5" category="math" timestamp="2026-11-29T16:50:00Z">
       <dependency library="googletest" version="1.18.0"/>
       <metadata name="verdict" supplier="Sandia National Laboratories" homepage="https://github.com/sandialabs/verdict" description="Finite element mesh quality metrics." licenseSignal="green"><license name="BSD-3-Clause" spdx="BSD-3-Clause" file="LICENSE"/></metadata>
+      <security><repository url="https://github.com/sandialabs/verdict.git" ref="1.4.5" commit="220188cf8707dd79119d0c3658afd2b3612dda5b"/></security>
       <source>
          <download url="https://github.com/sandialabs/verdict/archive/refs/tags/{LibraryVersion}.tar.gz" archive="verdict-{LibraryVersion}.tar.gz"/>
          <extract format="libarchive" root="verdict-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="verdict.h"/><require path="LICENSE"/></extract>
@@ -19326,10 +19328,11 @@
       <smoke id="consumer" scope="package" source="smokes\verdict\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="verdict-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\verdict\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="verdict-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="scn" version="4.0.1" category="data" timestamp="2026-11-29T16:30:00Z">
+   <library id="scn" version="4.0.1" category="data" timestamp="2026-11-29T16:50:00Z">
       <dependency library="fast_float" version="8.3.3"/>
       <dependency library="googletest" version="1.18.0"/>
       <metadata name="scn" supplier="scnlib contributors" homepage="https://github.com/eliaskosunen/scnlib" description="Modern formatted input and scanning library." licenseSignal="green"><license name="Apache-2.0" spdx="Apache-2.0" file="LICENSE"/></metadata>
+      <security><repository url="https://github.com/eliaskosunen/scnlib.git" ref="v4.0.1" commit="e937be1a52588621b406d58ce8614f96bb5de747"/></security>
       <source>
          <download url="https://github.com/eliaskosunen/scnlib/archive/refs/tags/v{LibraryVersion}.tar.gz" archive="scn-{LibraryVersion}.tar.gz"/>
          <extract format="libarchive" root="scnlib-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="include\scn\scan.h"/><require path="LICENSE"/></extract>
@@ -19368,8 +19371,9 @@
       <smoke id="consumer" scope="package" source="smokes\scn\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="scn-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\scn\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="scn-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="kissfft" version="131.1.0" category="math" timestamp="2026-11-29T16:08:00Z">
+   <library id="kissfft" version="131.1.0" category="math" timestamp="2026-11-29T16:50:00Z">
       <metadata name="kissfft" supplier="KissFFT contributors" homepage="https://github.com/mborgerding/kissfft" description="FFT transform library, double precision shared ABI for VTK." licenseSignal="green"><license name="BSD-3-Clause" spdx="BSD-3-Clause" file="COPYING"/></metadata>
+      <security><repository url="https://github.com/mborgerding/kissfft.git" ref="131.1.0" commit="8f47a67f595a6641c566087bf5277034be64f24d"/></security>
       <source>
          <download url="https://github.com/mborgerding/kissfft/archive/refs/tags/{LibraryVersion}.tar.gz" archive="kissfft-{LibraryVersion}.tar.gz"/>
          <extract format="libarchive" root="kissfft-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="kiss_fft.h"/><require path="COPYING"/></extract>
@@ -19404,8 +19408,9 @@
       <smoke id="consumer" scope="package" source="smokes\kissfft\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="kissfft-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\kissfft\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="kissfft-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="fmt" version="12.1.0" category="data" timestamp="2026-11-29T15:35:00Z">
+   <library id="fmt" version="12.1.0" category="data" timestamp="2026-11-29T16:50:00Z">
       <metadata name="fmt" supplier="fmtlib contributors" homepage="https://github.com/fmtlib/fmt" description="Format string processing library as shared DLL." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
+      <security><repository url="https://github.com/fmtlib/fmt.git" ref="12.1.0" commit="407c905e45ad75fc29bf0f9bb7c5c2fd3475976f"/></security>
       <source>
          <download url="https://github.com/fmtlib/fmt/archive/refs/tags/{LibraryVersion}.tar.gz" archive="fmt-{LibraryVersion}.tar.gz"/>
          <extract format="libarchive" root="fmt-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="include\fmt\format.h"/><require path="LICENSE"/></extract>
@@ -19436,8 +19441,9 @@
       <smoke id="consumer" scope="package" source="smokes\fmt\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="fmt-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\fmt\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="fmt-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="pegtl" version="2.8.3" category="data" timestamp="2026-11-29T15:35:00Z">
+   <library id="pegtl" version="2.8.3" category="data" timestamp="2026-11-29T16:50:00Z">
       <metadata artifactType="interface" name="pegtl" supplier="taocpp contributors" homepage="https://github.com/taocpp/PEGTL" description="Header-only Parsing Expression Grammar Template Library." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
+      <security><repository url="https://github.com/taocpp/PEGTL.git" ref="2.8.3" commit="47e878ad4fd72c91253c9d47b6f17e001ca2dfcf"/></security>
       <source>
          <download url="https://github.com/taocpp/PEGTL/archive/refs/tags/{LibraryVersion}.tar.gz" archive="pegtl-{LibraryVersion}.tar.gz"/>
          <extract format="libarchive" root="PEGTL-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="include\tao\pegtl.hpp"/><require path="LICENSE"/></extract>
@@ -19463,9 +19469,10 @@
       <smoke id="consumer" scope="package" source="smokes\pegtl\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="pegtl-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\pegtl\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="pegtl-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="loguru" version="2.2.0" category="logging" timestamp="2026-11-29T16:30:00Z">
+   <library id="loguru" version="2.2.0" category="logging" timestamp="2026-11-29T16:50:00Z">
       <dependency library="fmt" version="12.1.0"/>
       <metadata name="Loguru" supplier="Emil Ernerfeldt and contributors" homepage="https://github.com/emilk/loguru" description="Lightweight C++ logging library, standalone shared DLL linked to managed fmt." licenseSignal="green"><license name="The Unlicense" spdx="Unlicense" file="LICENSE"/></metadata>
+      <security><repository url="https://github.com/emilk/loguru.git" ref="v2.2.0" commit="ba2240d19baedc5a6727383040ff309810f0f825"/></security>
       <source>
          <download url="https://github.com/emilk/loguru/archive/refs/tags/v{LibraryVersion}.tar.gz" archive="loguru-{LibraryVersion}.tar.gz"/>
          <extract format="libarchive" root="loguru-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="loguru.hpp"/><require path="loguru.cpp"/><require path="LICENSE"/></extract>
