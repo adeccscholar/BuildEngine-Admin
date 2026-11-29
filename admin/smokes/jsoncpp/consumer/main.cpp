@@ -1,2 +1,10 @@
 #include <json/json.h>
-int main() { Json::Value aValue; aValue["ok"] = 42; return aValue["ok"].asInt() == 42 ? 0 : 1; }
+#include <print>
+int main() {
+   Json::Value aValue;
+   aValue["ok"] = 42;
+   bool const bPassed = aValue["ok"].asInt() == 42;
+   std::println("SMOKE|CHECK|jsoncpp-roundtrip|{}",bPassed?"PASS":"FAIL");
+   std::println("SMOKE|RESULT|{}",bPassed?"PASS":"FAIL");
+   return bPassed?0:1;
+}
