@@ -163,3 +163,45 @@ diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/im
  {
      EXPECT_EQ(scn::impl::calculate_valid_text_width("😀"sv), 2);
  }
+diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
+--- a/tests/unittests/impl_tests/text_width_test.cpp
++++ b/tests/unittests/impl_tests/text_width_test.cpp
+@@ -38,1 +38,1 @@
+-    EXPECT_EQ(scn::impl::calculate_valid_text_width("😀"sv), 2);
++    EXPECT_EQ(scn::impl::calculate_valid_text_width("\xF0\x9F\x98\x80"sv), 2);
+diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
+--- a/tests/unittests/impl_tests/text_width_test.cpp
++++ b/tests/unittests/impl_tests/text_width_test.cpp
+@@ -53,1 +53,1 @@
+-    auto v = scn::impl::take_width("åäö"sv, 1);
++    auto v = scn::impl::take_width("\xC3\xA5\xC3\xA4\xC3\xB6"sv, 1);
+diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
+--- a/tests/unittests/impl_tests/text_width_test.cpp
++++ b/tests/unittests/impl_tests/text_width_test.cpp
+@@ -58,1 +58,1 @@
+-    auto v = scn::impl::take_width("åäö"sv, 2);
++    auto v = scn::impl::take_width("\xC3\xA5\xC3\xA4\xC3\xB6"sv, 2);
+diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
+--- a/tests/unittests/impl_tests/text_width_test.cpp
++++ b/tests/unittests/impl_tests/text_width_test.cpp
+@@ -68,1 +68,1 @@
+-    auto v = scn::impl::take_width("åäö"sv, 2);
++    auto v = scn::impl::take_width("\xC3\xA5\xC3\xA4\xC3\xB6"sv, 2);
+diff --git a/tests/unittests/impl_tests/text_width_test.cpp b/tests/unittests/impl_tests/text_width_test.cpp
+--- a/tests/unittests/impl_tests/text_width_test.cpp
++++ b/tests/unittests/impl_tests/text_width_test.cpp
+@@ -109,1 +109,1 @@
+-    auto v = scn::impl::take_width("aä"sv, 2);
++    auto v = scn::impl::take_width("a\xC3\xA4"sv, 2);
+diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and_fill_test.cpp
+--- a/tests/unittests/align_and_fill_test.cpp
++++ b/tests/unittests/align_and_fill_test.cpp
+@@ -627,1 +627,1 @@
+-    auto r = scn::scan<std::string>("😂a", "{:.2}");
++    auto r = scn::scan<std::string>("\xF0\x9F\x98\x82" "a", "{:.2}");
+diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and_fill_test.cpp
+--- a/tests/unittests/align_and_fill_test.cpp
++++ b/tests/unittests/align_and_fill_test.cpp
+@@ -629,1 +629,1 @@
+-    EXPECT_EQ(r->value(), "😂");
++    EXPECT_EQ(r->value(), "\xF0\x9F\x98\x82");
