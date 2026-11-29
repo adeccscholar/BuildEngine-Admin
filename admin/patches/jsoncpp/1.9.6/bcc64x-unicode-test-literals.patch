@@ -1,0 +1,30 @@
+diff --git a/src/test_lib_json/main.cpp b/src/test_lib_json/main.cpp
+--- a/src/test_lib_json/main.cpp
++++ b/src/test_lib_json/main.cpp
+@@ -3219,7 +3219,7 @@
+   CharReaderPtr reader(b.newCharReader());
+   Json::String errs;
+   Json::Value root;
+-  char const doc[] = "{ \"pr佐藤erty\" :: \"value\" }";
++  char const doc[] = "{ \"pr" "\xE4\xBD\x90\xE8\x97\xA4" "erty\" :: \"value\" }";
+   bool ok = reader->parse(doc, doc + std::strlen(doc), &root, &errs);
+   JSONTEST_ASSERT(!ok);
+   JSONTEST_ASSERT(errs ==
+@@ -3702,7 +3702,7 @@
+   root[4] = "\n";
+   root[5] = "\r";
+   root[6] = "\t";
+-  root[7] = "ɸ";
++  root[7] = "\xC9\xB8";
+   root[8] = "𤭢";
+   const Json::String result = writer.write(root);
+   JSONTEST_ASSERT_STRING_EQUAL(expected, result);
+@@ -3703,7 +3703,7 @@
+   root[5] = "\r";
+   root[6] = "\t";
+   root[7] = "ɸ";
+-  root[8] = "𤭢";
++  root[8] = "\xF0\xA4\xAD\xA2";
+   const Json::String result = writer.write(root);
+   JSONTEST_ASSERT_STRING_EQUAL(expected, result);
+ }
