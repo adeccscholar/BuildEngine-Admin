@@ -205,3 +205,66 @@ diff --git a/tests/unittests/align_and_fill_test.cpp b/tests/unittests/align_and
 @@ -629,1 +629,1 @@
 -    EXPECT_EQ(r->value(), "😂");
 +    EXPECT_EQ(r->value(), "\xF0\x9F\x98\x82");
+diff --git a/tests/unittests/impl_tests/read_algorithms_test.cpp b/tests/unittests/impl_tests/read_algorithms_test.cpp
+--- a/tests/unittests/impl_tests/read_algorithms_test.cpp
++++ b/tests/unittests/impl_tests/read_algorithms_test.cpp
+@@ -148,1 +148,1 @@
+-    auto src = "äö"sv;
++    auto src = "\xC3\xA4\xC3\xB6"sv;
+@@ -151,1 +151,1 @@
+-    EXPECT_EQ(cp, "ä"sv);
++    EXPECT_EQ(cp, "\xC3\xA4"sv);
+@@ -155,1 +155,1 @@
+-    auto src = make_non_contiguous_buffer_range("äö");
++    auto src = make_non_contiguous_buffer_range("\xC3\xA4\xC3\xB6");
+@@ -158,1 +158,1 @@
+-    EXPECT_EQ(cp, "ä"sv);
++    EXPECT_EQ(cp, "\xC3\xA4"sv);
+@@ -165,1 +165,1 @@
+-    auto src = "aäö"sv;
++    auto src = "a\xC3\xA4\xC3\xB6"sv;
+@@ -172,1 +172,1 @@
+-    auto src = make_non_contiguous_buffer_range("aäö");
++    auto src = make_non_contiguous_buffer_range("a\xC3\xA4\xC3\xB6");
+@@ -179,1 +179,1 @@
+-    auto src = "aäö"sv;
++    auto src = "a\xC3\xA4\xC3\xB6"sv;
+@@ -186,1 +186,1 @@
+-    auto src = make_non_contiguous_buffer_range("aäö");
++    auto src = make_non_contiguous_buffer_range("a\xC3\xA4\xC3\xB6");
+@@ -193,1 +193,1 @@
+-    auto src = "aäö"sv;
++    auto src = "a\xC3\xA4\xC3\xB6"sv;
+@@ -199,1 +199,1 @@
+-    auto src = make_non_contiguous_buffer_range("aäö");
++    auto src = make_non_contiguous_buffer_range("a\xC3\xA4\xC3\xB6");
+@@ -353,1 +353,1 @@
+-    auto src = "a😊b"sv;
++    auto src = "a\xF0\x9F\x98\x8A""b"sv;
+@@ -359,1 +359,1 @@
+-    auto src = make_non_contiguous_buffer_range("a😊b");
++    auto src = make_non_contiguous_buffer_range("a\xF0\x9F\x98\x8A""b");
+@@ -365,1 +365,1 @@
+-    auto src = "😊ab"sv;
++    auto src = "\xF0\x9F\x98\x8A""ab"sv;
+@@ -371,1 +371,1 @@
+-    auto src = make_non_contiguous_buffer_range("😊ab");
++    auto src = make_non_contiguous_buffer_range("\xF0\x9F\x98\x8A""ab");
+diff --git a/tests/unittests/impl_tests/find_fast_test.cpp b/tests/unittests/impl_tests/find_fast_test.cpp
+--- a/tests/unittests/impl_tests/find_fast_test.cpp
++++ b/tests/unittests/impl_tests/find_fast_test.cpp
+@@ -48,1 +48,1 @@
+-        "\360,l\377\377\377\377\377\377\377\377ን ጉሮሮ ?T  ላU\213\230\263\255\341\341ጋed sample plain-te\341\213\265\341"sv;
++        "\360,l\377\377\377\377\377\377\377\377\xE1\x8A\x95 \xE1\x8C\x89\xE1\x88\xAE\xE1\x88\xAE ?T  \xE1\x88\x8BU\213\230\263\255\341\341\xE1\x8C\x8B""ed sample plain-te\341\213\265\341"sv;
+@@ -87,1 +87,1 @@
+-        "\360,l\215\210ተውን ጉሮሮ ?T  ላU\213\230\263\255\341\341ጋed sample plain\214\211ሮ\265\341"sv;
++        "\360,l\215\210\xE1\x89\xB0\xE1\x8B\x8D\xE1\x8A\x95 \xE1\x8C\x89\xE1\x88\xAE\xE1\x88\xAE ?T  \xE1\x88\x8BU\213\230\263\255\341\341\xE1\x8C\x8B""ed sample plain\214\211\xE1\x88\xAE\265\341"sv;
+@@ -125,1 +125,1 @@
+-    auto src = "plain\214\211ሮ\265\341"sv;
++    auto src = "plain\214\211\xE1\x88\xAE\265\341"sv;
+@@ -130,1 +130,1 @@
+-    auto src = "plain\214\211ሮ\265Ṗn̹\226n̰\002"sv;
++    auto src = "plain\214\211\xE1\x88\xAE\265\xE1\xB9\x96n\xCC\xB9\226n\xCC\xB0\002"sv;
+@@ -136,1 +136,1 @@
+-    auto input = "😂\n"sv;
++    auto input = "\xF0\x9F\x98\x82\n"sv;
