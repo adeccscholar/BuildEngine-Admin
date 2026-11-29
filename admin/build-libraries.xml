@@ -19259,4 +19259,201 @@
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
          <argument value="-DLibdeflateGDeflate_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\libdeflate-gdeflate\cmake"/>
       </smoke></library>
+   <library id="jsoncpp" version="1.9.6" category="data" timestamp="2026-11-29T15:35:00Z">
+      <metadata name="jsoncpp" supplier="JsonCpp contributors" homepage="https://github.com/open-source-parsers/jsoncpp" description="JSON parser and writer with shared-library CMake package." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
+      <source>
+         <download url="https://github.com/open-source-parsers/jsoncpp/archive/refs/tags/{LibraryVersion}.tar.gz" archive="jsoncpp-{LibraryVersion}.tar.gz"/>
+         <extract format="libarchive" root="jsoncpp-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="include\json\json.h"/><require path="LICENSE"/></extract>
+      </source>
+      <build testsAffectBuild="true">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/><argument value="-Wno-dev"/><argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DBUILD_STATIC_LIBS:BOOL=OFF"/>
+         <argument value="-DBUILD_OBJECT_LIBS:BOOL=OFF"/>
+         <argument value="-DJSONCPP_WITH_TESTS:BOOL={TestsEnabled}"/>
+         <argument value="-DJSONCPP_WITH_POST_BUILD_UNITTEST:BOOL=OFF"/>
+         <argument value="-DJSONCPP_WITH_CMAKE_PACKAGE:BOOL=ON"/>
+         <argument value="-DJSONCPP_WITH_EXAMPLE:BOOL=ON"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/><argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/><argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/><argument value="-DCMAKE_DEBUG_POSTFIX:STRING=d"/></variant>
+         <install><perVariant><execute name="upstream-tests" test="true" executable="{ToolDir:cmake}\ctest.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false"><environment name="CTEST_PARALLEL_LEVEL" value="{TestJobs}"/><argument value="--output-on-failure"/></execute><cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}" kind="directory"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}" kind="directory"/></perVariant><common><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\json\json.h"/></common></install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include" optional="false"/><files source="lib\win64\{Configuration}" target="lib" extensions=".lib" optional="false"/><files source="bin\win64\{Configuration}" target="bin" extensions=".dll" optional="false"/><cmake source="lib\win64\{Configuration}\cmake" target="lib\cmake" optional="false"/></publish>
+      <smoke id="consumer" scope="package" source="smokes\jsoncpp\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="jsoncpp-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+      <smoke id="consumer" scope="package" source="smokes\jsoncpp\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="jsoncpp-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+   </library>
+   <library id="verdict" version="1.4.5" category="math" timestamp="2026-11-29T15:35:00Z">
+      <dependency library="googletest" version="1.18.0"/>
+      <metadata name="verdict" supplier="Sandia National Laboratories" homepage="https://github.com/sandialabs/verdict" description="Finite element mesh quality metrics." licenseSignal="green"><license name="BSD-3-Clause" spdx="BSD-3-Clause" file="LICENSE"/></metadata>
+      <source>
+         <download url="https://github.com/sandialabs/verdict/archive/refs/tags/{LibraryVersion}.tar.gz" archive="verdict-{LibraryVersion}.tar.gz"/>
+         <extract format="libarchive" root="verdict-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="verdict.h"/><require path="LICENSE"/></extract>
+      </source>
+      <build testsAffectBuild="true">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/><argument value="-Wno-dev"/><argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}"/>
+         <argument value="-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:googletest}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DVERDICT_ENABLE_CUDA:BOOL=OFF"/>
+         <argument value="-DVERDICT_ENABLE_HIP:BOOL=OFF"/>
+         <argument value="-DVERDICT_BUILD_DOC:BOOL=OFF"/>
+         <argument value="-DVERDICT_ENABLE_TESTING:BOOL={TestsEnabled}"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/><argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/><argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/><argument value="-DCMAKE_DEBUG_POSTFIX:STRING=d"/></variant>
+         <install><perVariant><execute name="upstream-tests" test="true" executable="{ToolDir:cmake}\ctest.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false"><environment name="CTEST_PARALLEL_LEVEL" value="{TestJobs}"/><argument value="--output-on-failure"/></execute><cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}" kind="directory"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}" kind="directory"/></perVariant><common><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\verdict.h"/></common></install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include" optional="false"/><files source="lib\win64\{Configuration}" target="lib" extensions=".lib" optional="false"/><files source="bin\win64\{Configuration}" target="bin" extensions=".dll" optional="false"/><cmake source="lib\win64\{Configuration}\cmake" target="lib\cmake" optional="false"/></publish>
+      <smoke id="consumer" scope="package" source="smokes\verdict\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="verdict-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+      <smoke id="consumer" scope="package" source="smokes\verdict\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="verdict-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+   </library>
+   <library id="scn" version="4.0.1" category="data" timestamp="2026-11-29T15:35:00Z">
+      <dependency library="fast_float" version="8.3.3"/>
+      <dependency library="googletest" version="1.18.0"/>
+      <metadata name="scn" supplier="scnlib contributors" homepage="https://github.com/eliaskosunen/scnlib" description="Modern formatted input and scanning library." licenseSignal="green"><license name="Apache-2.0" spdx="Apache-2.0" file="LICENSE"/></metadata>
+      <source>
+         <download url="https://github.com/eliaskosunen/scnlib/archive/refs/tags/v{LibraryVersion}.tar.gz" archive="scn-{LibraryVersion}.tar.gz"/>
+         <extract format="libarchive" root="scnlib-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="include\scn\scan.h"/><require path="LICENSE"/></extract>
+      </source>
+      <build testsAffectBuild="true">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/><argument value="-Wno-dev"/><argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}"/>
+         <argument value="-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:fast_float};{DependencyRoot:googletest}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DSCN_TESTS:BOOL={TestsEnabled}"/>
+         <argument value="-DSCN_DOCS:BOOL=OFF"/>
+         <argument value="-DSCN_EXAMPLES:BOOL=ON"/>
+         <argument value="-DSCN_INSTALL:BOOL=ON"/>
+         <argument value="-DSCN_BENCHMARKS:BOOL=OFF"/>
+         <argument value="-DSCN_BENCHMARKS_BUILDTIME:BOOL=OFF"/>
+         <argument value="-DSCN_BENCHMARKS_BINARYSIZE:BOOL=OFF"/>
+         <argument value="-DSCN_USE_EXTERNAL_FAST_FLOAT:BOOL=ON"/>
+         <argument value="-DSCN_USE_EXTERNAL_GTEST:BOOL=ON"/>
+         <argument value="-DSCN_REGEX_BACKEND:STRING=std"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/><argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/><argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/><argument value="-DCMAKE_DEBUG_POSTFIX:STRING=d"/></variant>
+         <install><perVariant><execute name="upstream-tests" test="true" executable="{ToolDir:cmake}\ctest.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false"><environment name="CTEST_PARALLEL_LEVEL" value="{TestJobs}"/><argument value="--output-on-failure"/></execute><cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}" kind="directory"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}" kind="directory"/></perVariant><common><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\scn\scan.h"/></common></install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include" optional="false"/><files source="lib\win64\{Configuration}" target="lib" extensions=".lib" optional="false"/><files source="bin\win64\{Configuration}" target="bin" extensions=".dll" optional="false"/><cmake source="lib\win64\{Configuration}\cmake" target="lib\cmake" optional="false"/></publish>
+      <smoke id="consumer" scope="package" source="smokes\scn\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="scn-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+      <smoke id="consumer" scope="package" source="smokes\scn\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="scn-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+   </library>
+   <library id="kissfft" version="131.1.0" category="math" timestamp="2026-11-29T15:35:00Z">
+      <metadata name="kissfft" supplier="KissFFT contributors" homepage="https://github.com/mborgerding/kissfft" description="FFT transform library, double precision shared ABI for VTK." licenseSignal="green"><license name="BSD-3-Clause" spdx="BSD-3-Clause" file="COPYING"/></metadata>
+      <source>
+         <download url="https://github.com/mborgerding/kissfft/archive/refs/tags/{LibraryVersion}.tar.gz" archive="kissfft-{LibraryVersion}.tar.gz"/>
+         <extract format="libarchive" root="kissfft-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="kiss_fft.h"/><require path="COPYING"/></extract>
+      </source>
+      <build testsAffectBuild="true">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/><argument value="-Wno-dev"/><argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DKISSFFT_STATIC:BOOL=OFF"/>
+         <argument value="-DKISSFFT_DATATYPE:STRING=double"/>
+         <argument value="-DKISSFFT_OPENMP:BOOL=OFF"/>
+         <argument value="-DKISSFFT_TEST:BOOL={TestsEnabled}"/>
+         <argument value="-DKISSFFT_TOOLS:BOOL=ON"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/><argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/><argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/><argument value="-DCMAKE_DEBUG_POSTFIX:STRING=d"/></variant>
+         <install><perVariant><execute name="upstream-tests" test="true" executable="{ToolDir:cmake}\ctest.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false"><environment name="CTEST_PARALLEL_LEVEL" value="{TestJobs}"/><argument value="--output-on-failure"/></execute><cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}" kind="directory"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}" kind="directory"/></perVariant><common><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\kissfft\kiss_fft.h"/></common></install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include" optional="false"/><files source="lib\win64\{Configuration}" target="lib" extensions=".lib" optional="false"/><files source="bin\win64\{Configuration}" target="bin" extensions=".dll" optional="false"/><cmake source="lib\win64\{Configuration}\cmake" target="lib\cmake" optional="false"/></publish>
+      <smoke id="consumer" scope="package" source="smokes\kissfft\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="kissfft-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+      <smoke id="consumer" scope="package" source="smokes\kissfft\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="kissfft-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+   </library>
+   <library id="fmt" version="12.1.0" category="data" timestamp="2026-11-29T15:35:00Z">
+      <metadata name="fmt" supplier="fmtlib contributors" homepage="https://github.com/fmtlib/fmt" description="Format string processing library as shared DLL." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
+      <source>
+         <download url="https://github.com/fmtlib/fmt/archive/refs/tags/{LibraryVersion}.tar.gz" archive="fmt-{LibraryVersion}.tar.gz"/>
+         <extract format="libarchive" root="fmt-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="include\fmt\format.h"/><require path="LICENSE"/></extract>
+      </source>
+      <build testsAffectBuild="true">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/><argument value="-Wno-dev"/><argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DFMT_TEST:BOOL={TestsEnabled}"/>
+         <argument value="-DFMT_DOC:BOOL=OFF"/>
+         <argument value="-DFMT_INSTALL:BOOL=ON"/>
+         <argument value="-DFMT_MODULE:BOOL=OFF"/>
+         <argument value="-DFMT_FUZZ:BOOL=OFF"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/><argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/><argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/><argument value="-DCMAKE_DEBUG_POSTFIX:STRING=d"/></variant>
+         <install><perVariant><execute name="upstream-tests" test="true" executable="{ToolDir:cmake}\ctest.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false"><environment name="CTEST_PARALLEL_LEVEL" value="{TestJobs}"/><argument value="--output-on-failure"/></execute><cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}" kind="directory"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}" kind="directory"/></perVariant><common><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\fmt\format.h"/></common></install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include" optional="false"/><files source="lib\win64\{Configuration}" target="lib" extensions=".lib" optional="false"/><files source="bin\win64\{Configuration}" target="bin" extensions=".dll" optional="false"/><cmake source="lib\win64\{Configuration}\cmake" target="lib\cmake" optional="false"/></publish>
+      <smoke id="consumer" scope="package" source="smokes\fmt\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="fmt-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+      <smoke id="consumer" scope="package" source="smokes\fmt\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="fmt-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+   </library>
+   <library id="pegtl" version="2.8.3" category="data" timestamp="2026-11-29T15:35:00Z">
+      <metadata name="pegtl" supplier="taocpp contributors" homepage="https://github.com/taocpp/PEGTL" description="Header-only Parsing Expression Grammar Template Library." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
+      <source>
+         <download url="https://github.com/taocpp/PEGTL/archive/refs/tags/{LibraryVersion}.tar.gz" archive="pegtl-{LibraryVersion}.tar.gz"/>
+         <extract format="libarchive" root="PEGTL-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="include\tao\pegtl.hpp"/><require path="LICENSE"/></extract>
+      </source>
+      <build testsAffectBuild="true">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/><argument value="-Wno-dev"/><argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DPEGTL_INSTALL_CMAKE_DIR:STRING=lib/win64/{Configuration}/cmake/pegtl"/>
+         <argument value="-DPEGTL_BUILD_TESTS:BOOL={TestsEnabled}"/>
+         <argument value="-DPEGTL_BUILD_EXAMPLES:BOOL=ON"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/><argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/><argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/><argument value="-DCMAKE_DEBUG_POSTFIX:STRING=d"/></variant>
+         <install><perVariant><execute name="upstream-tests" test="true" executable="{ToolDir:cmake}\ctest.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false"><environment name="CTEST_PARALLEL_LEVEL" value="{TestJobs}"/><argument value="--output-on-failure"/></execute><cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/></perVariant><common><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\tao\pegtl.hpp"/></common></install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include" optional="false"/><cmake source="lib\win64\{Configuration}\cmake" target="lib\cmake" optional="false"/></publish>
+      <smoke id="consumer" scope="package" source="smokes\pegtl\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="pegtl-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+      <smoke id="consumer" scope="package" source="smokes\pegtl\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="pegtl-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+   </library>
 </buildLibraries>
