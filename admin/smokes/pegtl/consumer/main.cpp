@@ -1,3 +1,10 @@
 #include <tao/pegtl.hpp>
+#include <print>
 namespace pegtl = tao::pegtl;
-int main() { return pegtl::parse<pegtl::plus<pegtl::digit>>(pegtl::memory_input<>("123", "test")) ? 0 : 1; }
+int main() {
+   pegtl::memory_input aInput("123", "buildengine-pegtl");
+   bool const bPassed = pegtl::parse<pegtl::plus<pegtl::digit>, pegtl::eof>(aInput);
+   std::println("SMOKE|CHECK|pegtl-parse|{}",bPassed?"PASS":"FAIL");
+   std::println("SMOKE|RESULT|{}",bPassed?"PASS":"FAIL");
+   return bPassed ? 0 : 1;
+}
