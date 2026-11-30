@@ -6,7 +6,8 @@ diff --git a/ThirdParty/jsoncpp/CMakeLists.txt b/ThirdParty/jsoncpp/CMakeLists.t
    EXTERNAL
      PACKAGE JsonCpp
 +    CONFIG_MODE
-     VERSION 0.7.0
+-    VERSION 0.7.0
++    VERSION 1.9.6
      TARGETS JsonCpp::JsonCpp
      STANDARD_INCLUDE_DIRS)
 diff --git a/Common/Core/vtkLogger.cxx b/Common/Core/vtkLogger.cxx

@@ -311,3 +311,10 @@ Release compilation failed at three `loguru::vstrprintf` call sites in `Common/C
 All existing VTK patches, managed package roots and explicit external options are retained. Source contract timestamp advanced to `2026-11-30T02:50:00Z`.
 
 **Evidence:** Nine unified-diff hunks were checked for original VTK v9.7.2 context and old/new line counts. Native BCC64X Debug configure, Release compilation, DLL import closure and installed smoke tests remain **[not verified]** until the next run. Do not mark the VTK migration PASS based solely on this source patch.
+
+
+## 30 November 2026 — JsonCpp CMake package compatibility
+
+The 03:13 native run (`BuildLog_20261130_031317_156.zip`) confirms that both Debug and Release find `JsonCppConfig.cmake` in the managed `jsoncpp/1.9.6` package, but the CONFIG-mode version check rejects the upstream VTK `VERSION 0.7.0` request as incompatible with the installed package's declared version `1.9.6`. This is different from the earlier missing `JsonCpp_LIBRARY` error: package location and CONFIG discovery are now correct.
+
+The VTK 9.7.2 version-specific adapter explicitly requests `VERSION 1.9.6` while preserving `CONFIG_MODE` and `TARGETS JsonCpp::JsonCpp`. The dependency was already pinned to jsoncpp 1.9.6 in the BuildEngine library catalog; this change makes the VTK CMake package contract consistent with that pin. No change to the jsoncpp producer or other VTK dependencies. Source revision: `2026-11-30T04:55:00Z`. Native configure/build **[not verified]** after this adjustment.
