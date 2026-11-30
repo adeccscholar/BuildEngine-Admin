@@ -318,3 +318,12 @@ All existing VTK patches, managed package roots and explicit external options ar
 The 03:13 native run (`BuildLog_20261130_031317_156.zip`) confirms that both Debug and Release find `JsonCppConfig.cmake` in the managed `jsoncpp/1.9.6` package, but the CONFIG-mode version check rejects the upstream VTK `VERSION 0.7.0` request as incompatible with the installed package's declared version `1.9.6`. This is different from the earlier missing `JsonCpp_LIBRARY` error: package location and CONFIG discovery are now correct.
 
 The VTK 9.7.2 version-specific adapter explicitly requests `VERSION 1.9.6` while preserving `CONFIG_MODE` and `TARGETS JsonCpp::JsonCpp`. The dependency was already pinned to jsoncpp 1.9.6 in the BuildEngine library catalog; this change makes the VTK CMake package contract consistent with that pin. No change to the jsoncpp producer or other VTK dependencies. Source revision: `2026-11-30T04:55:00Z`. Native configure/build **[not verified]** after this adjustment.
+
+
+## 30 November 2026 — VTK installed-package consumer dependency closure
+
+The native log `BuildLog_20261130_045316_766.zip` verifies successful Debug/Release VTK 9.7.2 configure, build, installation and publication after the JsonCpp/loguru fixes. All four installed-package smoke configurations failed during CMake generation because the published `VTK::fmt`, `VTK::scn` and `VTK::kissfft` interface targets reference externally supplied targets that were not discovered by their smoke consumers. Warnings also report missing `loguru`, `JsonCpp`, `Verdict` and `pegtl` package configurations. This is a downstream installed-CMake-target closure failure, not a VTK source or linker failure.
+
+The four existing VTK smoke entries now pass the same exact managed CMake package directories as the VTK producer: `kissfft_DIR`, `loguru_DIR`, `fmt_DIR`, `JsonCpp_DIR`, `Verdict_DIR`, `scn_DIR`, `pegtl_DIR` and `FastFloat_DIR`. The package IDs, installed versions, existing smoke sources and VTK source adapters remain unchanged. VTK contract timestamp: `2026-11-30T11:20:00Z`.
+
+The change was checked against the catalog source and the four VTK smoke records. Native BCC64X smoke configuration, compilation, execution and showcase PE-import acceptance after this change remain **[not verified]**.
