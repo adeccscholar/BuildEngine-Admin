@@ -57,7 +57,7 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 +include(tokenOptions)
 +include(tokenPreInstall)
 +
-+find_package(nlohmann_json CONFIG REQUIRED)
++find_package(nlohmann_json MODULE REQUIRED)
 +add_subdirectory(token)
 +if (token_ENABLE_EXAMPLES)
 +  add_subdirectory(examples)
@@ -65,7 +65,7 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 +
 +# XXX(kitware): install via VTK's module system
 +install(EXPORT token DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/token" FILE tokenTargets.cmake)
-+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/tokenConfig.cmake" "include(CMakeFindDependencyMacro)\nfind_dependency(nlohmann_json CONFIG)\ninclude(\"\${CMAKE_CURRENT_LIST_DIR}/tokenTargets.cmake\")\n")
++file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/tokenConfig.cmake" "include(CMakeFindDependencyMacro)\nfind_dependency(nlohmann_json MODULE)\ninclude(\"\${CMAKE_CURRENT_LIST_DIR}/tokenTargets.cmake\")\n")
 +install(FILES "${CMAKE_CURRENT_BINARY_DIR}/tokenConfig.cmake" DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/token")
 diff --git a/token/CMakeLists.txt b/token/CMakeLists.txt
 --- a/token/CMakeLists.txt
