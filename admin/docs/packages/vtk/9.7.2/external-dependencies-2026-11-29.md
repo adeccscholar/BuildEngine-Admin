@@ -1,4 +1,8 @@
-# VTK 9.7.2 — external dependencies and managed Mesa integration
+# VTK 9.7.2 | Historical dependency discovery and integration record
+
+> **Current architecture (30 November 2026):** The seven independent packages `jsoncpp@1.9.6`, `verdict@1.4.5`, `scn@4.0.1`, `kissfft@131.1.0`, `fmt@12.1.0`, `pegtl@2.8.3` and `loguru@2.2.0` are now selected in the VTK producer through the **correct** `VTK_MODULE_USE_EXTERNAL_VTK_<module>=ON` switches. The producer has completed native Debug and Release builds and publication, while four installed-package smokes still require revalidation after the 30 November CMake target-root fix. This 29 November file is historical and deliberately preserves the earlier pre-migration state, including statements that the producer had not yet been switched. For the current normative contract, ABI adapters, verified status and next acceptance gate, read **[VTK migration.md](migration.md)** first. For showcase commands, use **[the VTK Scientific Theater build guide](https://github.com/adeccscholar/BuildEngine-Tests/blob/main/vtk-visualization/build.md)**.
+
+---
 
 ## 29 November 2026 — run BuildLog_20261129_183031_971.zip
 
