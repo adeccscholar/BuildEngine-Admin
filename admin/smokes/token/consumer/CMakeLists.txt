@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.25)
+project(BuildEngineTokenSmoke LANGUAGES CXX)
+find_package(token CONFIG REQUIRED)
+add_executable(token-consumer main.cpp)
+target_compile_features(token-consumer PRIVATE cxx_std_23)
+target_link_libraries(token-consumer PRIVATE token)
