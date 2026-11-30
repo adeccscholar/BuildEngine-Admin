@@ -2,6 +2,14 @@
 
 **Current state as of 30 November 2026.** This section is normative for the current producer/consumer architecture. Dated sections below record the historical path, including superseded options, investigations and earlier **[not verified]** statements; they must not be read as the latest configuration.
 
+## 30 November 2026 — VTK showcase GPU selection and remaining internal dependencies
+
+The interactive scientific theater has a native Win32 **driver selection** (D3D12 / Zink / Softpipe) and a **D3D12 adapter selector** (automatic / Intel / NVIDIA). The first interactive managed-Mesa launch presents the selector before WGL initialization, and pressing **G** opens it again. Changing the selection restarts the process to avoid an unsupported in-process WGL driver switch. The requested selection is shown separately from `GL_VENDOR`, `GL_RENDERER`, `GL_VERSION` and the actual loaded `opengl32.dll`. If a managed-Mesa build loads Windows System32 OpenGL, its runtime diagnostic now fails instead of reporting a false GPU-selection success.
+
+The showcase's managed-Mesa CMake branch now requires the explicit managed `OpenGL::OpenGL` package and checks `OpenGL_RUNTIME_DLL` and `OpenGL_GALLIUM_DLL`, matching the existing DirectX Prism integration. The managed `Release-Mesa` build is the primary GPU acceptance path; a separate system OpenGL build remains available for comparison. Both native BCC64X compilation and GPU/driver acceptance are **[not verified]** for these new changes.
+
+**Remaining internal VTK third-party libraries:** VTK v9.7.2's upstream CMake modules for freetype, JPEG, LZ4, LZMA, PNG, pugixml, zlib and TIFF each declare an `EXTERNAL` target. Their currently active BuildEngine packages are `freetype@2.15.0`, `libjpeg-turbo@3.2.1`, `lz4@1.11.0`, `xz@5.8.4`, `libpng@1.6.59`, `pugixml@1.16`, `zlib@1.4` and `libtiff@4.7.2`. These eight migrations are **not yet enabled** in the VTK producer. Their imported-library names and per-configuration target exports must be matched explicitly before enabling their cache flags; in particular upstream VTK has custom `FindLZ4.cmake` and `FindLZMA.cmake` creating `LZ4::LZ4` and `LZMA::LZMA`, while BuildEngine exports `LZ4::lz4_shared` and `liblzma::liblzma`. Renaming DLLs or adding a cache switch without resolving the imported target contract would repeat the earlier migration failure.
+
 ## Purpose and boundaries
 
 VTK 9.7.2 remains a shared BCC64X/Ninja/CMake product with Win64 Release and Debug packages. VTK's core, filter, imaging, OpenGL2 rendering, volume and interaction modules remain inside VTK. The seven newly externalized *third-party modules* are built once as independent, version-locked BuildEngine packages rather than rebuilt inside VTK. The independent packages retain their own upstream tests, smoke contracts, licenses, SBOM registrations and runtime identity. The BuildEngine scheduler and producer are not replaced or bypassed.
