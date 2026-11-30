@@ -1,0 +1,361 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,32 +1,33 @@
+-if (FALSE) # XXX(kitware): Let VTK dictate version constraints.
+-cmake_minimum_required(VERSION 3.12)
+-endif()
+-
+-if(NOT DEFINED CMAKE_CXX_STANDARD)
+-  set(CMAKE_CXX_STANDARD 11)
+-  set(CMAKE_CXX_STANDARD_REQUIRED True)
+-  set(CMAKE_CXX_EXTENSIONS FALSE)
+-elseif(CMAKE_CXX_STANDARD LESS 11)
+-  set(CMAKE_CXX_STANDARD 11)
+-endif()
+-
+-include(cmake/tokenVersion.cmake)
+-project(token VERSION ${token_VERSION} LANGUAGES CXX)
+-
+-set(token_cmake_dir ${PROJECT_SOURCE_DIR}/cmake)
+-list(APPEND CMAKE_MODULE_PATH ${token_cmake_dir})
+-
+-
+-include(tokenMacros)
+-include(tokenTestingMacros)
+-include(tokenSetup)
+-include(tokenOptions)
+-include(tokenPreInstall)
+-
+-add_subdirectory(token)
+-if (token_ENABLE_EXAMPLES)
+-  add_subdirectory(examples)
+-endif()
+-
+-# XXX(kitware): install via VTK's module system
+-# include(tokenPostInstall)
++cmake_minimum_required(VERSION 3.25)
++
++if(NOT DEFINED CMAKE_CXX_STANDARD)
++  set(CMAKE_CXX_STANDARD 11)
++  set(CMAKE_CXX_STANDARD_REQUIRED True)
++  set(CMAKE_CXX_EXTENSIONS FALSE)
++elseif(CMAKE_CXX_STANDARD LESS 11)
++  set(CMAKE_CXX_STANDARD 11)
++endif()
++
++include(cmake/tokenVersion.cmake)
++project(token VERSION ${token_VERSION} LANGUAGES CXX)
++
++set(token_cmake_dir ${PROJECT_SOURCE_DIR}/cmake)
++list(APPEND CMAKE_MODULE_PATH ${token_cmake_dir})
++
++
++include(tokenMacros)
++include(tokenTestingMacros)
++include(tokenSetup)
++include(tokenOptions)
++include(tokenPreInstall)
++
++find_package(nlohmann_json CONFIG REQUIRED)
++add_subdirectory(token)
++if (token_ENABLE_EXAMPLES)
++  add_subdirectory(examples)
++endif()
++
++# XXX(kitware): install via VTK's module system
++install(EXPORT token DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/token" FILE tokenTargets.cmake)
++file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/tokenConfig.cmake" "include(CMakeFindDependencyMacro)\nfind_dependency(nlohmann_json CONFIG)\ninclude(\"\${CMAKE_CURRENT_LIST_DIR}/tokenTargets.cmake\")\n")
++install(FILES "${CMAKE_CURRENT_BINARY_DIR}/tokenConfig.cmake" DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/token")
+diff --git a/token/CMakeLists.txt b/token/CMakeLists.txt
+--- a/token/CMakeLists.txt
++++ b/token/CMakeLists.txt
+@@ -1,103 +1,59 @@
+-set(classes
+-  Compiler
+-  Hash
+-  Singletons
+-  Token
+-  Type
+-  TypeContainer
+-  Manager
+-
+-  json/jsonToken
+-  json/jsonManager
+-
+-  # Generated hedaers
+-  "${CMAKE_CURRENT_BINARY_DIR}/Options"
+-  "${CMAKE_CURRENT_BINARY_DIR}/CxxABIConfigure"
+-  # XXX(kitware): Get this generated header installed:
+-  "${CMAKE_CURRENT_BINARY_DIR}/Exports"
+-)
+-
+-# Determine whether the cxxabi header exists and if it contains a demangle function.
+-# XXX(c++17): prefer `__has_include`
+-check_include_file_cxx("cxxabi.h" HAVE_CXXABI_H)
+-if (HAVE_CXXABI_H)
+-  check_cxx_symbol_exists(abi::__cxa_demangle "cxxabi.h" token_HAS_CXXABI_DEMANGLE)
+-endif()
+-configure_file(
+-  "${CMAKE_CURRENT_SOURCE_DIR}/CxxABIConfigure.h.in"
+-  "${CMAKE_CURRENT_BINARY_DIR}/CxxABIConfigure.h")
+-
+-foreach (class ${classes})
+-  list(APPEND headers "${class}.h")
+-  # XXX(kitware): vtk_module_add_module below also installs
+-  if (FALSE)
+-  install(
+-    FILES "${class}.h"
+-    DESTINATION "include/token/${token_VERSION}/token/${headerDir}"
+-  )
+-  endif()
+-  if (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${class}.cxx")
+-    list(APPEND sources "${class}.cxx")
+-  endif()
+-endforeach()
+-
+-if(FALSE) # XXX(kitware): Use VTK module system
+-# Note that we REQUIRE the token library to be a shared library.
+-# This is because on some platforms (macos), if multiple executable
+-# units (i.e., shared libraries) link to the same static token library,
+-# then token::Token::getManager() will return pointers to different
+-# instances, causing odd behavior and crashes when strings interned
+-# by one library are not available to others.
+-add_library(token SHARED ${sources} ${headers})
+-target_link_libraries(token
+-  PUBLIC
+-    nlohmann_json::nlohmann_json
+-)
+-else()
+-
+-  # When building inside VTK and wrapping python, we need to force the token lib to be shared
+-  # to ensure there is a single instance of the global symbols.
+-  set(token_module_args)
+-  if (VTK_WRAP_PYTHON)
+-    list(APPEND token_module_args FORCE_SHARED)
+-  endif ()
+-
+-  vtk_module_add_module(VTK::token
+-    HEADER_DIRECTORIES
+-    ${token_module_args}
+-    SOURCES ${sources}
+-    HEADERS ${headers}
+-    HEADERS_SUBDIR "token"
+-  )
+-vtk_module_link(VTK::token PUBLIC VTK::nlohmannjson)
+-endif()
+-
+-vtk_module_include(VTK::token
+-  PUBLIC
+-    $<BUILD_INTERFACE:${token_SOURCE_DIR}>
+-    $<BUILD_INTERFACE:${token_BINARY_DIR}>
+-    # XXX(kitware): Use path that works with VTK module
+-    # $<INSTALL_INTERFACE:include/token/${token_VERSION}>
+-)
+-if (FALSE) # XXX(kitware): VTK handles installation
+-token_install_library(token)
+-endif ()
+-generate_export_header(vtktoken BASE_NAME TOKEN EXPORT_FILE_NAME Exports.h)
+-
+-add_executable(tokenize
+-  tokenize.cxx
+-)
+-if (FALSE) # XXX(kitware): use module target name.
+-target_link_libraries(tokenize
+-  PUBLIC
+-    token
+-)
+-token_install_target(tokenize)
+-else()
+-target_link_libraries(tokenize
+-  PUBLIC
+-    VTK::token
+-)
+-endif()
+-
+-add_subdirectory(testing)
++set(classes
++  Compiler
++  Hash
++  Singletons
++  Token
++  Type
++  TypeContainer
++  Manager
++
++  json/jsonToken
++  json/jsonManager
++
++  # Generated hedaers
++  "${CMAKE_CURRENT_BINARY_DIR}/Options"
++  "${CMAKE_CURRENT_BINARY_DIR}/CxxABIConfigure"
++  # XXX(kitware): Get this generated header installed:
++  "${CMAKE_CURRENT_BINARY_DIR}/Exports"
++)
++
++# Determine whether the cxxabi header exists and if it contains a demangle function.
++# XXX(c++17): prefer `__has_include`
++check_include_file_cxx("cxxabi.h" HAVE_CXXABI_H)
++if (HAVE_CXXABI_H)
++  check_cxx_symbol_exists(abi::__cxa_demangle "cxxabi.h" token_HAS_CXXABI_DEMANGLE)
++endif()
++configure_file(
++  "${CMAKE_CURRENT_SOURCE_DIR}/CxxABIConfigure.h.in"
++  "${CMAKE_CURRENT_BINARY_DIR}/CxxABIConfigure.h")
++
++foreach(class IN LISTS classes)
++  list(APPEND headers "${class}.h")
++  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${class}.cxx")
++    list(APPEND sources "${class}.cxx")
++  endif()
++endforeach()
++add_library(token SHARED ${sources} ${headers})
++target_link_libraries(token PUBLIC nlohmann_json::nlohmann_json)
++target_include_directories(token PUBLIC
++  $<BUILD_INTERFACE:${token_SOURCE_DIR}>
++  $<BUILD_INTERFACE:${token_BINARY_DIR}>
++  $<INSTALL_INTERFACE:include>)
++generate_export_header(token BASE_NAME TOKEN EXPORT_FILE_NAME Exports.h)
++set_target_properties(token PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON)
++install(TARGETS token EXPORT token RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
++  LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}" ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
++foreach(class IN LISTS classes)
++  get_filename_component(name "${class}" NAME)
++  if(IS_ABSOLUTE "${class}")
++    install(FILES "${class}.h" DESTINATION include/token)
++  elseif(class MATCHES "^json/")
++    install(FILES "${class}.h" DESTINATION include/token/json)
++  else()
++    install(FILES "${class}.h" DESTINATION include/token)
++  endif()
++endforeach()
++add_executable(tokenize tokenize.cxx)
++target_link_libraries(tokenize PRIVATE token)
++install(TARGETS tokenize RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
++add_subdirectory(testing)
+diff --git a/token/json/jsonToken.h b/token/json/jsonToken.h
+--- a/token/json/jsonToken.h
++++ b/token/json/jsonToken.h
+@@ -1,30 +1,28 @@
+-//=========================================================================
+-//  Copyright (c) Kitware, Inc.
+-//  All rights reserved.
+-//  See LICENSE.txt for details.
+-//
+-//  This software is distributed WITHOUT ANY WARRANTY; without even
+-//  the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+-//  PURPOSE.  See the above copyright notice for more information.
+-//=========================================================================
+-#ifndef token_json_jsonToken_h
+-#define token_json_jsonToken_h
+-
+-#include "token/Token.h"
+-
+-// XXX(kitware): Use VTK's version, whether internal or external.
+-// #include "nlohmann/json.hpp"
+-#include "vtk_nlohmannjson.h"
+-#include VTK_NLOHMANN_JSON(json.hpp)
+-
+-// Define how managed string tokens are serialized.
+-token_BEGIN_NAMESPACE
+-using json = nlohmann::json;
+-
+-TOKEN_EXPORT void to_json(json&, const Token&);
+-
+-TOKEN_EXPORT void from_json(const json&, Token&);
+-
+-token_CLOSE_NAMESPACE
+-
+-#endif
++//=========================================================================
++//  Copyright (c) Kitware, Inc.
++//  All rights reserved.
++//  See LICENSE.txt for details.
++//
++//  This software is distributed WITHOUT ANY WARRANTY; without even
++//  the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
++//  PURPOSE.  See the above copyright notice for more information.
++//=========================================================================
++#ifndef token_json_jsonToken_h
++#define token_json_jsonToken_h
++
++#include "token/Token.h"
++
++// XXX(kitware): Use VTK's version, whether internal or external.
++#include <nlohmann/json.hpp>
++
++// Define how managed string tokens are serialized.
++token_BEGIN_NAMESPACE
++using json = nlohmann::json;
++
++TOKEN_EXPORT void to_json(json&, const Token&);
++
++TOKEN_EXPORT void from_json(const json&, Token&);
++
++token_CLOSE_NAMESPACE
++
++#endif
+diff --git a/token/json/jsonManager.h b/token/json/jsonManager.h
+--- a/token/json/jsonManager.h
++++ b/token/json/jsonManager.h
+@@ -1,31 +1,29 @@
+-//=========================================================================
+-//  Copyright (c) Kitware, Inc.
+-//  All rights reserved.
+-//  See LICENSE.txt for details.
+-//
+-//  This software is distributed WITHOUT ANY WARRANTY; without even
+-//  the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+-//  PURPOSE.  See the above copyright notice for more information.
+-//=========================================================================
+-#ifndef token_json_jsonManager_h
+-#define token_json_jsonManager_h
+-
+-#include "token/Manager.h"
+-
+-// XXX(kitware): Use VTK's version, whether internal or external.
+-// #include "nlohmann/json.hpp"
+-#include "vtk_nlohmannjson.h"
+-#include VTK_NLOHMANN_JSON(json.hpp)
+-
+-// Define how managed string tokens are serialized.
+-token_BEGIN_NAMESPACE
+-
+-using json = nlohmann::json;
+-
+-TOKEN_EXPORT void to_json(json&, const std::shared_ptr<Manager>&);
+-
+-TOKEN_EXPORT void from_json(const json&, std::shared_ptr<Manager>&);
+-
+-token_CLOSE_NAMESPACE
+-
+-#endif
++//=========================================================================
++//  Copyright (c) Kitware, Inc.
++//  All rights reserved.
++//  See LICENSE.txt for details.
++//
++//  This software is distributed WITHOUT ANY WARRANTY; without even
++//  the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
++//  PURPOSE.  See the above copyright notice for more information.
++//=========================================================================
++#ifndef token_json_jsonManager_h
++#define token_json_jsonManager_h
++
++#include "token/Manager.h"
++
++// XXX(kitware): Use VTK's version, whether internal or external.
++#include <nlohmann/json.hpp>
++
++// Define how managed string tokens are serialized.
++token_BEGIN_NAMESPACE
++
++using json = nlohmann::json;
++
++TOKEN_EXPORT void to_json(json&, const std::shared_ptr<Manager>&);
++
++TOKEN_EXPORT void from_json(const json&, std::shared_ptr<Manager>&);
++
++token_CLOSE_NAMESPACE
++
++#endif
