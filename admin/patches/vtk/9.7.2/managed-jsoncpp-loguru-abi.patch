@@ -1,0 +1,131 @@
+diff --git a/ThirdParty/jsoncpp/CMakeLists.txt b/ThirdParty/jsoncpp/CMakeLists.txt
+--- a/ThirdParty/jsoncpp/CMakeLists.txt
++++ b/ThirdParty/jsoncpp/CMakeLists.txt
+@@ -20,6 +20,7 @@
+     STANDARD_INCLUDE_DIRS
+   EXTERNAL
+     PACKAGE JsonCpp
++    CONFIG_MODE
+     VERSION 0.7.0
+     TARGETS JsonCpp::JsonCpp
+     STANDARD_INCLUDE_DIRS)
+diff --git a/Common/Core/vtkLogger.cxx b/Common/Core/vtkLogger.cxx
+--- a/Common/Core/vtkLogger.cxx
++++ b/Common/Core/vtkLogger.cxx
+@@ -10,6 +10,8 @@
+ #endif
+ 
+ #include <cstdlib>
++#include <cstdio>
++#include <cstdarg>
+ #include <memory>
+ #include <mutex>
+ #include <sstream>
+@@ -17,6 +19,33 @@
+ #include <unordered_map>
+ #include <vector>
+ 
++// Adapt printf-style VTK logging to managed loguru built with fmt.
++// loguru::vstrprintf is unavailable in this managed fmt configuration.
++#if VTK_MODULE_ENABLE_VTK_loguru && VTK_MODULE_USE_EXTERNAL_vtkloguru
++namespace {
++std::string VtkManagedLoguruVprintf(char const* const szFormat, va_list theArguments)
++{
++  va_list theCopy;
++  va_copy(theCopy, theArguments);
++  int const iLength = std::vsnprintf(nullptr, 0, szFormat, theCopy);
++  va_end(theCopy);
++  if (iLength < 0)
++  {
++    return "[VTK logging: formatting error]";
++  }
++  std::vector<char> vecBuffer(static_cast<std::size_t>(iLength) + 1U);
++  va_copy(theCopy, theArguments);
++  int const iWritten = std::vsnprintf(vecBuffer.data(), vecBuffer.size(), szFormat, theCopy);
++  va_end(theCopy);
++  if (iWritten != iLength)
++  {
++    return "[VTK logging: formatting error]";
++  }
++  return std::string(vecBuffer.data(), static_cast<std::size_t>(iWritten));
++}
++}
++#endif
++
+ //=============================================================================
+ VTK_ABI_NAMESPACE_BEGIN
+ class vtkLogger::LogScopeRAII::LSInternals
+@@ -43,10 +72,14 @@
+ #if VTK_MODULE_ENABLE_VTK_loguru
+   va_list vlist;
+   va_start(vlist, format);
++  #if VTK_MODULE_USE_EXTERNAL_vtkloguru
++  auto result = VtkManagedLoguruVprintf(format, vlist);
++#else
+   auto result = loguru::vstrprintf(format, vlist);
++#endif
+   va_end(vlist);
+   this->Internals->Data.reset(new loguru::LogScopeRAII(
+-    static_cast<loguru::Verbosity>(verbosity), fname, lineno, "%s", result.c_str()));
++    static_cast<loguru::Verbosity>(verbosity), fname, lineno, LOGURU_FMT(s), result.c_str()));
+ #else
+   (void)verbosity;
+   (void)fname;
+@@ -95,7 +128,7 @@
+   }
+   else
+   {
+-    LOG_F(ERROR, "Mismatched scope! expected (%s), got (%s)", vector.back().first.c_str(), id);
++    LOG_F(ERROR, "Mismatched scope! expected (" LOGURU_FMT(s) "), got (" LOGURU_FMT(s) ")", vector.back().first.c_str(), id);
+   }
+ }
+ static VTK_THREAD_LOCAL char ThreadName[128] = {};
+@@ -375,7 +408,7 @@
+   vtkLogger::Verbosity verbosity, const char* fname, unsigned int lineno, const char* txt)
+ {
+ #if VTK_MODULE_ENABLE_VTK_loguru
+-  loguru::log(static_cast<loguru::Verbosity>(verbosity), fname, lineno, "%s", txt);
++  loguru::log(static_cast<loguru::Verbosity>(verbosity), fname, lineno, LOGURU_FMT(s), txt);
+ #else
+   (void)verbosity;
+   (void)fname;
+@@ -391,7 +424,11 @@
+ #if VTK_MODULE_ENABLE_VTK_loguru
+   va_list vlist;
+   va_start(vlist, format);
++  #if VTK_MODULE_USE_EXTERNAL_vtkloguru
++  auto result = VtkManagedLoguruVprintf(format, vlist);
++#else
+   auto result = loguru::vstrprintf(format, vlist);
++#endif
+   va_end(vlist);
+   vtkLogger::Log(verbosity, fname, lineno, result.c_str());
+ #else
+@@ -411,7 +448,7 @@
+     verbosity > vtkLogger::GetCurrentVerbosityCutoff()
+       ? std::make_shared<loguru::LogScopeRAII>()
+       : std::make_shared<loguru::LogScopeRAII>(
+-          static_cast<loguru::Verbosity>(verbosity), fname, lineno, "%s", id));
++          static_cast<loguru::Verbosity>(verbosity), fname, lineno, LOGURU_FMT(s), id));
+ #else
+   (void)verbosity;
+   (void)id;
+@@ -443,12 +480,16 @@
+   {
+     va_list vlist;
+     va_start(vlist, format);
+-    auto result = loguru::vstrprintf(format, vlist);
++    #if VTK_MODULE_USE_EXTERNAL_vtkloguru
++  auto result = VtkManagedLoguruVprintf(format, vlist);
++#else
++  auto result = loguru::vstrprintf(format, vlist);
++#endif
+     va_end(vlist);
+ 
+     detail::push_scope(id,
+       std::make_shared<loguru::LogScopeRAII>(
+-        static_cast<loguru::Verbosity>(verbosity), fname, lineno, "%s", result.c_str()));
++        static_cast<loguru::Verbosity>(verbosity), fname, lineno, LOGURU_FMT(s), result.c_str()));
+   }
+ #else
+   (void)verbosity;

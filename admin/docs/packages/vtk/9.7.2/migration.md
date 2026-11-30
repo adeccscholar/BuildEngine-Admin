@@ -300,3 +300,14 @@ Validation remains **[not verified]** for bcc64x Release/Debug builds, external 
 VTK 9.7.2 derives the CMake cache option for third-party modules from `_vtk_build_module_safe`, replacing `::` in the module name. For example `VTK::jsoncpp` maps to `VTK_MODULE_USE_EXTERNAL_VTK_jsoncpp`, **not** `VTK_MODULE_USE_EXTERNAL_vtkjsoncpp`. The old switches were ineffective, leaving the bundled DLLs built. The options have been corrected for all seven modules: jsoncpp, verdict, scn, kissfft, fmt, pegtl and loguru. `VTK_USE_EXTERNAL=OFF` remains the default-only setting, and does not suppress explicitly enabled per-module options. No source adapter or other configuration is changed. Revision: `2026-11-30T02:45:00Z`.
 
 **Verification gate:** On fresh producer CMake configure, verify the exact seven `VTK_MODULE_USE_EXTERNAL_VTK_*=ON` entries in its `CMakeCache.txt`; inspect generated installed VTK targets and DLL imports. Expect no producer-created `libvtkjsoncpp`, `libvtkverdict`, `libvtkscn`, `libvtkkissfft`, `libvtkfmt` or `libvtkloguru` DLL in the newly built artifact set. Native BCC64X results remain **[not verified]**.
+
+
+## 30 November 2026 — external JsonCpp discovery and loguru printf ABI
+
+The native run `BuildLog_20261130_025853_632.zip` confirms that the corrected seven VTK external-option names are active. Debug configure failed on `Could NOT find JsonCpp (missing: JsonCpp_LIBRARY)` despite version 1.9.6 being found, because VTK used the legacy FindJsonCpp module; the version-bound VTK adapter now adds `CONFIG_MODE` to the existing `JsonCpp::JsonCpp` external target declaration. The installed jsoncpp consumer already uses CONFIG discovery.
+
+Release compilation failed at three `loguru::vstrprintf` call sites in `Common/Core/vtkLogger.cxx`. Managed loguru 2.2.0 enables `LOGURU_USE_FMTLIB=ON`, while the requested `va_list` overload is not available in that configuration. The VTK-specific compatibility adapter formats the existing printf-style public VTK arguments with `std::vsnprintf` and routes the resulting string to loguru. Direct loguru calls use `LOGURU_FMT(s)` so their format argument matches the managed fmt selection. The managed loguru producer itself is unchanged. Source patch: `managed-jsoncpp-loguru-abi.patch`.
+
+All existing VTK patches, managed package roots and explicit external options are retained. Source contract timestamp advanced to `2026-11-30T02:50:00Z`.
+
+**Evidence:** Nine unified-diff hunks were checked for original VTK v9.7.2 context and old/new line counts. Native BCC64X Debug configure, Release compilation, DLL import closure and installed smoke tests remain **[not verified]** until the next run. Do not mark the VTK migration PASS based solely on this source patch.
