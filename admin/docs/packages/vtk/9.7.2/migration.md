@@ -1,3 +1,74 @@
+# VTK 9.7.2 | Current managed architecture and migration record
+
+**Current state as of 30 November 2026.** This section is normative for the current producer/consumer architecture. Dated sections below record the historical path, including superseded options, investigations and earlier **[not verified]** statements; they must not be read as the latest configuration.
+
+## Purpose and boundaries
+
+VTK 9.7.2 remains a shared BCC64X/Ninja/CMake product with Win64 Release and Debug packages. VTK's core, filter, imaging, OpenGL2 rendering, volume and interaction modules remain inside VTK. The seven newly externalized *third-party modules* are built once as independent, version-locked BuildEngine packages rather than rebuilt inside VTK. The independent packages retain their own upstream tests, smoke contracts, licenses, SBOM registrations and runtime identity. The BuildEngine scheduler and producer are not replaced or bypassed.
+
+| VTK third-party module | Managed package | Exported target / producer contract |
+| --- | --- | --- |
+| `VTK::jsoncpp` | `jsoncpp@1.9.6` | `JsonCpp::JsonCpp`, CONFIG discovery |
+| `VTK::verdict` | `verdict@1.4.5` | `Verdict::verdict` |
+| `VTK::scn` | `scn@4.0.1` | `scn::scn`, depends on `fast_float@8.3.3` |
+| `VTK::kissfft` | `kissfft@131.1.0` | `kissfft::kissfft` |
+| `VTK::fmt` | `fmt@12.1.0` | `fmt::fmt` |
+| `VTK::pegtl` | `pegtl@2.8.3` | `taocpp::pegtl` via VTK adapter, header-only |
+| `VTK::loguru` | `loguru@2.2.0` | `loguru::loguru`, depends on fmt |
+
+The other declared direct VTK dependencies remain `onetbb@2023.2.0`, `llvm-openmp@20.1.7`, `opengl@26.2.1`, and the pinned `fast_float` dependency for scn. The export surface must be validated in both Debug and Release.
+
+## Effective producer CMake configuration
+
+```cmake
+-DVTK_USE_EXTERNAL:BOOL=OFF
+-DVTK_MODULE_USE_EXTERNAL_VTK_jsoncpp:BOOL=ON
+-DVTK_MODULE_USE_EXTERNAL_VTK_verdict:BOOL=ON
+-DVTK_MODULE_USE_EXTERNAL_VTK_scn:BOOL=ON
+-DVTK_MODULE_USE_EXTERNAL_VTK_kissfft:BOOL=ON
+-DVTK_MODULE_USE_EXTERNAL_VTK_fmt:BOOL=ON
+-DVTK_MODULE_USE_EXTERNAL_VTK_pegtl:BOOL=ON
+-DVTK_MODULE_USE_EXTERNAL_VTK_loguru:BOOL=ON
+```
+
+The individual cache keys are derived from VTK's `VTK::<module>` names. Earlier settings such as `VTK_MODULE_USE_EXTERNAL_vtkjsoncpp` incorrectly used the *private library name* and had no effect. The `VTK_USE_EXTERNAL=OFF` switch only governs the default; it does not disable explicitly requested modules. The producer specifies exact `kissfft_DIR`, `loguru_DIR`, `fmt_DIR`, `JsonCpp_DIR`, `Verdict_DIR`, `scn_DIR`, `pegtl_DIR` and `FastFloat_DIR` paths under the BuildEngine install tree. No uncontrolled system package discovery is authorized.
+
+## Version-bound adapters and immutable packages
+
+The retained original BCC64X source compatibility patches remain confined to VTK 9.7.2. The external dependency adapters are:
+
+- `managed-kissfft-loguru.patch`: external CMake targets for modules that were internal-only in the pinned VTK source.
+- `managed-pegtl-target.patch`: reconcile upstream's `PEGTL::PEGTL` reference with the managed `taocpp::pegtl` target.
+- `managed-jsoncpp-loguru-abi.patch`: require CONFIG-mode `JsonCpp` discovery pinned to `1.9.6`; adapt VTK's printf/`va_list` logging to the managed loguru 2.2.0 fmt-mode interface and use compatible format strings.
+
+The corresponding `git apply --check` / `git apply` actions execute inside the source stage. Do not patch global loguru or JsonCpp library packages to hide a VTK-specific mismatch, suppress compilation errors, add MSVC/ATL/WRL tooling, or replace native CMake with Python glue.
+
+## Exported CMake package and runtime validation
+
+Exporting a `VTK::` target that references `fmt::fmt`, `scn::scn` or `kissfft::kissfft` is not sufficient. Every downstream installed-package consumer must also be able to locate its imported CMake target using the exact managed dependency configuration. This includes all four VTK package smoke configurations: consumer/Debug, consumer/Release, rendering/Debug and rendering/Release. All four entries now receive the eight exact package `*_DIR` values listed above.
+
+`BuildEngine-Tests/vtk-visualization` is the full interactive acceptance consumer. It obtains its complete active dependency closure using `adecc_package_dependency_roots(VTK_DEPENDENCY_ROOTS vtk)`, imports only the installed VTK package, and stages the exact recursively resolved PE DLL imports. Its forbidden DLL contract rejects the former VTK-private `libvtkjsoncpp-9.7.dll`, `libvtkverdict-9.7.dll`, `libvtkscn-9.7.dll`, `libvtkkissfft-9.7.dll`, `libvtkfmt-9.7.dll` and `libvtkloguru-9.7.dll`. PEGTL and fast_float are header-only; they do not require corresponding runtime DLLs. Other VTK-private packages, such as PNG, FreeType, image and compression implementations, are **not** part of this seven-module migration.
+
+The VTK producer must publish a consistent Release/Debug package, the four installed-package smokes must compile and run, and the showcase must complete runtime-closure and interactive GPU acceptance. Do not equate a successful VTK producer build alone with a successful consumer integration. Do not manually remove a still-imported DLL. A software OpenGL renderer is a separate GPU/backend concern, unrelated to JsonCpp or loguru provenance.
+
+## Verification status and next acceptance gate
+
+| Evidence | Last inspected result |
+| --- | --- |
+| Independent packages | Version-pinned and catalog-registered; individual validation documented in their own package histories |
+| VTK producer Debug/Release | **PASS** configure, compile, install and publish, 30 November 2026 |
+| Source adapters for JsonCpp/loguru | Both compile in the inspected successful producer build |
+| Four installed VTK smoke configurations | **FAIL** in last inspected native run: absent external CMake target discovery; configuration subsequently corrected |
+| Retested smokes with the eight explicit package roots | **[not verified]** |
+| Showcase's 7-package external runtime closure and graphics rendering | **[not verified]** |
+| Distinct Windows system GL vs managed Mesa/Intel/NVIDIA/Zink | **[not verified]** for this VTK showcase |
+
+This document preserves historical changes, including the incorrect option names and temporary failures, for reproducibility. **The current catalog and newest entries above take precedence over historical narrative.** See the showcase's [Build and acceptance guide](https://github.com/adeccscholar/BuildEngine-Tests/blob/main/vtk-visualization/build.md) for copy-ready individual one-line CMake, CTest, install, renderer diagnostic and application commands.
+
+---
+
+## Historical migration notes (chronological records, may contain superseded configuration)
+
 ## 10 November 2026 — Rendering smoke: concrete GPU mapper factory type
 
 The installed-package rendering smoke reached runtime with VTK 9.7.2, the OpenGL2 renderer, and the interaction/axes/text/PNG checks passing; the `volume` check alone failed (three checks passed, one failed, process exit 1, no stderr). The smoke compared `vtkGPUVolumeRayCastMapper::New()`'s runtime class name against `vtkGPUVolumeRayCastMapper`. In upstream VTK 9.7.2 this is an abstract object-factory creation path: `RenderingVolumeOpenGL2` registers `vtkOpenGLGPUVolumeRayCastMapper` as the concrete backend override. Therefore the previous exact base-class name comparison was not an appropriate success condition for OpenGL GPU volume rendering.
