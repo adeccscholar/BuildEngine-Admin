@@ -293,3 +293,10 @@ VTK's external toggles are explicitly enabled for `vtkjsoncpp`, `vtkverdict`, `v
 The version-bound source adapter `managed-pegtl-target.patch` reconciles VTK's expected `PEGTL::PEGTL` with the actual managed package export `taocpp::pegtl`, by selecting CMake package `pegtl` and the actual exported target. This must be source-checked and validated by a native build. Earlier VTK patches and the KissFFT/loguru adapter are preserved. Revision: `2026-11-29T22:50:00Z`.
 
 Validation remains **[not verified]** for bcc64x Release/Debug builds, external dependency CMake exports, package transitive dependencies, PE DLL closure and consumer smokes. In particular, ensure `JsonCpp_INCLUDE_DIR`, `vtk_jsoncpp.h` forwarding, `fast_float` discovery, and the shared-library ABI match the packaged versions.
+
+
+## 30 November 2026 — corrected actual CMake external option names
+
+VTK 9.7.2 derives the CMake cache option for third-party modules from `_vtk_build_module_safe`, replacing `::` in the module name. For example `VTK::jsoncpp` maps to `VTK_MODULE_USE_EXTERNAL_VTK_jsoncpp`, **not** `VTK_MODULE_USE_EXTERNAL_vtkjsoncpp`. The old switches were ineffective, leaving the bundled DLLs built. The options have been corrected for all seven modules: jsoncpp, verdict, scn, kissfft, fmt, pegtl and loguru. `VTK_USE_EXTERNAL=OFF` remains the default-only setting, and does not suppress explicitly enabled per-module options. No source adapter or other configuration is changed. Revision: `2026-11-30T02:45:00Z`.
+
+**Verification gate:** On fresh producer CMake configure, verify the exact seven `VTK_MODULE_USE_EXTERNAL_VTK_*=ON` entries in its `CMakeCache.txt`; inspect generated installed VTK targets and DLL imports. Expect no producer-created `libvtkjsoncpp`, `libvtkverdict`, `libvtkscn`, `libvtkkissfft`, `libvtkfmt` or `libvtkloguru` DLL in the newly built artifact set. Native BCC64X results remain **[not verified]**.
