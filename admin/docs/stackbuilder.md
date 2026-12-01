@@ -118,6 +118,30 @@ names and atomically published so HTTP workers do not compress packages or
 truncate active downloads. The browser queries the package preparation state;
 if an archive is not ready, the download action visibly reports preparation.
 
+A manually requested project rebuild is queued immediately without scanning
+package trees on the HTTP thread:
+
+```text
+POST /api/v1/stackbuilder/build/{selection-file}.xml
+Content-Type: application/json
+Origin: <same-origin>
+Body: {}
+```
+
+The response is HTTP 202 with `accepted:true`, `status:"queued"` and
+the `selection` name. The actual generated `jobId` becomes available via
+`GET /api/v1/stackbuilder/job`. That endpoint also provides a
+`projects` object containing each known selection's `status`, `error`
+and `ready` flag. The browser uses **one status request** to update
+all visible project rows and activates each stack ZIP download only when ready.
+Its table supports local text filtering. A status query by itself never starts
+a build or exposes a ZIP to an unauthorized client.
+
+Large project inventories are revalidated in a bounded round-robin background
+sweep. A direct download checks the requested project's actual source
+fingerprint before returning its archive, so a stale archive is not served
+merely because it was displayed as ready moments earlier.
+
 The following HTTP requests are intentionally different:
 
 ```text
