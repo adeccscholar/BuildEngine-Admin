@@ -168,6 +168,41 @@ tests. The cache uses filesystem metadata for invalidation and should not be
 misrepresented as a verified CycloneDX or binary-SBOM generator. Project
 contacts are descriptive metadata, not an authenticated user database.
 
+### Persistent cache refresh and shutdown contract (1 December 2026)
+
+The server retains finished library ZIPs and completed project stack ZIPs in
+`<production-root>/cache/server` between service restarts. A restart
+reconstructs in-memory state, not the archives themselves. The library
+producer rechecks the on-disk ZIP against its fingerprint sidecar and
+reuses it when source metadata still agrees; the stack scheduler locates
+the existing `<fingerprint>.zip` for each selection. Missing or changed
+archives are rebuilt automatically.
+
+The library preparation worker reloads the active library catalog
+**every 60 seconds**, queuing newly added active versions. It also checks
+four previously completed library ZIPs per idle ten-second interval,
+using a rotating cursor so long-running services eventually revalidate
+all known versions. The project scheduler checks up to eight selections
+per ten-second sweep and compares selection XML, build configuration,
+resolved dependency packages, and additional package subtrees. Each
+download additionally validates the source identity before serving.
+
+The service shutdown now **requests cancellation from every archive producer
+before joining any producer thread**. This applies both to ordinary stop
+and to exceptions escaping the HTTP loop. In-process libzip compression
+uses the registered cancellation callback while writing ZIP entries;
+both exporters check the stop token before publishing their final archive.
+Incomplete `.building` archives are removed by an RAII cleanup guard.
+For external StackBuilder.exe the server also requests the child-thread
+stop so its Windows process cancellation is initiated without waiting
+for other ZIP workers to finish. A completed, already published ZIP is
+not deleted merely because the service shuts down.
+
+**Acceptance evidence:** the changes describe the current C++ source
+contract; native BCC64X builds and Windows console/service termination
+tests during compression are still required. File-size/mtime-based
+cache fingerprints are not cryptographic source integrity proofs.
+
 ## Requirements and ownership
 
 StackBuilder uses the installed libraries in `<installRoot>/packages`, not the original source or build workspace. It does not download upstream releases, choose the newest version, automatically resolve transitive dependencies, start the BuildEngine FSM, or re-run smoke tests.
