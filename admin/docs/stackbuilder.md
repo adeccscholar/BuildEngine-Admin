@@ -22,6 +22,128 @@ flowchart TD
    H --> J
 ```
 
+## Project-oriented StackBuilder management in the HTTP server (December 2026)
+
+The BuildEngine HTTP server presents **one row per selection XML** in the
+`/stackbuilder` overview. A selection is a project-specific distribution
+contract; it is not itself a library build. The table shows project name,
+responsible person or team, contact email, intended use, explicitly selected
+package count, exact-version validity, successor proposals and prepared
+archive status. With download authorization, a completed archive is offered
+directly from the corresponding row. A selection can still be inspected
+individually, including its transitive BuildEngine dependency closure.
+
+### Optional project metadata
+
+Schema-2 and schema-3 selections may carry a descriptive `<project>` element.
+It is intentionally ignored by the standalone StackBuilder parser, but read by
+the server's project overview. The fields are optional for older selections.
+
+| Attribute | Purpose |
+| --- | --- |
+| `name` | Human-readable project identifier (the XML filename remains the stable selection key). |
+| `responsible` | Accountable person or team, used for operational ownership. |
+| `email` | Project contact address, displayed in the table; **no automatic email is sent** by this feature. |
+| `usage` | The consumer application or deployment purpose. |
+
+For backward compatibility, the server also accepts root attributes
+`project`, `responsible`, `email`, `usage` and the respective aliases
+`name`, `owner`, `contactEmail`, `purpose`.
+The structured child takes precedence. Values are escaped for HTML output.
+Email checking is deliberately a basic syntax screen, not proof of ownership.
+
+An **illustrative** version-pinned schema-3 project selection:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<stackPackages schemaVersion="3" toolchain="bcc64x">
+   <project name="Claims Service" responsible="Claims Integration Team"
+            email="claims@example.invalid"
+            usage="Internal integration and deployment stack"/>
+   <releases default="2026.12">
+      <release id="2026.12">
+         <package name="fmt" version="12.1.0" release="2026.12"/>
+      </release>
+   </releases>
+</stackPackages>
+```
+
+All names, addresses and versions in this example are illustrative. The
+example is not evidence that these exact artifacts are installed.
+
+### Version checks and distribution generation
+
+1. The server validates exact `name/version` coordinates against the common
+   library catalog, then expands declared dependencies transitively.
+   `supersededBy` produces **proposals**, never automatic substitutions.
+2. A dedicated background scheduler checks selections periodically, and at
+   most one `StackBuilder.exe` child process is active. It prepares output
+   independently of a connected user's right to download.
+3. For each job, the server keeps `original-selection.xml` and produces
+   `resolved-selection.xml`. The latter adds every missing transitive
+   coordinate to the active release with the clearly identified distribution
+   release label `buildengine-transitive`. The unmodified standalone
+   StackBuilder reads this derived selection and creates its standard per-package
+   ZIPs, global locks and integrity evidence.
+4. After confirming that the input fingerprint has not changed, the server
+   packages the completed directory as a **single outer ZIP**. This includes
+   the original and resolved XML, global locks, per-package ZIPs and disclaimer.
+   Completed archives are published atomically under
+   `<production-root>/cache/server/stacks/<selection-file>/<fingerprint>.zip`.
+   The intermediate output directory is removed after successful packaging.
+5. Cached outer ZIPs can be reused after a service restart when the current
+   input fingerprint matches. A modified selection, BuildEngine configuration
+   or managed package tree triggers regeneration; old output is not offered
+   through the download endpoint.
+
+The standalone StackBuilder still uses its own original package contract:
+**dependency expansion happens in the server's generated selection**, not
+inside the standalone executable. Existing `release` values for explicit
+packages are preserved; generated dependency packages get the synthetic
+`buildengine-transitive` label. This label is not an upstream release or
+a statement about binary compatibility.
+
+The fingerprint currently captures XML/configuration contents and declared
+package paths, sizes and modification timestamps; it is a **cache invalidation
+identity**, not a cryptographic integrity proof. The actual StackBuilder
+package locks continue to contain file and archive SHA-256 digests.
+
+### Library-package ZIP preparation
+
+A separate **single background worker** prewarms exact active library-version
+ZIPs from the shared `PackageExporter`. These are cached at
+`<production-root>/cache/server/packages/<library>/<version>/` and reused
+when their source fingerprint matches. New files are built under temporary
+names and atomically published so HTTP workers do not compress packages or
+truncate active downloads. The browser queries the package preparation state;
+if an archive is not ready, the download action visibly reports preparation.
+
+The following HTTP requests are intentionally different:
+
+```text
+GET /api/v1/package/{library}/{version}/status
+GET /api/v1/package/{library}/{version}/download
+GET /api/v1/stackbuilder/selection/{file}.xml/status
+GET /api/v1/stackbuilder/selection/{file}.xml/download
+GET /api/v1/stackbuilder/job
+```
+
+All package and stack ZIP/status endpoints require the existing
+`serverAllowPackageDownloads` switch and the configured allowed download
+network, including the privileged deny-network checks. Preparation itself
+does not bypass or grant access. A request made before an archive is ready
+returns HTTP 202 and its current status, **not** a partial ZIP. The
+project overview remains readable under the normal server access policy.
+
+### Operations and verification limits
+
+Archive preparation and process launching are performed off the HTTP
+workers, but their final BCC64X/Windows service behavior, cancellation
+latency, storage capacity and binary closure still require native acceptance
+tests. The cache uses filesystem metadata for invalidation and should not be
+misrepresented as a verified CycloneDX or binary-SBOM generator. Project
+contacts are descriptive metadata, not an authenticated user database.
+
 ## Requirements and ownership
 
 StackBuilder uses the installed libraries in `<installRoot>/packages`, not the original source or build workspace. It does not download upstream releases, choose the newest version, automatically resolve transitive dependencies, start the BuildEngine FSM, or re-run smoke tests.
