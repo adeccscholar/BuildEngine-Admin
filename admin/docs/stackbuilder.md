@@ -71,6 +71,53 @@ An **illustrative** version-pinned schema-3 project selection:
 All names, addresses and versions in this example are illustrative. The
 example is not evidence that these exact artifacts are installed.
 
+### Updating a selection and rebuilding its complete stack
+
+The protected StackBuilder page now accepts a reviewed replacement XML document
+for an existing selection. The new route is:
+
+`POST /api/v1/stackbuilder/selection/{name}.xml/update`
+
+It uses the same package-download network allowlist, same-origin check, XML
+size limit and bcc64x/schema validation as the create-only upload. Replacement
+uses a temporary file and an atomic Windows `ReplaceFileW` operation. Once
+published, the selection is queued for processing again. The existing
+fingerprint-based preparation expands transitively required packages and
+generates the full outer ZIP with global and per-package locks.
+
+A change to the `version` attribute in a selection is an **explicit version
+update** only after the replacement is submitted; a `supersededBy` recommendation
+is never applied automatically. A selected package must actually exist in the
+managed installation, with the specified package `release`. A changed version
+does not imply that an older release label remains valid. The build/download
+status reports failures if the replacement cannot be prepared.
+
+A schema-3 selection can preserve historical release groups and move the
+`releases/@default` pointer to a newly reviewed release. Existing package
+coordinates and release labels are not rewritten in place by this route.
+The server UI exposes the replacement file upload explicitly, with a
+confirmation before applying it.
+
+### Notification metadata and planned PDF/XLSX reports
+
+A schema-2/3 document can contain a descriptive `<notifications>` element,
+which the current standalone StackBuilder ignores. Example:
+
+```xml
+<notifications enabled="false" stackRebuilt="true" criticalCve="true">
+   <recipients/>
+   <reports pdf="true" xlsx="true"/>
+</notifications>
+```
+
+**Not yet implemented:** SMTP configuration, multiple recipient validation,
+notification event detection, persistent delivery state and PDF/XLSX report
+generation. This element does not enable messaging. The project `email`
+attribute remains the only contact address currently displayed by the server.
+Do not place SMTP credentials in selection documents. Later email events should
+be triggered by completed stack repackaging or newly relevant critical security
+evidence, with idempotent delivery and a per-project dependency closure.
+
 ### Version checks and distribution generation
 
 1. The server validates exact `name/version` coordinates against the common
