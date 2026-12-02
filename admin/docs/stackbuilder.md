@@ -98,25 +98,47 @@ coordinates and release labels are not rewritten in place by this route.
 The server UI exposes the replacement file upload explicitly, with a
 confirmation before applying it.
 
-### Notification metadata and planned PDF/XLSX reports
+### Notification contacts and planned PDF/XLSX reports
 
-A schema-2/3 document can contain a descriptive `<notifications>` element,
-which the current standalone StackBuilder ignores. Example:
+A schema-2/3 document can contain a separate notification distribution list
+alongside its accountable `<project email="..."/>` contact. The standalone
+StackBuilder ignores this metadata; the BuildEngine server uses the list for
+subscriptions to the **same StackBuilder source scope**. Example:
 
 ```xml
-<notifications enabled="false" stackRebuilt="true" criticalCve="true">
-   <recipients/>
-   <reports pdf="true" xlsx="true"/>
+<project name="Claims Service" responsible="Claims Integration Team"
+         email="owner@example.invalid" usage="Internal integration stack"/>
+<notifications>
+   <recipients>
+      <recipient address="security@example.invalid"/>
+      <recipient address="operations@example.invalid"/>
+   </recipients>
 </notifications>
 ```
 
-**Not yet implemented:** SMTP configuration, multiple recipient validation,
-notification event detection, persistent delivery state and PDF/XLSX report
-generation. This element does not enable messaging. The project `email`
-attribute remains the only contact address currently displayed by the server.
-Do not place SMTP credentials in selection documents. Later email events should
-be triggered by completed stack repackaging or newly relevant critical security
-evidence, with idempotent delivery and a per-project dependency closure.
+The `<notifications>` block is a direct child of `<stackPackages>`. Its
+`<recipients>` list is optional and permits several addresses (maximum 200).
+The project owner's email remains separate and is included automatically.
+The server validates additional addresses on selection upload/replacement
+and synchronizes them into the PostgreSQL notification subscription table.
+Duplicated recipients are rejected in the additional list, while the
+recipient/event relationship is unique across multiple project subscriptions.
+
+**New recipient enrollment never generates or replays source events.**
+The CVE and StackBuilder monitors keep their own persistent baselines,
+independent of all recipient changes. Adding an address only makes it
+eligible for later source changes. The aggregate SMTP switch is defined
+centrally by `BuildEngine.xml` as `<notifications enabled="true"/>`.
+A selection-local `enabled`, `stackRebuilt`, or `criticalCve` attribute
+is not currently used to control dispatch.
+
+The server now has a read-only `/notifications/` page and
+`GET /api/v1/notifications` endpoint listing event history and affected
+monitor scopes, **without any recipient information**. The first successful
+monitoring baseline creates no events.
+
+PDF/XLSX attachment generation remains a future implementation step.
+Do not place SMTP credentials in selection XML.
 
 ### Version checks and distribution generation
 
