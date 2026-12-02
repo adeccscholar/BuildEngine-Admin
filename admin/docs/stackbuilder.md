@@ -43,7 +43,7 @@ the server's project overview. The fields are optional for older selections.
 | --- | --- |
 | `name` | Human-readable project identifier (the XML filename remains the stable selection key). |
 | `responsible` | Accountable person or team, used for operational ownership. |
-| `email` | Project contact address, displayed in the table; **no automatic email is sent** by this feature. |
+| `email` | Accountable project contact, displayed in the table and included in project-scoped notification subscriptions when central automatic sending is enabled. |
 | `usage` | The consumer application or deployment purpose. |
 
 For backward compatibility, the server also accepts root attributes
