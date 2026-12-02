@@ -104,11 +104,11 @@ BEGIN
       -- only NEW CRITICAL findings or semantic changes of existing CRITICAL
       -- findings are emailed; noncritical changes stay monitored silently.
       IF b_baseline OR str_previous IS NOT DISTINCT FROM str_hash OR
-         (str_kind='catalog-active' AND str_severity<>'critical') THEN
+         (str_subject NOT LIKE 'stack:%' AND str_severity<>'critical') THEN
          CONTINUE;
       END IF;
       str_event_kind:=CASE
-         WHEN str_kind='stackbuilder' THEN 'dependency-change'
+         WHEN str_subject LIKE 'stack:%' THEN 'dependency-change'
          WHEN str_previous IS NULL THEN 'cve-new'
          ELSE 'cve-reclassified' END;
       INSERT INTO buildengine.notification_event(
