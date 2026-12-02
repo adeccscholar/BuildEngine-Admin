@@ -98,6 +98,56 @@ coordinates and release labels are not rewritten in place by this route.
 The server UI exposes the replacement file upload explicitly, with a
 confirmation before applying it.
 
+### Editing StackBuilder projects in the server
+
+Users permitted to **edit security assessments** can also open a StackBuilder
+selection at `/stackbuilder/<selection>.xml` and use the new project editor
+directly in the browser. The editor exposes project name, responsible team,
+owner email, purpose, project description, the default release, release ID and
+description, and exact library selections. Explicit packages can be added,
+changed and removed; each package retains its installed distribution
+`release` alongside its upstream version. Derived transitive dependencies
+are displayed separately and are not rewritten silently.
+
+Every schema-3 `<release>` can carry a separate release-specific Asset list:
+
+```xml
+<releases default="2026.12">
+   <release id="2026.12" description="CVE-reviewed production stack">
+      <package name="fmt" version="12.1.0"
+               release="2026.12" description="Formatting runtime"/>
+      <assets>
+         <asset name="integration-notes" description="Consumer integration notes"/>
+         <asset name="test-evidence" description="Release test evidence"/>
+      </assets>
+   </release>
+</releases>
+```
+
+**Assets are currently descriptive metadata only.** Their name/description
+entries are included in the selection XML, but no external Asset payload is
+automatically uploaded or embedded in package archives. Package contents
+continue to be determined solely by managed package coordinates.
+
+The API routes `/api/v1/stackbuilder/selection/{name}/editor` (GET and POST)
+are restricted to the same assessment-edit CIDRs and validated same-origin
+requests. POST uses a revision token to reject concurrent modifications,
+validates package/release coordinates, atomically replaces the reviewed XML,
+and queues stack preparation only when the model changed. The previous
+contact-only editor remains available and does **not** queue package
+preparation. No automatic upstream-version substitution occurs.
+
+#### Lock-file inspection
+
+The project detail page displays the **actual published** global integrity
+locks `thirdparty.lock` and `thirdparty.lock.xml` from the last successful
+StackBuilder ZIP. Views are read-only and available to authorized assessment
+editors or package-download clients; the HTTP request never regenerates the
+manifest. Per-package `metadata/package.lock` and
+`metadata/package.lock.xml` remain inside their nested package archives and
+can be retrieved through the managed stack ZIP download. This is not yet a
+browser-level per-package lock viewer.
+
 ### Notification contacts and planned PDF/XLSX reports
 
 A schema-2/3 document can contain a separate notification distribution list
