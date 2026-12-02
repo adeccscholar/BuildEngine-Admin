@@ -1229,6 +1229,7 @@ DECLARE
    str_severity text;
    str_event_kind text;
    str_previous char(64);
+   js_previous jsonb;
    i_event bigint;
    i_changes bigint:=0;
 BEGIN
@@ -1261,7 +1262,7 @@ BEGIN
          RAISE EXCEPTION 'Invalid notification observation';
       END IF;
       str_hash:=encode(sha256(convert_to((the_item->'state')::text,'UTF8')),'hex');
-      SELECT state_sha256 INTO str_previous
+      SELECT state_sha256,semantic_state INTO str_previous,js_previous
       FROM buildengine.notification_monitor_observation
       WHERE scope_kind=str_kind AND scope_key=str_key AND subject_key=str_subject;
 
@@ -1291,7 +1292,16 @@ BEGIN
          ELSE 'cve-reclassified' END;
       INSERT INTO buildengine.notification_event(
          event_kind,subject_key,state_sha256,severity,payload)
-      VALUES(str_event_kind,str_subject,str_hash,str_severity,the_item->'state')
+      VALUES(str_event_kind,str_subject,str_hash,str_severity,
+         CASE WHEN str_subject LIKE 'stack:%' AND js_previous IS NOT NULL
+            THEN (the_item->'state') || jsonb_build_object(
+               'previousSelectedVersions',
+                  COALESCE(js_previous->'selectedVersions','[]'::jsonb),
+               'previousClosure',
+                  COALESCE(js_previous->'closure','[]'::jsonb),
+               'previousAvailableVersions',
+                  COALESCE(js_previous->'availableVersions','[]'::jsonb))
+            ELSE the_item->'state' END)
       ON CONFLICT(event_kind,subject_key,state_sha256) DO UPDATE
          SET detected_at=buildengine.notification_event.detected_at
       RETURNING event_id INTO i_event;
