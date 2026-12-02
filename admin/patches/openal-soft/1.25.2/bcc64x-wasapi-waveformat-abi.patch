@@ -1,0 +1,263 @@
+--- a/alc/backends/wasapi.cpp
++++ b/alc/backends/wasapi.cpp
+@@ -50,7 +50,9 @@
+ #include <bit>
+ #include <chrono>
+ #include <condition_variable>
+-#include <cstring>
++#include <cstring>
++#include <cstddef>
++#include <type_traits>
+ #include <functional>
+ #include <future>
+ #include <iterator>
+@@ -1016,17 +1018,56 @@
+ #endif
+ 
+ 
+-bool MakeExtensible(WAVEFORMATEXTENSIBLE *out, const WAVEFORMATEX *in)
+-{
+-    *out = WAVEFORMATEXTENSIBLE{};
+-    if(in->wFormatTag == WAVE_FORMAT_EXTENSIBLE)
+-    {
+-        *out = *CONTAINING_RECORD(in, const WAVEFORMATEXTENSIBLE, Format);
+-        out->Format.cbSize = sizeof(*out) - sizeof(out->Format);
+-    }
++// WASAPI transfers the Windows wire ABI, independent of SDK struct packing.
++#pragma pack(push, 1)
++struct WasapiWaveFormat {
++    WORD wFormatTag, nChannels;
++    DWORD nSamplesPerSec, nAvgBytesPerSec;
++    WORD nBlockAlign, wBitsPerSample, cbSize;
++};
++struct alignas(4) WasapiWaveFormatExtensible {
++    WasapiWaveFormat Format;
++    union { WORD wValidBitsPerSample, wSamplesPerBlock, wReserved; } Samples;
++    DWORD dwChannelMask;
++    GUID SubFormat;
++};
++#pragma pack(pop)
++static_assert(sizeof(WasapiWaveFormat) == 18);
++static_assert(offsetof(WasapiWaveFormat, cbSize) == 16);
++static_assert(sizeof(GUID) == 16);
++static_assert(sizeof(WasapiWaveFormatExtensible) == 40);
++static_assert(offsetof(WasapiWaveFormatExtensible, Format) == 0);
++static_assert(offsetof(WasapiWaveFormatExtensible, Samples) == 18);
++static_assert(offsetof(WasapiWaveFormatExtensible, dwChannelMask) == 20);
++static_assert(offsetof(WasapiWaveFormatExtensible, SubFormat) == 24);
++static_assert(std::is_trivially_copyable_v<WasapiWaveFormatExtensible>);
++constexpr WORD WasapiExtraSize = 22;
++static_assert(sizeof(WasapiWaveFormatExtensible)-sizeof(WasapiWaveFormat) == WasapiExtraSize);
++
++// Only COM sees the SDK pointer type. Never dereference that pointer locally.
++WAVEFORMATEX *NativeFormat(WasapiWaveFormatExtensible &format) noexcept
++{
++    return reinterpret_cast<WAVEFORMATEX*>(&format);
++}
++
++bool MakeExtensible(WasapiWaveFormatExtensible *out, const WAVEFORMATEX *in)
++{
++    *out = WasapiWaveFormatExtensible{};
++    WasapiWaveFormat base{};
++    std::memcpy(&base, in, sizeof(base));
++    if(base.wFormatTag == WAVE_FORMAT_EXTENSIBLE)
++    {
++        if(base.cbSize < WasapiExtraSize)
++        {
++            ERR("Invalid extensible WASAPI format size: {}", base.cbSize);
++            return false;
++        }
++        std::memcpy(out, in, sizeof(*out));
++        out->Format.cbSize = WasapiExtraSize;
++    }
+-    else if(in->wFormatTag == WAVE_FORMAT_PCM)
++    else if(base.wFormatTag == WAVE_FORMAT_PCM)
+     {
+-        out->Format = *in;
++        out->Format = base;
+         out->Format.cbSize = 0;
+         /* NOLINTNEXTLINE(cppcoreguidelines-pro-type-union-access) */
+         out->Samples.wValidBitsPerSample = out->Format.wBitsPerSample;
+@@ -1038,9 +1079,9 @@
+             ERR("Unhandled PCM channel count: {}", out->Format.nChannels);
+         out->SubFormat = KSDATAFORMAT_SUBTYPE_PCM;
+     }
+-    else if(in->wFormatTag == WAVE_FORMAT_IEEE_FLOAT)
++    else if(base.wFormatTag == WAVE_FORMAT_IEEE_FLOAT)
+     {
+-        out->Format = *in;
++        out->Format = base;
+         out->Format.cbSize = 0;
+         /* NOLINTNEXTLINE(cppcoreguidelines-pro-type-union-access) */
+         out->Samples.wValidBitsPerSample = out->Format.wBitsPerSample;
+@@ -1054,18 +1095,22 @@
+     }
+     else
+     {
+-        ERR("Unhandled format tag: {:#06x}", in->wFormatTag);
++        ERR("Unhandled format tag: {:#06x}", base.wFormatTag);
+         return false;
+     }
+     return true;
+ }
+ 
+-void TraceFormat(const std::string_view msg, const WAVEFORMATEX *format)
+-{
+-    static constexpr auto fmtex_extra_size = sizeof(WAVEFORMATEXTENSIBLE)-sizeof(WAVEFORMATEX);
+-    if(format->wFormatTag == WAVE_FORMAT_EXTENSIBLE && format->cbSize >= fmtex_extra_size)
+-    {
+-        const auto *fmtex = CONTAINING_RECORD(format, const WAVEFORMATEXTENSIBLE, Format);
++void TraceFormat(const std::string_view msg, const WAVEFORMATEX *native)
++{
++    WasapiWaveFormat base{};
++    std::memcpy(&base, native, sizeof(base));
++    const auto *format = &base;
++    if(format->wFormatTag == WAVE_FORMAT_EXTENSIBLE && format->cbSize >= WasapiExtraSize)
++    {
++        WasapiWaveFormatExtensible storage{};
++        std::memcpy(&storage, native, sizeof(storage));
++        const auto *fmtex = &storage;
+         /* NOLINTBEGIN(cppcoreguidelines-pro-type-union-access) */
+         TRACE("{}:\n"
+             "    FormatTag      = {:#06x}\n"
+@@ -1179,7 +1224,7 @@
+ 
+     auto openProxy(std::string_view name, DeviceHelper const &helper, DeviceHandle &mmdev)
+         -> HRESULT;
+-    void finalizeFormat(WAVEFORMATEXTENSIBLE &OutputType);
++    void finalizeFormat(WasapiWaveFormatExtensible &OutputType);
+     auto initSpatial(DeviceHelper &helper, DeviceHandle &mmdev, SpatialDevice &audio) -> bool;
+     auto resetProxy(DeviceHelper &helper, DeviceHandle &mmdev,
+         std::variant<PlainDevice,SpatialDevice> &audiodev) -> HRESULT;
+@@ -1228,7 +1273,7 @@
+     bool mMonoUpsample{false};
+     bool mExclusiveMode{false};
+ 
+-    WAVEFORMATEXTENSIBLE mFormat{};
++    WasapiWaveFormatExtensible mFormat{};
+     std::atomic<UINT32> mPadding{0u};
+ 
+     std::mutex mMutex;
+@@ -1665,7 +1710,7 @@
+ }
+ 
+ 
+-void WasapiPlayback::finalizeFormat(WAVEFORMATEXTENSIBLE &OutputType)
++void WasapiPlayback::finalizeFormat(WasapiWaveFormatExtensible &OutputType)
+ {
+     if(!GetConfigValueBool(mDevice->mDeviceName, "wasapi", "allow-resampler", true))
+         mDevice->mSampleRate = gsl::narrow_cast<unsigned>(OutputType.Format.nSamplesPerSec);
+@@ -1840,7 +1885,7 @@
+         }
+     }
+ 
+-    auto OutputType = WAVEFORMATEXTENSIBLE{};
++    auto OutputType = WasapiWaveFormatExtensible{};
+     if(!MakeExtensible(&OutputType, preferredFormat))
+         return false;
+ 
+@@ -1893,7 +1938,7 @@
+     };
+ 
+     auto streamParams = SpatialAudioObjectRenderStreamActivationParams{};
+-    streamParams.ObjectFormat = &OutputType.Format;
++    streamParams.ObjectFormat = NativeFormat(OutputType);
+     streamParams.StaticObjectTypeMask = getTypeMask(mDevice->FmtChans);
+     streamParams.Category = AudioCategory_Media;
+     streamParams.EventHandle = mNotifyEvent;
+@@ -2009,7 +2054,7 @@
+     }
+     TraceFormat("Device mix format", wfx.get());
+ 
+-    auto OutputType = WAVEFORMATEXTENSIBLE{};
++    auto OutputType = WasapiWaveFormatExtensible{};
+     if(!MakeExtensible(&OutputType, wfx.get()))
+         return E_FAIL;
+     wfx = nullptr;
+@@ -2062,7 +2107,8 @@
+     }
+ 
+     /* Request a format matching the mDevice. */
+-    OutputType.Format.wFormatTag = WAVE_FORMAT_EXTENSIBLE;
++    OutputType.Format.wFormatTag = WAVE_FORMAT_EXTENSIBLE;
++    OutputType.Format.cbSize = WasapiExtraSize;
+     switch(mDevice->FmtChans)
+     {
+     case DevFmtMono:
+@@ -2142,8 +2188,8 @@
+         ? AUDCLNT_SHAREMODE_EXCLUSIVE : AUDCLNT_SHAREMODE_SHARED;
+     mExclusiveMode = (sharemode == AUDCLNT_SHAREMODE_EXCLUSIVE);
+ 
+-    TraceFormat("Requesting playback format", &OutputType.Format);
++    TraceFormat("Requesting playback format", NativeFormat(OutputType));
+-    hr = audio.mClient->IsFormatSupported(sharemode, &OutputType.Format, al::out_ptr(wfx));
++    hr = audio.mClient->IsFormatSupported(sharemode, NativeFormat(OutputType), al::out_ptr(wfx));
+     if(FAILED(hr))
+     {
+         if(sharemode == AUDCLNT_SHAREMODE_EXCLUSIVE)
+@@ -2165,7 +2211,7 @@
+                 OutputType.Format.nAvgBytesPerSec = OutputType.Format.nSamplesPerSec
+                     * OutputType.Format.nBlockAlign;
+ 
+-                hr = audio.mClient->IsFormatSupported(sharemode, &OutputType.Format,
++                hr = audio.mClient->IsFormatSupported(sharemode, NativeFormat(OutputType),
+                     al::out_ptr(wfx));
+             }
+         }
+@@ -2214,7 +2260,7 @@
+         }
+ 
+         hr = audio.mClient->Initialize(sharemode, AUDCLNT_STREAMFLAGS_EVENTCALLBACK,
+-            period_time.count(), period_time.count(), &OutputType.Format, nullptr);
++            period_time.count(), period_time.count(), NativeFormat(OutputType), nullptr);
+         if(hr == AUDCLNT_E_BUFFER_SIZE_NOT_ALIGNED)
+         {
+             auto newsize = UINT32{};
+@@ -2234,13 +2280,13 @@
+                     return hr;
+                 }
+                 hr = audio.mClient->Initialize(sharemode, AUDCLNT_STREAMFLAGS_EVENTCALLBACK,
+-                    period_time.count(), period_time.count(), &OutputType.Format, nullptr);
++                    period_time.count(), period_time.count(), NativeFormat(OutputType), nullptr);
+             }
+         }
+     }
+     else
+         hr = audio.mClient->Initialize(AUDCLNT_SHAREMODE_SHARED, AUDCLNT_STREAMFLAGS_EVENTCALLBACK,
+-            buf_time.count(), 0, &OutputType.Format, nullptr);
++            buf_time.count(), 0, NativeFormat(OutputType), nullptr);
+     if(FAILED(hr))
+     {
+         ERR("Failed to initialize audio client: {:#x}", as_unsigned(hr));
+@@ -2718,7 +2764,7 @@
+     }
+     TraceFormat("Device capture format", wfx.get());
+ 
+-    auto InputType = WAVEFORMATEXTENSIBLE{};
++    auto InputType = WasapiWaveFormatExtensible{};
+     if(!MakeExtensible(&InputType, wfx.get()))
+         return E_FAIL;
+     wfx = nullptr;
+@@ -2799,10 +2845,10 @@
+         InputType.Format.wBitsPerSample / 8);
+     InputType.Format.nAvgBytesPerSec = InputType.Format.nSamplesPerSec *
+         InputType.Format.nBlockAlign;
+-    InputType.Format.cbSize = sizeof(InputType) - sizeof(InputType.Format);
++    InputType.Format.cbSize = WasapiExtraSize;
+ 
+-    TraceFormat("Requesting capture format", &InputType.Format);
++    TraceFormat("Requesting capture format", NativeFormat(InputType));
+-    hr = client->IsFormatSupported(AUDCLNT_SHAREMODE_SHARED, &InputType.Format, al::out_ptr(wfx));
++    hr = client->IsFormatSupported(AUDCLNT_SHAREMODE_SHARED, NativeFormat(InputType), al::out_ptr(wfx));
+     if(FAILED(hr))
+     {
+         WARN("Failed to check capture format support: {:#x}", as_unsigned(hr));
+@@ -2943,7 +2989,7 @@
+     }
+ 
+     hr = client->Initialize(AUDCLNT_SHAREMODE_SHARED, AUDCLNT_STREAMFLAGS_EVENTCALLBACK,
+-        buf_time.count(), 0, &InputType.Format, nullptr);
++        buf_time.count(), 0, NativeFormat(InputType), nullptr);
+     if(FAILED(hr))
+     {
+         ERR("Failed to initialize audio client: {:#x}", as_unsigned(hr));
