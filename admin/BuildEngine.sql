@@ -1453,7 +1453,8 @@ BEGIN
               AND EXISTS(SELECT 1 FROM buildengine.notification_subscription AS sub
                 WHERE sub.recipient_id=the_recipient.recipient_id
                   AND sub.scope_kind=s.scope_kind
-                  AND sub.scope_key=s.scope_key AND sub.enabled)),'[]'::jsonb)
+                  AND sub.scope_key=s.scope_key AND sub.enabled
+                  AND sub.created_at<=e.detected_at)),'[]'::jsonb)
          ) ORDER BY e.event_id)
       INTO the_snapshot
       FROM buildengine.notification_event AS e
