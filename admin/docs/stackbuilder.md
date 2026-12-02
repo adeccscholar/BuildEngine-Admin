@@ -143,6 +143,22 @@ and queues stack preparation only when the model changed. The previous
 contact-only editor remains available and does **not** queue package
 preparation. No automatic upstream-version substitution occurs.
 
+Existing selected libraries can be upgraded deliberately in the browser:
+the editor provides a library selector and a version selector populated
+from the actual `admin/build-libraries.xml` catalog. Versions marked
+`supersededBy` are indicated, but are never automatically replaced.
+The server rejects a newly submitted coordinate that is not present in the
+catalog. The installed package `release` identifier is editable separately
+from the library's upstream version and is not guessed.
+
+When an explicit library's `description` is empty, the editor populates
+its editable text with the description from the **exact library/version**
+catalog entry. An existing custom description is preserved. If the
+library/version is changed and its description matches the old catalog text,
+the editor adopts the new version's catalog description. Blank project or
+release description fields retain a visible `Description` placeholder.
+
+
 #### Lock-file inspection
 
 The project detail page displays the **actual published** global integrity
