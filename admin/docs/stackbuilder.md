@@ -109,25 +109,31 @@ changed and removed; each package retains its installed distribution
 `release` alongside its upstream version. Derived transitive dependencies
 are displayed separately and are not rewritten silently.
 
-Every schema-3 `<release>` can carry a separate release-specific Asset list:
+Every schema-3 `<release>` may carry a human-written description, while
+its published **GitHub Release assets are derived exclusively from the
+selected libraries and the resolved dependency closure**. For example:
 
 ```xml
 <releases default="2026.12">
    <release id="2026.12" description="CVE-reviewed production stack">
       <package name="fmt" version="12.1.0"
                release="2026.12" description="Formatting runtime"/>
-      <assets>
-         <asset name="integration-notes" description="Consumer integration notes"/>
-         <asset name="test-evidence" description="Release test evidence"/>
-      </assets>
    </release>
 </releases>
 ```
 
-**Assets are currently descriptive metadata only.** Their name/description
-entries are included in the selection XML, but no external Asset payload is
-automatically uploaded or embedded in package archives. Package contents
-continue to be determined solely by managed package coordinates.
+There is **no editable `<assets>` list** in StackBuilder selection XML.
+StackBuilder produces the package archives. The global
+`thirdparty.lock` and `thirdparty.lock.xml` give the authoritative
+published archive filenames, byte sizes and SHA-256 hashes, including any
+schema-3 archive suffix. Never infer the final asset filename from the
+library/version coordinate alone.
+
+For a human-readable release description, follow the existing
+[DeckKernel release example](https://github.com/adeccscholar/DeckKernel/blob/main/Docs/releases/2026.09.26-1.md):
+list the actual library/version/archive/size/description in tables and
+provide integrity evidence from the locks. The readable release description
+may be maintained separately, but must not contradict the generated locks.
 
 The API routes `/api/v1/stackbuilder/selection/{name}/editor` (GET and POST)
 are restricted to the same assessment-edit CIDRs and validated same-origin
