@@ -8,6 +8,8 @@ A chronological engineering account of BuildEngine's growth from an August BCC64
 
 ## Timeline (newest first)
 
+- **[2026-12-03](/news/2026-12-03/)** — CompareTest: 384,860 cadastral records, 10,853 street files, Boost.Filesystem, Boost.Iostreams and oneTBB; five byte-exact native runs below one second, 887.077 ms mean (**126 libraries / 162 retained versions**)
+
 - **[2026-11-30](/news/2026-11-30/)** — VTK 9.7.2 externalization into 21 managed dependencies, new standalone Token integration, Scientific Theater with selectable CPU strategies and measured 4.74× StreamTracer / 2.29× filter pipeline speedup across matched interactive frames (**127 libraries / 163 retained versions**)
 
 - **[2026-11-29](/news/2026-11-29/)** — Windows Server BuildEngine HTTP/PostgreSQL startup confirmed; independent browser assessment editing with reader/writer separation, privileged network policy and new shared dashboard/REST security assessment aggregation (**new source integration not yet BCC64X regression-verified**)
@@ -82,7 +84,8 @@ Each news item reports **distinct libraries** (unique logical library IDs) and *
 | 22 Nov, prior completed baseline | 105 | 141 |
 | 22 Nov, after NVIDIA GDeflate source correction | 117 | 153 |
 | 28 Nov | 118 | 154 |
-| 30 Nov, current XML catalog | 127 | 163 |
+| 30 Nov, XML catalog | 127 | 163 |
+| 03 Dec, current XML catalog | 126 | 162 |
 
 The first schema-3 version had just one pugiXML entry earlier on 24 August; the end-of-day schema-4 count was two. The feasibility study examined approximately twenty libraries before the initial Admin library catalog was established.
 
