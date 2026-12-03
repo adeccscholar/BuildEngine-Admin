@@ -41,8 +41,10 @@ observe the configured aggregation window.
 The manual Send Report endpoint returns HTTP 202 after the PostgreSQL event is
 persisted, **not** after SMTP delivery. The worker subsequently generates the
 English PoDoFo PDF and OpenXLSX workbook and sends both as MIME attachments.
-The report files remain under the BuildEngine production StackBuilder reports
-directory by immutable digest identifier. Automatic notification remains
+Reports are generated in independent temporary directories under
+`cache/server/Notfications`. HTTP transfers and SMTP workers remove their
+own PDF/XLSX products after completion, with a 24-hour stale-directory
+cleanup for interrupted processes. Automatic notification remains
 controlled by `BuildEngine.xml` `notifications/@enabled`.
 
 Remember that the registry cannot reconstruct whether Update_10 and Update_11
@@ -53,7 +55,7 @@ functional inspection is evidence of currently installed features only.
 
 The base `BuildEngine.sql` creates the core schema but does not itself
 create a historical execution ledger. Install `Update_13.sql` and
-`Update_14.sql` after the base schema on new databases as well, so the
+`Update_14.sql`, `Update_15.sql` and `Update_16.sql` after the base schema on new databases as well, so the
 registry and urgent notification functions are present. Do not insert
 synthetic historical execution timestamps for the definitions embedded in
 the base schema.
@@ -90,3 +92,32 @@ retracted. The server HTML now suppresses an identical Previous/Current
 version detail on such historical rows, but those old event records still
 exist and may already have been queued. Review pending digests separately
 if clean-up is required; do not delete notification history blindly.
+
+
+## Update 16: CVE discovery and crossing the critical boundary
+
+Run `admin/Update_16.sql` after `Update_15.sql` on development and
+production databases. The migration is atomic and inserts its own recorded
+schema-migration row. The schema status view now includes update 16.
+
+For each already-baselined catalog or StackBuilder scope, the observation
+function now persists:
+- a newly discovered CVE (including noncritical findings);
+- a known CVE transitioning **into** critical;
+- a known CVE transitioning **out of** critical.
+
+For transitions it retains `previousSeverity`, `previousState`, and the
+`criticalTransition` direction in the event JSON. Changes that stay on
+the same side of the critical boundary remain observed without generating
+an additional CVE-reclassification notification. StackBuilder
+`dependency-change` events continue to require actual changes to
+selected or transitively resolved library/version coordinates, as defined
+in Update 15.
+
+The first complete observation of a new source scope remains silent.
+The migration does not replay existing CVE history, modify recipients,
+reset observations, enable SMTP, or delete an old notification. Test both
+entering and leaving critical before enabling automatic notifications.
+
+The base `BuildEngine.sql` contains the same notification observation
+and StackBuilder coordinate-comparison semantics for new databases.
