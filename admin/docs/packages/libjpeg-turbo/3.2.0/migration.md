@@ -25,13 +25,13 @@ Direct: none
 - `-DWITH_TESTS:BOOL={TestsEnabled}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_DEBUG_POSTFIX:STRING=d`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 ---
 
@@ -95,13 +95,13 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 - `-DCMAKE_INSTALL_INCLUDEDIR:STRING=include`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_DEBUG_POSTFIX:STRING=d`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 **Versioned source locations:**
 
@@ -111,7 +111,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `libarchive / libjpeg-turbo-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/libjpeg-turbo/3.2.0/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/libjpeg-turbo/3.2.0/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 

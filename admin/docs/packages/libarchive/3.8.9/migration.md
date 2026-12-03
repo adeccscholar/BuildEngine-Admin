@@ -45,14 +45,14 @@ flowchart LR
 - `-DENABLE_UNZIP_SHARED:BOOL=ON`
 - `-DENABLE_ZLIB:BOOL=ON`
 - `-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\win64\{Configuration}\{ZlibLibraryName}.lib`
+- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibLibraryName}.lib`
 - `-DENABLE_CNG:BOOL=ON`
 - `-DENABLE_WIN32_XMLLITE:BOOL=ON`
 - `-DENABLE_OPENSSL:BOOL=ON`
 - `-DOPENSSL_ROOT_DIR:PATH={DependencyRoot:openssl}`
 - `-DOPENSSL_INCLUDE_DIR:PATH={DependencyRoot:openssl}\include`
-- `-DOPENSSL_SSL_LIBRARY:FILEPATH={DependencyRoot:openssl}\lib\win64\{Configuration}\libssl.lib`
-- `-DOPENSSL_CRYPTO_LIBRARY:FILEPATH={DependencyRoot:openssl}\lib\win64\{Configuration}\libcrypto.lib`
+- `-DOPENSSL_SSL_LIBRARY:FILEPATH={DependencyRoot:openssl}\lib\Win64x\{Configuration}\libssl.lib`
+- `-DOPENSSL_CRYPTO_LIBRARY:FILEPATH={DependencyRoot:openssl}\lib\Win64x\{Configuration}\libcrypto.lib`
 - `-DOPENSSL_USE_STATIC_LIBS:BOOL=FALSE`
 - `-DENABLE_MBEDTLS:BOOL=OFF`
 - `-DENABLE_NETTLE:BOOL=OFF`
@@ -61,13 +61,13 @@ flowchart LR
 - `-DENABLE_LZO:BOOL=OFF`
 - `-DENABLE_LZMA:BOOL=ON`
 - `-DLIBLZMA_INCLUDE_DIR:PATH={DependencyRoot:xz}\include`
-- `-DLIBLZMA_LIBRARY:FILEPATH={DependencyRoot:xz}\lib\win64\{Configuration}\liblzma.lib`
+- `-DLIBLZMA_LIBRARY:FILEPATH={DependencyRoot:xz}\lib\Win64x\{Configuration}\liblzma.lib`
 - `-DENABLE_ZSTD:BOOL=ON`
 - `-DZSTD_INCLUDE_DIR:PATH={DependencyRoot:zstd}\include`
-- `-DZSTD_LIBRARY:FILEPATH={DependencyRoot:zstd}\lib\win64\{Configuration}\libzstd.lib`
+- `-DZSTD_LIBRARY:FILEPATH={DependencyRoot:zstd}\lib\Win64x\{Configuration}\libzstd.lib`
 - `-DENABLE_BZip2:BOOL=ON`
 - `-DBZIP2_INCLUDE_DIR:PATH={DependencyRoot:bzip2}\include`
-- `-DBZIP2_LIBRARIES:FILEPATH={DependencyRoot:bzip2}\lib\win64\{Configuration}\{Bzip2LibraryName}.lib`
+- `-DBZIP2_LIBRARIES:FILEPATH={DependencyRoot:bzip2}\lib\Win64x\{Configuration}\{Bzip2LibraryName}.lib`
 - `-DENABLE_LIBXML2:BOOL=OFF`
 - `-DENABLE_EXPAT:BOOL=OFF`
 - `-DPOSIX_REGEX_LIB:STRING=NONE`
@@ -164,17 +164,17 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 | --- | --- |
 | `ENABLE_TEST` | `{TestsEnabled}` |
 | `ZLIB_INCLUDE_DIR` | `{InstallRoot}\packages\zlib\1.3.2\include` |
-| `ZLIB_LIBRARY` | `{InstallRoot}\packages\zlib\1.3.2\lib\win64\{Configuration}\{ZlibLibraryName}.lib` |
+| `ZLIB_LIBRARY` | `{InstallRoot}\packages\zlib\1.3.2\lib\Win64x\{Configuration}\{ZlibLibraryName}.lib` |
 | `OPENSSL_ROOT_DIR` | `{DependencyRoot:openssl}` |
 | `OPENSSL_INCLUDE_DIR` | `{DependencyRoot:openssl}\include` |
-| `OPENSSL_SSL_LIBRARY` | `{DependencyRoot:openssl}\lib\win64\{Configuration}\libssl.lib` |
-| `OPENSSL_CRYPTO_LIBRARY` | `{DependencyRoot:openssl}\lib\win64\{Configuration}\libcrypto.lib` |
+| `OPENSSL_SSL_LIBRARY` | `{DependencyRoot:openssl}\lib\Win64x\{Configuration}\libssl.lib` |
+| `OPENSSL_CRYPTO_LIBRARY` | `{DependencyRoot:openssl}\lib\Win64x\{Configuration}\libcrypto.lib` |
 | `LIBLZMA_INCLUDE_DIR` | `{InstallRoot}\packages\xz\5.8.3\include` |
-| `LIBLZMA_LIBRARY` | `{InstallRoot}\packages\xz\5.8.3\lib\win64\{Configuration}\liblzma.lib` |
+| `LIBLZMA_LIBRARY` | `{InstallRoot}\packages\xz\5.8.3\lib\Win64x\{Configuration}\liblzma.lib` |
 | `ZSTD_INCLUDE_DIR` | `{InstallRoot}\packages\zstd\1.5.7\include` |
-| `ZSTD_LIBRARY` | `{InstallRoot}\packages\zstd\1.5.7\lib\win64\{Configuration}\libzstd.lib` |
+| `ZSTD_LIBRARY` | `{InstallRoot}\packages\zstd\1.5.7\lib\Win64x\{Configuration}\libzstd.lib` |
 | `BZIP2_INCLUDE_DIR` | `{InstallRoot}\packages\bzip2\1.0.8\include` |
-| `BZIP2_LIBRARIES` | `{InstallRoot}\packages\bzip2\1.0.8\lib\win64\{Configuration}\{Bzip2LibraryName}.lib` |
+| `BZIP2_LIBRARIES` | `{InstallRoot}\packages\bzip2\1.0.8\lib\Win64x\{Configuration}\{Bzip2LibraryName}.lib` |
 | `POSIX_REGEX_LIB` | `NONE` |
 
 
@@ -202,7 +202,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `zip / libarchive-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/libarchive/3.8.9/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/libarchive/3.8.9/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -237,9 +237,9 @@ These steps are owned by the XML-driven FSM, not by a separately invoked ad hoc 
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}`
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\{ArchiveName}.lib -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\{ArchiveName}.lib`
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\pkgconfig -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\pkgconfig`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\{ArchiveName}.lib -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\{ArchiveName}.lib`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\pkgconfig -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig`
 - `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\include -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include`
 - `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\share -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share`
 - `{Workspace}\COPYING -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING`

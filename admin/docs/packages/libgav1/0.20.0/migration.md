@@ -28,11 +28,11 @@ The library is configured with BuildEngine's `bcc64x-buildengine-cxx.cmake` tool
 -DLIBGAV1_ENABLE_EXAMPLES:BOOL=OFF
 -DLIBGAV1_ENABLE_TESTS:BOOL=OFF
 -DCMAKE_INSTALL_INCLUDEDIR:STRING=include
--DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}
--DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}
+-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}
+-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}
 ```
 
-**16 November 2026, install-artifact correction:** The operator confirmed both native build variants PASS (66.8 seconds each), but both install gates failed because `libgav1_shared.lib` was absent in `lib/win64/{Configuration}`. The version-specific install patch now explicitly sets `OUTPUT_NAME`, `ARCHIVE_OUTPUT_NAME`, `IMPORT_PREFIX` and `IMPORT_SUFFIX` for the Windows shared target before its `install(TARGETS ...)` declaration. The library XML timestamp was advanced to trigger source re-preparation. The corrected patch passed local `git apply --check`, apply and reverse-check. The actual name, output and installed import library after a new BCC64X run remain **[not verified]**.
+**16 November 2026, install-artifact correction:** The operator confirmed both native build variants PASS (66.8 seconds each), but both install gates failed because `libgav1_shared.lib` was absent in `lib/Win64x/{Configuration}`. The version-specific install patch now explicitly sets `OUTPUT_NAME`, `ARCHIVE_OUTPUT_NAME`, `IMPORT_PREFIX` and `IMPORT_SUFFIX` for the Windows shared target before its `install(TARGETS ...)` declaration. The library XML timestamp was advanced to trigger source re-preparation. The corrected patch passed local `git apply --check`, apply and reverse-check. The actual name, output and installed import library after a new BCC64X run remain **[not verified]**.
 
 The two source patches are:
 
@@ -43,8 +43,8 @@ Required installed artifacts for both Release and Debug:
 
 ```text
 include/gav1/decoder.h
-lib/win64/{Configuration}/libgav1_shared.lib
-bin/win64/{Configuration}/libgav1_shared.dll
+lib/Win64x/{Configuration}/libgav1_shared.lib
+bin/Win64x/{Configuration}/libgav1_shared.dll
 licenses/libgav1/LICENSE
 ```
 
