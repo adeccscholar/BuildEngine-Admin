@@ -12,9 +12,9 @@ target_compile_features(skia144-consumer PRIVATE cxx_std_23)
 target_compile_definitions(skia144-consumer PRIVATE SKIA_DLL WIN32_LEAN_AND_MEAN NOMINMAX)
 target_include_directories(skia144-consumer PRIVATE "${SKIA144_PACKAGE_ROOT}/include")
 target_link_libraries(skia144-consumer PRIVATE
-   "${SKIA144_PACKAGE_ROOT}/lib/win64/${CMAKE_BUILD_TYPE}/skia144.lib")
+   "${SKIA144_PACKAGE_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/skia144.lib")
 add_custom_command(TARGET skia144-consumer POST_BUILD
    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-      "${SKIA144_PACKAGE_ROOT}/bin/win64/${CMAKE_BUILD_TYPE}/skia144.dll"
+      "${SKIA144_PACKAGE_ROOT}/bin/Win64x/${CMAKE_BUILD_TYPE}/skia144.dll"
       "$<TARGET_FILE_DIR:skia144-consumer>"
    VERBATIM)
