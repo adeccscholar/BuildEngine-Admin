@@ -3,6 +3,14 @@
 #include <array>
 #include <print>
 int main() {
+   constexpr ImPlotPoint aPoint{1.0,2.0};
+   constexpr ImPlotRange aRange{0.0,3.0};
+   constexpr ImPlotRect aRect{0.0,3.0,0.0,3.0};
+   static_assert(aPoint.x==1.0 && aRange.Max==3.0 && aRect.Y.Max==3.0);
+   ImPlotPoint aMutable{aPoint};
+   aMutable[0]=2.0;
+   if(!aRect.Contains(aMutable) || aRange.Clamp(4.0)!=3.0 ||
+      aRect.Size().x!=3.0 || aRect.Max().y!=3.0) return 2;
    IMGUI_CHECKVERSION();
    ImGuiContext* const pImGui = ImGui::CreateContext();
    if(pImGui == nullptr) return 1;

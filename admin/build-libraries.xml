@@ -16366,7 +16366,7 @@
          <argument value="-DIMGUI_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="implot" version="1.1" category="graphics" timestamp="2026-11-18T09:55:00Z">
+   <library id="implot" version="1.1" category="graphics" timestamp="2026-12-03T03:12:19Z">
       <extension type="package" library="imgui" version="1.93.0"/>
       <metadata name="ImPlot" supplier="Evan Pezent and contributors" homepage="https://github.com/epezent/implot" description="Immediate-mode plotting extension for Dear ImGui, with native 2D graphs, histograms, heatmaps and interactive axes." artifactType="shared" licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\implot\LICENSE"/>

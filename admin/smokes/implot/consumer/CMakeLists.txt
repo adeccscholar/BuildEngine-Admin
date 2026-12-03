@@ -5,6 +5,8 @@ if(NOT DEFINED IMPLOT_PACKAGE_ROOT OR NOT DEFINED IMGUI_PACKAGE_ROOT)
 endif()
 add_executable(implot-consumer main.cpp)
 target_compile_features(implot-consumer PRIVATE cxx_std_23)
+# Treat ignored attributes as errors for this DLL contract smoke.
+target_compile_options(implot-consumer PRIVATE -Werror=ignored-attributes)
 target_compile_definitions(implot-consumer PRIVATE
    "IMGUI_API=__declspec(dllimport)" "IMPLOT_API=__declspec(dllimport)")
 target_include_directories(implot-consumer PRIVATE

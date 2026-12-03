@@ -39,3 +39,16 @@ The repository includes `admin/smokes/implot/consumer`, where a C++23 consumer v
 The operator confirmed completion of the 120-version BuildEngine FSM on 2026-11-18, including the BCC64X shared-library consumer smoke for this package. The separate BuildEngine-Tests graphics demonstration is newly authored and **[not verified]** until independently built and executed on Windows.
 
 Presentation sources, build commands, declared CycloneDX SBOM and licensing: https://github.com/adeccscholar/BuildEngine-Tests/tree/main/graphics
+
+## 3 December 2026: inline consumer declarations
+
+The Frequency Lab BCC64X consumer reported W6400 for 19 inline definitions
+in ImPlotPoint, ImPlotRange and ImPlotRect. The upstream v1.1 header annotates
+these definitions with IMPLOT_API, including constexpr constructors. The
+adapter now generates the installed consumer header by removing this annotation
+from precisely the 19 verified source lines. The producer compiles the original
+upstream header, preserving the existing DLL exports and import-library contract.
+All out-of-line declarations and internal headers remain unchanged. No global
+warning suppression is used. A signature mismatch fails configuration. The
+consumer smoke treats ignored attributes as errors and exercises the affected
+value types alongside the existing DLL calls. Native revalidation is pending.
