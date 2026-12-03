@@ -1215,6 +1215,42 @@ CREATE INDEX IF NOT EXISTS ix_notification_subscription_created
 
 -- One atomic observation batch is essential: a partial/unavailable security
 -- scan must never be treated as a collection of resolved CVEs.
+CREATE OR REPLACE FUNCTION buildengine.stack_coordinates_changed(
+   js_previous jsonb,js_current jsonb)
+RETURNS boolean
+LANGUAGE sql IMMUTABLE STRICT
+SET search_path=pg_catalog,buildengine
+AS $compare$
+   SELECT EXISTS(
+      (SELECT 'selected' AS kind,
+         x.value->>'library' AS library,x.value->>'version' AS version
+       FROM jsonb_array_elements(COALESCE(js_previous->'selectedVersions','[]'::jsonb)) AS x
+       UNION
+       SELECT 'closure',x.value->>'library',x.value->>'version'
+       FROM jsonb_array_elements(COALESCE(js_previous->'closure','[]'::jsonb)) AS x)
+      EXCEPT
+      (SELECT 'selected',x.value->>'library',x.value->>'version'
+       FROM jsonb_array_elements(COALESCE(js_current->'selectedVersions','[]'::jsonb)) AS x
+       UNION
+       SELECT 'closure',x.value->>'library',x.value->>'version'
+       FROM jsonb_array_elements(COALESCE(js_current->'closure','[]'::jsonb)) AS x)
+   ) OR EXISTS(
+      (SELECT 'selected' AS kind,
+         x.value->>'library' AS library,x.value->>'version' AS version
+       FROM jsonb_array_elements(COALESCE(js_current->'selectedVersions','[]'::jsonb)) AS x
+       UNION
+       SELECT 'closure',x.value->>'library',x.value->>'version'
+       FROM jsonb_array_elements(COALESCE(js_current->'closure','[]'::jsonb)) AS x)
+      EXCEPT
+      (SELECT 'selected',x.value->>'library',x.value->>'version'
+       FROM jsonb_array_elements(COALESCE(js_previous->'selectedVersions','[]'::jsonb)) AS x
+       UNION
+       SELECT 'closure',x.value->>'library',x.value->>'version'
+       FROM jsonb_array_elements(COALESCE(js_previous->'closure','[]'::jsonb)) AS x)
+   );
+$compare$;
+
+
 CREATE OR REPLACE FUNCTION buildengine.observe_notification_scope(
    str_kind text,str_key text,js_items jsonb)
 RETURNS bigint
@@ -1279,11 +1315,25 @@ BEGIN
          state_sha256=EXCLUDED.state_sha256,
          semantic_state=EXCLUDED.semantic_state;
 
-      -- Never announce the first catalog/stack scan. In a subsequent scan
-      -- only NEW CRITICAL findings or semantic changes of existing CRITICAL
-      -- findings are emailed; noncritical changes stay monitored silently.
-      IF b_baseline OR str_previous IS NOT DISTINCT FROM str_hash OR
-         (str_subject NOT LIKE 'stack:%' AND str_severity<>'critical') THEN
+      -- The first complete observation is silent. New CVEs are announced,
+      -- while an existing CVE emits an event only when its criticality changes.
+      IF b_baseline OR str_previous IS NOT DISTINCT FROM str_hash THEN
+         CONTINUE;
+      END IF;
+      IF str_subject NOT LIKE 'stack:%' AND str_previous IS NOT NULL AND
+         (COALESCE(js_previous->>'severity','info')='critical') =
+         (str_severity='critical') THEN
+         CONTINUE;
+      END IF;
+      -- Stack monitoring stores the complete observed state (including
+      -- archive progress, contract timestamps and available versions).
+      -- Such metadata must never be treated as a library version change.
+      -- Only the actual selected and resolved library coordinates are
+      -- semantically relevant for the dependency-change event.
+      IF str_subject LIKE 'stack:%'
+         AND js_previous IS NOT NULL
+         AND NOT buildengine.stack_coordinates_changed(
+            js_previous,the_item->'state') THEN
          CONTINUE;
       END IF;
       str_event_kind:=CASE
@@ -1301,6 +1351,14 @@ BEGIN
                   COALESCE(js_previous->'closure','[]'::jsonb),
                'previousAvailableVersions',
                   COALESCE(js_previous->'availableVersions','[]'::jsonb))
+            WHEN str_subject NOT LIKE 'stack:%' AND
+                 js_previous IS NOT NULL THEN
+               (the_item->'state') || jsonb_build_object(
+                  'previousSeverity',COALESCE(js_previous->>'severity','info'),
+                  'previousState',js_previous,
+                  'criticalTransition',CASE
+                     WHEN str_severity='critical' THEN 'entered-critical'
+                     ELSE 'left-critical' END)
             ELSE the_item->'state' END)
       ON CONFLICT(event_kind,subject_key,state_sha256) DO UPDATE
          SET detected_at=buildengine.notification_event.detected_at
