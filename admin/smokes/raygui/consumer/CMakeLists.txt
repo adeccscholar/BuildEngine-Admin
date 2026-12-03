@@ -8,4 +8,4 @@ target_compile_features(raygui-consumer PRIVATE cxx_std_23)
 target_include_directories(raygui-consumer PRIVATE
    "${RAYGUI_PACKAGE_ROOT}/include" "${RAYLIB_PACKAGE_ROOT}/include")
 target_link_libraries(raygui-consumer PRIVATE
-   "${RAYLIB_PACKAGE_ROOT}/lib/win64/Release/raylib.lib")
+   "${RAYLIB_PACKAGE_ROOT}/lib/Win64x/Release/raylib.lib")
