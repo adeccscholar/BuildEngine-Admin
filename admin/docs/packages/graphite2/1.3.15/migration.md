@@ -16,7 +16,7 @@ Direct: none
 - `-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake`
 - `-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}`
 - `-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}`
-- `-DLIB_SUFFIX:STRING=/win64/{Configuration}`
+- `-DLIB_SUFFIX:STRING=/Win64x/{Configuration}`
 - `-DBUILD_SHARED_LIBS:BOOL=ON`
 - `-DBUILD_TESTING:BOOL={TestsEnabled}`
 - `-DPython3_EXECUTABLE:FILEPATH={Tool:python}`
@@ -70,7 +70,7 @@ No switches of this category are explicitly selected in the parsed build argumen
 
 | Contract switch | Value |
 | --- | --- |
-| `LIB_SUFFIX` | `/win64/{Configuration}` |
+| `LIB_SUFFIX` | `/Win64x/{Configuration}` |
 | `BUILD_TESTING` | `{TestsEnabled}` |
 | `Python3_EXECUTABLE` | `{Tool:python}` |
 | `GRAPHITE2_VM_TYPE` | `auto` |
@@ -100,7 +100,7 @@ No switches of this category are explicitly selected in the parsed build argumen
 
 - `libarchive / graphite2-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/graphite2/1.3.15/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/graphite2/1.3.15/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -152,8 +152,8 @@ These steps are owned by the XML-driven FSM, not by a separately invoked ad hoc 
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}`
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\win64\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\Win64x\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}`
 - `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\include -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include`
 - `{Workspace}\LICENSE -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE`
 
