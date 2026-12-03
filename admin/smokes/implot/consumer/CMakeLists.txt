@@ -12,5 +12,5 @@ target_compile_definitions(implot-consumer PRIVATE
 target_include_directories(implot-consumer PRIVATE
    "${IMPLOT_PACKAGE_ROOT}/include" "${IMGUI_PACKAGE_ROOT}/include")
 target_link_libraries(implot-consumer PRIVATE
-   "${IMPLOT_PACKAGE_ROOT}/lib/win64/Release/libimplot.lib"
-   "${IMGUI_PACKAGE_ROOT}/lib/win64/Release/libimgui.lib")
+   "${IMPLOT_PACKAGE_ROOT}/lib/Win64x/Release/libimplot.lib"
+   "${IMGUI_PACKAGE_ROOT}/lib/Win64x/Release/libimgui.lib")

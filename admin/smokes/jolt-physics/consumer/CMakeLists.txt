@@ -19,7 +19,7 @@ target_compile_definitions(jolt-consumer-real PRIVATE
 )
 # Baseline x64 SSE2: do not define optional JPH_USE_* features.
 target_include_directories(jolt-consumer-real PRIVATE "${JOLT_PACKAGE_ROOT}/include")
-find_library(JOLT_LIBRARY NAMES Jolt libJolt PATHS "${JOLT_PACKAGE_ROOT}/lib/win64/Release" NO_DEFAULT_PATH REQUIRED)
+find_library(JOLT_LIBRARY NAMES Jolt libJolt PATHS "${JOLT_PACKAGE_ROOT}/lib/Win64x/Release" NO_DEFAULT_PATH REQUIRED)
 target_link_libraries(jolt-consumer-real PRIVATE "${JOLT_LIBRARY}")
 
 # The smoke is an application deployment, not a PATH-based probe.
