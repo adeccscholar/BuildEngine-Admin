@@ -12,7 +12,7 @@ if(NOT CMAKE_BUILD_TYPE MATCHES "^(Debug|Release)$")
 endif()
 
 set(CGAL_DIR
-   "${CGAL_PACKAGE_ROOT}/lib/win64/${CMAKE_BUILD_TYPE}/cmake/CGAL"
+   "${CGAL_PACKAGE_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/cmake/CGAL"
    CACHE PATH "Managed configuration-specific CGAL CMake package" FORCE)
 foreach(theFile IN ITEMS
    "${CGAL_DIR}/CGALConfig.cmake"
@@ -41,7 +41,7 @@ if(NOT strBoostVersion MATCHES "^[0-9]+[.][0-9]+[.][0-9]+$")
    message(FATAL_ERROR "Managed Boost package root has no semantic version: ${BOOST_PACKAGE_ROOT}")
 endif()
 set(theManagedBoostDir
-   "${BOOST_PACKAGE_ROOT}/lib/win64/${CMAKE_BUILD_TYPE}/cmake/Boost-${strBoostVersion}")
+   "${BOOST_PACKAGE_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/cmake/Boost-${strBoostVersion}")
 if(NOT EXISTS "${theManagedBoostDir}/BoostConfig.cmake")
    message(FATAL_ERROR "Managed Boost ${CMAKE_BUILD_TYPE} package config is missing: ${theManagedBoostDir}/BoostConfig.cmake")
 endif()
