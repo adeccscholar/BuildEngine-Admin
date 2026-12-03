@@ -46,31 +46,31 @@ flowchart LR
 - `-DENABLE_UNZIP_SHARED:BOOL=ON`
 - `-DENABLE_ZLIB:BOOL=ON`
 - `-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\win64\{Configuration}\{ZlibLibraryName}.lib`
+- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibLibraryName}.lib`
 - `-DENABLE_CNG:BOOL=ON`
 - `-DENABLE_WIN32_XMLLITE:BOOL=ON`
 - `-DENABLE_OPENSSL:BOOL=ON`
 - `-DOPENSSL_ROOT_DIR:PATH={DependencyRoot:openssl}`
 - `-DOPENSSL_INCLUDE_DIR:PATH={DependencyRoot:openssl}\include`
-- `-DOPENSSL_SSL_LIBRARY:FILEPATH={DependencyRoot:openssl}\lib\win64\{Configuration}\libssl.lib`
-- `-DOPENSSL_CRYPTO_LIBRARY:FILEPATH={DependencyRoot:openssl}\lib\win64\{Configuration}\libcrypto.lib`
+- `-DOPENSSL_SSL_LIBRARY:FILEPATH={DependencyRoot:openssl}\lib\Win64x\{Configuration}\libssl.lib`
+- `-DOPENSSL_CRYPTO_LIBRARY:FILEPATH={DependencyRoot:openssl}\lib\Win64x\{Configuration}\libcrypto.lib`
 - `-DOPENSSL_USE_STATIC_LIBS:BOOL=FALSE`
 - `-DENABLE_MBEDTLS:BOOL=OFF`
 - `-DENABLE_NETTLE:BOOL=OFF`
 - `-DENABLE_LIBB2:BOOL=OFF`
 - `-DENABLE_LZ4:BOOL=ON`
 - `-DLZ4_INCLUDE_DIR:PATH={DependencyRoot:lz4}\include`
-- `-DLZ4_LIBRARY:FILEPATH={DependencyRoot:lz4}\lib\win64\{Configuration}\{Lz4ImportLibrary}.lib`
+- `-DLZ4_LIBRARY:FILEPATH={DependencyRoot:lz4}\lib\Win64x\{Configuration}\{Lz4ImportLibrary}.lib`
 - `-DENABLE_LZO:BOOL=OFF`
 - `-DENABLE_LZMA:BOOL=ON`
 - `-DLIBLZMA_INCLUDE_DIR:PATH={DependencyRoot:xz}\include`
-- `-DLIBLZMA_LIBRARY:FILEPATH={DependencyRoot:xz}\lib\win64\{Configuration}\liblzma.lib`
+- `-DLIBLZMA_LIBRARY:FILEPATH={DependencyRoot:xz}\lib\Win64x\{Configuration}\liblzma.lib`
 - `-DENABLE_ZSTD:BOOL=ON`
 - `-DZSTD_INCLUDE_DIR:PATH={DependencyRoot:zstd}\include`
-- `-DZSTD_LIBRARY:FILEPATH={DependencyRoot:zstd}\lib\win64\{Configuration}\libzstd.lib`
+- `-DZSTD_LIBRARY:FILEPATH={DependencyRoot:zstd}\lib\Win64x\{Configuration}\libzstd.lib`
 - `-DENABLE_BZip2:BOOL=ON`
 - `-DBZIP2_INCLUDE_DIR:PATH={DependencyRoot:bzip2}\include`
-- `-DBZIP2_LIBRARIES:FILEPATH={DependencyRoot:bzip2}\lib\win64\{Configuration}\{Bzip2LibraryName}.lib`
+- `-DBZIP2_LIBRARIES:FILEPATH={DependencyRoot:bzip2}\lib\Win64x\{Configuration}\{Bzip2LibraryName}.lib`
 - `-DENABLE_LIBXML2:BOOL=OFF`
 - `-DENABLE_EXPAT:BOOL=OFF`
 - `-DPOSIX_REGEX_LIB:STRING=NONE`
@@ -171,19 +171,19 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 | --- | --- |
 | `ENABLE_TEST` | `{TestsEnabled}` |
 | `LZ4_INCLUDE_DIR` | `{DependencyRoot:lz4}\include` |
-| `LZ4_LIBRARY` | `{DependencyRoot:lz4}\lib\win64\{Configuration}\{Lz4ImportLibrary}.lib` |
+| `LZ4_LIBRARY` | `{DependencyRoot:lz4}\lib\Win64x\{Configuration}\{Lz4ImportLibrary}.lib` |
 | `ZLIB_INCLUDE_DIR` | `{DependencyRoot:zlib}\include` |
-| `ZLIB_LIBRARY` | `{DependencyRoot:zlib}\lib\win64\{Configuration}\{ZlibLibraryName}.lib` |
+| `ZLIB_LIBRARY` | `{DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibLibraryName}.lib` |
 | `OPENSSL_ROOT_DIR` | `{DependencyRoot:openssl}` |
 | `OPENSSL_INCLUDE_DIR` | `{DependencyRoot:openssl}\include` |
-| `OPENSSL_SSL_LIBRARY` | `{DependencyRoot:openssl}\lib\win64\{Configuration}\libssl.lib` |
-| `OPENSSL_CRYPTO_LIBRARY` | `{DependencyRoot:openssl}\lib\win64\{Configuration}\libcrypto.lib` |
+| `OPENSSL_SSL_LIBRARY` | `{DependencyRoot:openssl}\lib\Win64x\{Configuration}\libssl.lib` |
+| `OPENSSL_CRYPTO_LIBRARY` | `{DependencyRoot:openssl}\lib\Win64x\{Configuration}\libcrypto.lib` |
 | `LIBLZMA_INCLUDE_DIR` | `{DependencyRoot:xz}\include` |
-| `LIBLZMA_LIBRARY` | `{DependencyRoot:xz}\lib\win64\{Configuration}\liblzma.lib` |
+| `LIBLZMA_LIBRARY` | `{DependencyRoot:xz}\lib\Win64x\{Configuration}\liblzma.lib` |
 | `ZSTD_INCLUDE_DIR` | `{DependencyRoot:zstd}\include` |
-| `ZSTD_LIBRARY` | `{DependencyRoot:zstd}\lib\win64\{Configuration}\libzstd.lib` |
+| `ZSTD_LIBRARY` | `{DependencyRoot:zstd}\lib\Win64x\{Configuration}\libzstd.lib` |
 | `BZIP2_INCLUDE_DIR` | `{DependencyRoot:bzip2}\include` |
-| `BZIP2_LIBRARIES` | `{DependencyRoot:bzip2}\lib\win64\{Configuration}\{Bzip2LibraryName}.lib` |
+| `BZIP2_LIBRARIES` | `{DependencyRoot:bzip2}\lib\Win64x\{Configuration}\{Bzip2LibraryName}.lib` |
 | `POSIX_REGEX_LIB` | `NONE` |
 
 
@@ -211,7 +211,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `zip / libarchive-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/libarchive/3.8.11/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/libarchive/3.8.11/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -246,9 +246,9 @@ These steps are owned by the XML-driven FSM, not by a separately invoked ad hoc 
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}`
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\{ArchiveName}.lib -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\{ArchiveName}.lib`
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\pkgconfig -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\pkgconfig`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\{ArchiveName}.lib -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\{ArchiveName}.lib`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\pkgconfig -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig`
 - `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\include -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include`
 - `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\share -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share`
 - `{Workspace}\COPYING -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING`
@@ -281,7 +281,7 @@ Libarchive 3.8.11 was published on 2026-10-30 as a security and bugfix release. 
 
 **Upstream patch comparison:** The legacy-Borland/Clang patch has 16 hunks across 13 files; the managed BZip2 patch has one hunk. Every original hunk matches the v3.8.11 Git tag source exactly once; forward and reverse substitutions restore the source. This does not establish that the release ZIP has been patched and built on Windows; the declarative Git check/apply/reverse-check gates must still run.
 
-**LZ4 test runtime:** Both libarchive CTest actions prepend `{DependencyRoot:lz4}\bin\win64\{Configuration}` ahead of all other dependency DLL roots in `PATH`, so the matching managed LZ4 DLL is available for the upstream test executable. The version-scoped smoke sets the same Release DLL directory independently.
+**LZ4 test runtime:** Both libarchive CTest actions prepend `{DependencyRoot:lz4}\bin\Win64x\{Configuration}` ahead of all other dependency DLL roots in `PATH`, so the matching managed LZ4 DLL is available for the upstream test executable. The version-scoped smoke sets the same Release DLL directory independently.
 
 **LZ4 verification:** Version-scoped consumer smoke `smokes/libarchive/3.8.11/consumer` requires archive runtime 3.8.11 and in-process LZ4 read/write and zlib/gzip read support. An external compressor fallback returns `ARCHIVE_WARN` instead of the required `ARCHIVE_OK`. The historical libarchive smoke remains unchanged.
 
