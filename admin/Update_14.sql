@@ -110,7 +110,7 @@ DECLARE
 BEGIN
    IF length(str_selection) NOT BETWEEN 5 AND 512
       OR right(str_selection,4)<>'.xml'
-      OR str_selection ~ '[\\/[:cntrl:]]'
+      OR str_selection ~ '[^a-zA-Z0-9._-]'
       OR str_kind NOT IN ('stack-definition','stack-published',
          'stack-failed','manual-report')
       OR length(str_identity) NOT BETWEEN 8 AND 256
