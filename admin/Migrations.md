@@ -28,3 +28,23 @@ migration from being reported as applied when its transaction fails.
 
 **Important:** Do not replay Update 10, 11 or 12 blindly. Confirm the
 installed function definitions and deployment records first.
+
+## StackBuilder notification stage migration
+
+After verifying and applying Update_13, apply `Update_14.sql` once. It
+records itself in the schema registry, enables persistent idempotent
+`stack-definition`, `stack-published`, `stack-failed`, and `manual-report`
+source events, and makes urgent StackBuilder phases flush all existing pending
+events for one recipient into one consolidated digest. Ordinary CVE events still
+observe the configured aggregation window.
+
+The manual Send Report endpoint returns HTTP 202 after the PostgreSQL event is
+persisted, **not** after SMTP delivery. The worker subsequently generates the
+English PoDoFo PDF and OpenXLSX workbook and sends both as MIME attachments.
+The report files remain under the BuildEngine production StackBuilder reports
+directory by immutable digest identifier. Automatic notification remains
+controlled by `BuildEngine.xml` `notifications/@enabled`.
+
+Remember that the registry cannot reconstruct whether Update_10 and Update_11
+were originally executed or their original execution dates. The read-only
+functional inspection is evidence of currently installed features only.
