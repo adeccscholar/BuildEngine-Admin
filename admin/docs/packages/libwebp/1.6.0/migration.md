@@ -28,8 +28,8 @@ The BuildEngine XML remains the authoritative source of tool and package roots; 
 -DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}
 -DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}
 -DCMAKE_INSTALL_INCLUDEDIR:STRING=include
--DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}
--DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}
+-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}
+-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}
 -DBUILD_SHARED_LIBS:BOOL=ON
 -DWEBP_LINK_STATIC:BOOL=OFF
 -DWEBP_BUILD_LIBWEBPMUX:BOOL=ON
@@ -50,7 +50,7 @@ The BuildEngine XML remains the authoritative source of tool and package roots; 
 
 ## Install and metadata
 
-Headers are required under `include/webp`; import libraries under `lib/win64/{Configuration}`. The upstream `COPYING` is copied to `licenses/libwebp/COPYING` and is the metadata license path. Installed DLLs are published from configuration-specific `bin` when present. The install output and actual import library names must be inspected before consuming the package from Skia.
+Headers are required under `include/webp`; import libraries under `lib/Win64x/{Configuration}`. The upstream `COPYING` is copied to `licenses/libwebp/COPYING` and is the metadata license path. Installed DLLs are published from configuration-specific `bin` when present. The install output and actual import library names must be inspected before consuming the package from Skia.
 
 ## Skia externalization
 

@@ -35,7 +35,7 @@ Direkt: `openssl@3.5.9`, `zlib@1.4`
 - `-Dtap_tests=disabled`
 - `-DPERL={Tool:perl}`
 - `-Dextra_include_dirs={DependencyRoot:openssl}\include,{DependencyRoot:zlib}\include`
-- `-Dextra_lib_dirs={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\compat-lib,{DependencyRoot:openssl}\lib\win64\{Configuration},{DependencyRoot:zlib}\lib\win64\{Configuration}`
+- `-Dextra_lib_dirs={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\compat-lib,{DependencyRoot:openssl}\lib\Win64x\{Configuration},{DependencyRoot:zlib}\lib\Win64x\{Configuration}`
 - `-DPostgreSQL_INCLUDE_DIR:PATH={ConsumerRoot}\include`
 - `-DPostgreSQL_LIBRARY:FILEPATH={ConsumerRoot}\lib\libpq.lib`
 
@@ -95,7 +95,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 | `ssl` | `openssl` |
 | `PERL` | `{Tool:perl}` |
 | `extra_include_dirs` | `{DependencyRoot:openssl}\include,{InstallRoot}\packages\zlib\1.3.2\include` |
-| `extra_lib_dirs` | `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\compat-lib,{DependencyRoot:openssl}\lib\win64\{Configuration},{InstallRoot}\packages\zlib\1.3.2\lib\win64\{Configuration}` |
+| `extra_lib_dirs` | `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\compat-lib,{DependencyRoot:openssl}\lib\Win64x\{Configuration},{InstallRoot}\packages\zlib\1.3.2\lib\Win64x\{Configuration}` |
 | `PostgreSQL_INCLUDE_DIR` | `{ConsumerRoot}\include` |
 | `PostgreSQL_LIBRARY` | `{ConsumerRoot}\lib\libpq.lib` |
 
@@ -116,7 +116,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `libarchive / postgresql-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/libpq/18.6/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/libpq/18.6/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -145,7 +145,7 @@ These steps are owned by the XML-driven FSM, not by a separately invoked ad hoc 
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\src\interfaces\libpq\libpq.dll -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libpq.dll`
+- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\src\interfaces\libpq\libpq.dll -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libpq.dll`
 - `{Workspace}\src\interfaces\libpq\libpq-fe.h -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libpq-fe.h`
 - `{Workspace}\src\interfaces\libpq\libpq-events.h -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libpq-events.h`
 - `{Workspace}\src\include\postgres_ext.h -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\postgres_ext.h`
@@ -165,7 +165,7 @@ These steps are owned by the XML-driven FSM, not by a separately invoked ad hoc 
 - `RANLIB={Tool:llvm-ranlib}`
 - `WINDRES={Tool:bcc64x-windres}`
 - `PKG_CONFIG={Tool:pkg-config}`
-- `PKG_CONFIG_PATH={DependencyRoot:openssl}\lib\win64\{Configuration}\pkgconfig;{InstallRoot}\packages\zlib\1.3.2\lib\win64\{Configuration}\pkgconfig`
+- `PKG_CONFIG_PATH={DependencyRoot:openssl}\lib\Win64x\{Configuration}\pkgconfig;{InstallRoot}\packages\zlib\1.3.2\lib\Win64x\{Configuration}\pkgconfig`
 - `CB_BCC64X={Tool:bcc64x}`
 - `CB_BDS={BDS}`
 

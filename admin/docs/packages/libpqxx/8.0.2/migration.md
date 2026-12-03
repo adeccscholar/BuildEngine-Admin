@@ -35,19 +35,19 @@ Direkt: `libpq@18.6`
 - `-DBUILD_DOC:BOOL=OFF`
 - `-DCMAKE_CXX_STANDARD:STRING=23`
 - `-DPostgreSQL_INCLUDE_DIR:PATH={DependencyRoot:libpq}\include`
-- `-DPostgreSQL_LIBRARY:FILEPATH={DependencyRoot:libpq}\lib\win64\{Configuration}\libpq.lib`
+- `-DPostgreSQL_LIBRARY:FILEPATH={DependencyRoot:libpq}\lib\Win64x\{Configuration}\libpq.lib`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_DEBUG_POSTFIX:STRING=d`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
-- `-Dlibpqxx_DIR:PATH={ConsumerRoot}\lib\win64\{Configuration}\cmake\libpqxx`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
+- `-Dlibpqxx_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\libpqxx`
 - `-DPostgreSQL_INCLUDE_DIR:PATH={DependencyRoot:libpq}\include`
-- `-DPostgreSQL_LIBRARY:FILEPATH={DependencyRoot:libpq}\lib\win64\Release\libpq.lib`
+- `-DPostgreSQL_LIBRARY:FILEPATH={DependencyRoot:libpq}\lib\Win64x\Release\libpq.lib`
 
 ---
 
@@ -95,9 +95,9 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 | Contract switch | Value |
 | --- | --- |
 | `PostgreSQL_INCLUDE_DIR` | `{InstallRoot}\packages\libpq\18.6\include` |
-| `PostgreSQL_LIBRARY` | `{InstallRoot}\packages\libpq\18.6\lib\win64\{Configuration}\libpq.lib` |
-| `libpqxx_DIR` | `{ConsumerRoot}\lib\win64\{Configuration}\cmake\libpqxx` |
-| `PostgreSQL_LIBRARY` | `{InstallRoot}\packages\libpq\18.6\lib\win64\Release\libpq.lib` |
+| `PostgreSQL_LIBRARY` | `{InstallRoot}\packages\libpq\18.6\lib\Win64x\{Configuration}\libpq.lib` |
+| `libpqxx_DIR` | `{ConsumerRoot}\lib\Win64x\{Configuration}\cmake\libpqxx` |
+| `PostgreSQL_LIBRARY` | `{InstallRoot}\packages\libpq\18.6\lib\Win64x\Release\libpq.lib` |
 
 
 ## Build architecture, variants and paths
@@ -113,13 +113,13 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 - `-DCMAKE_CXX_STANDARD:STRING=23`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_DEBUG_POSTFIX:STRING=d`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 **Versioned source locations:**
 
@@ -129,7 +129,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `libarchive / libpqxx-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/libpqxx/8.0.2/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/libpqxx/8.0.2/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -150,8 +150,8 @@ These steps are owned by the XML-driven FSM, not by a separately invoked ad hoc 
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin\win64\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}`
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\win64\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin\Win64x\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\Win64x\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}`
 - `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\include -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include`
 - `{Workspace}\COPYING -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING`
 

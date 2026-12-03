@@ -30,8 +30,8 @@ The graph follows the version-specific BuildEngine XML dependency declarations. 
 -DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}
 -DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}
 -DCMAKE_INSTALL_INCLUDEDIR:STRING=include
--DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}
--DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}
+-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}
+-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}
 -DUNIT_TEST:BOOL=OFF
 -DLIBYUV_DISABLE_JPEG:BOOL=ON
 -DCMAKE_BUILD_TYPE:STRING=Release
