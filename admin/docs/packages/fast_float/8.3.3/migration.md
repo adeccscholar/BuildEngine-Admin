@@ -22,14 +22,14 @@ Direct: none
 - `-DFASTFLOAT_INSTALL:BOOL=ON`
 - `-DFASTFLOAT_SANITIZE:BOOL=OFF`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
-- `-DCMAKE_INSTALL_DATAROOTDIR:STRING=lib/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
+- `-DCMAKE_INSTALL_DATAROOTDIR:STRING=lib/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
-- `-DCMAKE_INSTALL_DATAROOTDIR:STRING=lib/win64/Debug`
-- `-DFastFloat_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\Release\cmake\FastFloat`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
+- `-DCMAKE_INSTALL_DATAROOTDIR:STRING=lib/Win64x/Debug`
+- `-DFastFloat_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\FastFloat`
 
 ---
 
@@ -67,14 +67,14 @@ flowchart LR
 - `-DFASTFLOAT_INSTALL:BOOL=ON`
 - `-DFASTFLOAT_SANITIZE:BOOL=OFF`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
-- `-DCMAKE_INSTALL_DATAROOTDIR:STRING=lib/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
+- `-DCMAKE_INSTALL_DATAROOTDIR:STRING=lib/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
-- `-DCMAKE_INSTALL_DATAROOTDIR:STRING=lib/win64/Debug`
-- `-DFastFloat_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\Release\cmake\FastFloat`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
+- `-DCMAKE_INSTALL_DATAROOTDIR:STRING=lib/Win64x/Debug`
+- `-DFastFloat_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\FastFloat`
 
 ### Build environment
 

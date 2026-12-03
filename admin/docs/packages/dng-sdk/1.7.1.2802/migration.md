@@ -100,8 +100,8 @@ Required per-variant artifacts:
 
 ```text
 include/dng_sdk/source/dng_host.h
-lib/win64/{Configuration}/dng_sdk.lib
-bin/win64/{Configuration}/dng_sdk.dll
+lib/Win64x/{Configuration}/dng_sdk.lib
+bin/Win64x/{Configuration}/dng_sdk.dll
 licenses/dng-sdk/LICENSE.txt
 ```
 
