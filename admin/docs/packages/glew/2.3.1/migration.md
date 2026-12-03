@@ -18,11 +18,11 @@ Direkt: `opengl@26.2.1`
 - `-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake`
 - `-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}`
 - `-DGLEW_SOURCE_DIR:PATH={Workspace}`
-- `-DOPENGL_LIBRARY:FILEPATH={DependencyRoot:opengl}\lib\win64\{Configuration}\opengl32.lib`
+- `-DOPENGL_LIBRARY:FILEPATH={DependencyRoot:opengl}\lib\Win64x\{Configuration}\opengl32.lib`
 - `-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}`
 - `-DCMAKE_INSTALL_INCLUDEDIR:STRING=include`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\win64\{Configuration}`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin\win64\{Configuration}`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\Win64x\{Configuration}`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin\Win64x\{Configuration}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
@@ -69,7 +69,7 @@ No switches of this category are explicitly selected in the parsed build argumen
 | Contract switch | Value |
 | --- | --- |
 | `GLEW_SOURCE_DIR` | `{Workspace}` |
-| `OPENGL_LIBRARY` | `{InstallRoot}\packages\opengl\26.2.1\lib\win64\{Configuration}\opengl32.lib` |
+| `OPENGL_LIBRARY` | `{InstallRoot}\packages\opengl\26.2.1\lib\Win64x\{Configuration}\opengl32.lib` |
 
 
 ## Build architecture, variants and paths
@@ -82,8 +82,8 @@ No switches of this category are explicitly selected in the parsed build argumen
 - `-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}`
 - `-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}`
 - `-DCMAKE_INSTALL_INCLUDEDIR:STRING=include`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\win64\{Configuration}`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin\win64\{Configuration}`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\Win64x\{Configuration}`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin\Win64x\{Configuration}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
@@ -97,7 +97,7 @@ No switches of this category are explicitly selected in the parsed build argumen
 
 - `zip / glew-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/glew/2.3.1/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/glew/2.3.1/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -110,8 +110,8 @@ No switches of this category are explicitly selected in the parsed build argumen
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin\win64\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}`
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\win64\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin\Win64x\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\Win64x\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}`
 - `{Workspace}\include\GL -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\GL`
 - `{Workspace}\LICENSE.txt -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE.txt`
 

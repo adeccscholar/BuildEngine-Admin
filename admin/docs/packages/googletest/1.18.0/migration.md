@@ -26,11 +26,11 @@ Direct: none
 - `-DINSTALL_GTEST:BOOL=ON`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DGTest_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\Release\cmake\GTest`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DGTest_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\GTest`
 
 ---
 
@@ -76,10 +76,10 @@ flowchart LR
 - `-DINSTALL_GTEST:BOOL=ON`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
 
 **Build-Umgebung:**
 
@@ -96,11 +96,11 @@ flowchart LR
 
 **Explizit geforderte Installationsartefakte:**
 
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\gtest.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\gtest_main.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\gmock.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\gmock_main.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\cmake\GTest\GTestConfig.cmake`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\gtest.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\gtest_main.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\gmock.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\gmock_main.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\GTest\GTestConfig.cmake`
 - `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\gtest\gtest.h`
 - `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\gmock\gmock.h`
 

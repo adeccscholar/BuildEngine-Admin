@@ -41,20 +41,20 @@ Direkt: `zlib@1.4`, `bzip2@1.0.8`, `brotli@1.2.1`, `libpng@1.6.59`, `harfbuzz@15
 - `-DFT_DYNAMIC_HARFBUZZ:BOOL=OFF`
 - `-DFT_REQUIRE_HARFBUZZ:BOOL=ON`
 - `-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:zlib};{DependencyRoot:bzip2};{DependencyRoot:brotli};{DependencyRoot:libpng};{DependencyRoot:harfbuzz}`
-- `-DHarfBuzz_LIBRARY:FILEPATH={DependencyRoot:harfbuzz}\lib\win64\{Configuration}\libharfbuzz{DebugPostfix}.lib`
+- `-DHarfBuzz_LIBRARY:FILEPATH={DependencyRoot:harfbuzz}\lib\Win64x\{Configuration}\libharfbuzz{DebugPostfix}.lib`
 - `-DHarfBuzz_INCLUDE_DIR:PATH={DependencyRoot:harfbuzz}\include\harfbuzz`
-- `-DBZIP2_LIBRARY_RELEASE:FILEPATH={DependencyRoot:bzip2}\lib\win64\Release\libbzip2.lib`
-- `-DBZIP2_LIBRARY_DEBUG:FILEPATH={DependencyRoot:bzip2}\lib\win64\Debug\libbzip2d.lib`
+- `-DBZIP2_LIBRARY_RELEASE:FILEPATH={DependencyRoot:bzip2}\lib\Win64x\Release\libbzip2.lib`
+- `-DBZIP2_LIBRARY_DEBUG:FILEPATH={DependencyRoot:bzip2}\lib\Win64x\Debug\libbzip2d.lib`
 - `-DBZIP2_INCLUDE_DIR:PATH={DependencyRoot:bzip2}\include`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_DEBUG_POSTFIX:STRING=d`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 ---
 
