@@ -65,9 +65,9 @@ if (${ENABLE_SPIRV_CODEGEN})
 
   set(_adecc_spirv_root "${DXC_SPIRV_TOOLS_PACKAGE_ROOT}")
   set(_adecc_spirv_library_dir
-      "${_adecc_spirv_root}/lib/win64/${CMAKE_BUILD_TYPE}")
+      "${_adecc_spirv_root}/lib/Win64x/${CMAKE_BUILD_TYPE}")
   set(_adecc_spirv_bin_dir
-      "${_adecc_spirv_root}/bin/win64/${CMAKE_BUILD_TYPE}")
+      "${_adecc_spirv_root}/bin/Win64x/${CMAKE_BUILD_TYPE}")
 
   # Native Win32 Khronos installs configs at <target>/cmake;
   # other configurations use lib/<variant>/cmake/<target>.
