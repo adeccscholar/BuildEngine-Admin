@@ -9,5 +9,5 @@ set_target_properties(xmp-toolkit-consumer PROPERTIES CXX_STANDARD 23 CXX_STANDA
 set_property(TARGET xmp-toolkit-consumer PROPERTY CXX_SCAN_FOR_MODULES OFF)
 target_include_directories(xmp-toolkit-consumer PRIVATE "${theRoot}/include/xmp")
 target_link_libraries(xmp-toolkit-consumer PRIVATE
-   "${theRoot}/lib/win64/Release/XMPCore.lib"
-   "${theRoot}/lib/win64/Release/XMPFiles.lib")
+   "${theRoot}/lib/Win64x/Release/XMPCore.lib"
+   "${theRoot}/lib/Win64x/Release/XMPFiles.lib")
