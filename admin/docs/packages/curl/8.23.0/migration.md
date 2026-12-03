@@ -58,18 +58,18 @@ flowchart LR
 - `-DUSE_QUICHE:BOOL=OFF`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DOPENSSL_INCLUDE_DIR:PATH={DependencyRoot:openssl}\include`
 - `-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\win64\Release\libz.lib`
+- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Release\libz.lib`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 - `-DOPENSSL_INCLUDE_DIR:PATH={DependencyRoot:openssl}\include`
 - `-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\win64\Debug\libzd.lib`
+- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Debug\libzd.lib`
 - Patch: `{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-winsock-inline.patch`
 
 ---
@@ -148,8 +148,8 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 | --- | --- |
 | `OPENSSL_INCLUDE_DIR` | `{InstallRoot}\packages\openssl\3.5.9\include` |
 | `ZLIB_INCLUDE_DIR` | `{InstallRoot}\packages\zlib\1.3.2\include` |
-| `ZLIB_LIBRARY` | `{InstallRoot}\packages\zlib\1.3.2\lib\win64\Release\libz.lib` |
-| `ZLIB_LIBRARY` | `{InstallRoot}\packages\zlib\1.3.2\lib\win64\Debug\libzd.lib` |
+| `ZLIB_LIBRARY` | `{InstallRoot}\packages\zlib\1.3.2\lib\Win64x\Release\libz.lib` |
+| `ZLIB_LIBRARY` | `{InstallRoot}\packages\zlib\1.3.2\lib\Win64x\Debug\libzd.lib` |
 
 
 ## Build architecture, variants and paths
@@ -166,12 +166,12 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 - `-DCMAKE_FIND_PACKAGE_PREFER_CONFIG:BOOL=OFF`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 **Versioned source locations:**
 
@@ -181,7 +181,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `libarchive / curl-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/curl/8.23.0/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/curl/8.23.0/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -199,7 +199,7 @@ These steps are owned by the XML-driven FSM, not by a separately invoked ad hoc 
 
 - curl/8.23.0 now tests the updated OpenSSL/3.5.9 dependency. Keep zlib enabled; Brotli/Zstd remain disabled until independently validated for this curl version and BCC64X runtime.
 - Preserve the proven BCC64X module-based dependency lookup. OpenSSL 3.5.9 and zlib paths are selected per configuration.
-- CMake 4.1.1 FindOpenSSL performs its own find_library() lookup on WIN32 and then rewrites OPENSSL_SSL_LIBRARY/OPENSSL_CRYPTO_LIBRARY. Do not set OPENSSL_ROOT_DIR here: that activates NO_DEFAULT_PATH inside FindOpenSSL and hides BuildEngine's configuration-specific lib/win64/Release directory. The generic producer integration supplies that exact directory through CMAKE_LIBRARY_PATH and the versione
+- CMake 4.1.1 FindOpenSSL performs its own find_library() lookup on WIN32 and then rewrites OPENSSL_SSL_LIBRARY/OPENSSL_CRYPTO_LIBRARY. Do not set OPENSSL_ROOT_DIR here: that activates NO_DEFAULT_PATH inside FindOpenSSL and hides BuildEngine's configuration-specific lib/Win64x/Release directory. The generic producer integration supplies that exact directory through CMAKE_LIBRARY_PATH and the versione
 - Same FindOpenSSL rule as Release; CMAKE_LIBRARY_PATH is variant-specific.
 
 **Patch criterion:** A source or build-system patch is justified only when the selected upstream revision cannot satisfy this BCC64X contract by configuration or packaging alone. Version-bound patches must be checked against the exact source state and applied in their declared order. Packaging omissions and generic toolchain defects belong to their respective layers instead.
