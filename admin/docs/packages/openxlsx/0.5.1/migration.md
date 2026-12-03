@@ -50,23 +50,23 @@ Direkt: `pugixml@1.16`, `libzip@1.12.1`, `boost@1.92.0`
 - `-DTestPackage_LOG_LEVEL:STRING=DEBUG`
 - `-DCMAKE_MESSAGE_LOG_LEVEL:STRING=VERBOSE`
 - `-DFORCE_FETCH_ALL:BOOL=OFF`
-- `-DCMAKE_PREFIX_PATH:STRING={DependencyRoot:boost}\lib\win64\{Configuration}\cmake\boost_nowide-1.92.0-shared;{DependencyRoot:boost}\lib\win64\{Configuration}\cmake;{DependencyRoot:pugixml}\lib\win64\{Configuration}\cmake;{DependencyRoot:libzip}\lib\win64\{Configuration}\cmake`
-- `-Dboost_nowide_DIR:PATH={DependencyRoot:boost}\lib\win64\{Configuration}\cmake\boost_nowide-1.92.0-shared`
-- `-DBoost_DIR:PATH={DependencyRoot:boost}\lib\win64\{Configuration}\cmake\Boost-1.92.0`
-- `-DLibZip_DIR:PATH={DependencyRoot:libzip}\lib\win64\{Configuration}\cmake\libzip`
-- `-Dpugixml_DIR:PATH={DependencyRoot:pugixml}\lib\win64\{Configuration}\cmake\pugixml`
+- `-DCMAKE_PREFIX_PATH:STRING={DependencyRoot:boost}\lib\Win64x\{Configuration}\cmake\boost_nowide-1.92.0-shared;{DependencyRoot:boost}\lib\Win64x\{Configuration}\cmake;{DependencyRoot:pugixml}\lib\Win64x\{Configuration}\cmake;{DependencyRoot:libzip}\lib\Win64x\{Configuration}\cmake`
+- `-Dboost_nowide_DIR:PATH={DependencyRoot:boost}\lib\Win64x\{Configuration}\cmake\boost_nowide-1.92.0-shared`
+- `-DBoost_DIR:PATH={DependencyRoot:boost}\lib\Win64x\{Configuration}\cmake\Boost-1.92.0`
+- `-DLibZip_DIR:PATH={DependencyRoot:libzip}\lib\Win64x\{Configuration}\cmake\libzip`
+- `-Dpugixml_DIR:PATH={DependencyRoot:pugixml}\lib\Win64x\{Configuration}\cmake\pugixml`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
-- `-DOpenXLSX_DIR:PATH={InstallRoot}\packages\openxlsx\0.5.1\lib\win64\Release\cmake\OpenXLSX`
-- `-DBoost_DIR:PATH={DependencyRoot:boost}\lib\win64\Release\cmake\Boost-1.92.0`
-- `-DLibZip_DIR:PATH={DependencyRoot:libzip}\lib\win64\Release\cmake\libzip`
-- `-Dpugixml_DIR:PATH={DependencyRoot:pugixml}\lib\win64\Release\cmake\pugixml`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
+- `-DOpenXLSX_DIR:PATH={InstallRoot}\packages\openxlsx\0.5.1\lib\Win64x\Release\cmake\OpenXLSX`
+- `-DBoost_DIR:PATH={DependencyRoot:boost}\lib\Win64x\Release\cmake\Boost-1.92.0`
+- `-DLibZip_DIR:PATH={DependencyRoot:libzip}\lib\Win64x\Release\cmake\libzip`
+- `-Dpugixml_DIR:PATH={DependencyRoot:pugixml}\lib\Win64x\Release\cmake\pugixml`
 
 ---
 
@@ -124,14 +124,14 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 | Contract switch | Value |
 | --- | --- |
 | `TestPackage_LOG_LEVEL` | `DEBUG` |
-| `boost_nowide_DIR` | `{InstallRoot}\packages\boost\1.92.0\lib\win64\{Configuration}\cmake\boost_nowide-1.92.0-shared` |
-| `Boost_DIR` | `{InstallRoot}\packages\boost\1.92.0\lib\win64\{Configuration}\cmake\Boost-1.92.0` |
-| `LibZip_DIR` | `{InstallRoot}\packages\libzip\1.11.4\lib\win64\{Configuration}\cmake\libzip` |
-| `pugixml_DIR` | `{InstallRoot}\packages\pugixml\1.16\lib\win64\{Configuration}\cmake\pugixml` |
-| `OpenXLSX_DIR` | `{InstallRoot}\packages\openxlsx\0.5.1\lib\win64\Release\cmake\OpenXLSX` |
-| `Boost_DIR` | `{InstallRoot}\packages\boost\1.92.0\lib\win64\Release\cmake\Boost-1.92.0` |
-| `LibZip_DIR` | `{InstallRoot}\packages\libzip\1.11.4\lib\win64\Release\cmake\libzip` |
-| `pugixml_DIR` | `{InstallRoot}\packages\pugixml\1.16\lib\win64\Release\cmake\pugixml` |
+| `boost_nowide_DIR` | `{InstallRoot}\packages\boost\1.92.0\lib\Win64x\{Configuration}\cmake\boost_nowide-1.92.0-shared` |
+| `Boost_DIR` | `{InstallRoot}\packages\boost\1.92.0\lib\Win64x\{Configuration}\cmake\Boost-1.92.0` |
+| `LibZip_DIR` | `{InstallRoot}\packages\libzip\1.11.4\lib\Win64x\{Configuration}\cmake\libzip` |
+| `pugixml_DIR` | `{InstallRoot}\packages\pugixml\1.16\lib\Win64x\{Configuration}\cmake\pugixml` |
+| `OpenXLSX_DIR` | `{InstallRoot}\packages\openxlsx\0.5.1\lib\Win64x\Release\cmake\OpenXLSX` |
+| `Boost_DIR` | `{InstallRoot}\packages\boost\1.92.0\lib\Win64x\Release\cmake\Boost-1.92.0` |
+| `LibZip_DIR` | `{InstallRoot}\packages\libzip\1.11.4\lib\Win64x\Release\cmake\libzip` |
+| `pugixml_DIR` | `{InstallRoot}\packages\pugixml\1.16\lib\Win64x\Release\cmake\pugixml` |
 
 
 ## Build architecture, variants and paths
@@ -146,15 +146,15 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 - `-DCMAKE_INSTALL_INCLUDEDIR:STRING=include`
 - `-DCMAKE_CXX_STANDARD:STRING=23`
 - `-DCMAKE_MESSAGE_LOG_LEVEL:STRING=VERBOSE`
-- `-DCMAKE_PREFIX_PATH:STRING={InstallRoot}\packages\boost\1.92.0\lib\win64\{Configuration}\cmake\boost_nowide-1.92.0-shared;{InstallRoot}\packages\boost\1.92.0\lib\win64\{Configuration}\cmake;{InstallRoot}\packages\pugixml\1.16\lib\win64\{Configuration}\cmake;{InstallRoot}\packages\libzip\1.11.4\lib\win64\{Configuration}\cmake`
+- `-DCMAKE_PREFIX_PATH:STRING={InstallRoot}\packages\boost\1.92.0\lib\Win64x\{Configuration}\cmake\boost_nowide-1.92.0-shared;{InstallRoot}\packages\boost\1.92.0\lib\Win64x\{Configuration}\cmake;{InstallRoot}\packages\pugixml\1.16\lib\Win64x\{Configuration}\cmake;{InstallRoot}\packages\libzip\1.11.4\lib\Win64x\{Configuration}\cmake`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 **Versioned source locations:**
 
@@ -164,7 +164,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `libarchive / OpenXLSX-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/openxlsx/0.5.1/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/openxlsx/0.5.1/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 

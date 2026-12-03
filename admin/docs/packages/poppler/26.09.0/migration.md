@@ -70,12 +70,12 @@ Direkt: `zlib@1.4`, `freetype@2.15.0`, `libjpeg-turbo@3.2.0`, `libpng@1.6.59`, `
 - `-DENABLE_RELOCATABLE:BOOL=ON`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DIconv_INCLUDE_DIR:PATH={DependencyRoot:win-iconv}\include`
-- `-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\win64\Release\libiconv.lib`
+- `-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\Win64x\Release\libiconv.lib`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DIconv_INCLUDE_DIR:PATH={DependencyRoot:win-iconv}\include`
-- `-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\win64\Debug\libiconv.lib`
+- `-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\Win64x\Debug\libiconv.lib`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
 
@@ -153,8 +153,8 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 | --- | --- |
 | `FONT_CONFIGURATION` | `win32` |
 | `Iconv_INCLUDE_DIR` | `{InstallRoot}\packages\win-iconv\0.0.8\include` |
-| `Iconv_LIBRARY` | `{InstallRoot}\packages\win-iconv\0.0.8\lib\win64\Release\libiconv.lib` |
-| `Iconv_LIBRARY` | `{InstallRoot}\packages\win-iconv\0.0.8\lib\win64\Debug\libiconv.lib` |
+| `Iconv_LIBRARY` | `{InstallRoot}\packages\win-iconv\0.0.8\lib\Win64x\Release\libiconv.lib` |
+| `Iconv_LIBRARY` | `{InstallRoot}\packages\win-iconv\0.0.8\lib\Win64x\Debug\libiconv.lib` |
 
 
 ## Build architecture, variants and paths
@@ -185,7 +185,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `libarchive / poppler-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/poppler/26.09.0/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/poppler/26.09.0/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -202,8 +202,8 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}`
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}`
 - `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\include -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include`
 - `{Workspace}\COPYING -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING`
 

@@ -172,7 +172,7 @@ imports `libabseil_dll.dll` and rejects imports of
 
 A former component DLL can remain on disk in a reused build or package
 directory without being imported. The PDFium per-variant installation now
-deletes the retired DLL name from its installed `bin/win64/<Config>`
+deletes the retired DLL name from its installed `bin/Win64x/<Config>`
 directory. The SDL2 example declares this DLL in `EXCLUDE_DLLS` to
 BuildEngine runtime staging; existing files of exactly that name are
 removed from the application's output, and subsequent staging does not
@@ -372,7 +372,7 @@ is_debug = {PdfiumDebug}
 
 - `libarchive / pdfium-a84323421e94f484faca52dd9d027934eba42ab8`
 
-**Package-path convention:** `{InstallRoot}/packages/pdfium/2025.11.19/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/pdfium/2025.11.19/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -430,7 +430,7 @@ These steps are owned by the XML-driven FSM, not by a separately invoked ad hoc 
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\obj\pdfium.lib -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\pdfium.lib`
+- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\obj\pdfium.lib -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pdfium.lib`
 - `{Workspace}\public -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include`
 - `{BuildFileDir}\cmake\pdfium\PDFiumConfig.cmake -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\cmake\PDFium\PDFiumConfig.cmake`
 - `{Workspace}\LICENSE -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\pdfium\LICENSE`
@@ -450,15 +450,15 @@ These steps are owned by the XML-driven FSM, not by a separately invoked ad hoc 
 - `DEPOT_TOOLS_WIN_TOOLCHAIN=0`
 - `CB_LLVM_AR={Tool:llvm-ar}`
 - `CB_PDFIUM_ICU_INCLUDE={InstallRoot}\\packages\\icu\\78.3\\include`
-- `CB_PDFIUM_ICU_LIB={InstallRoot}\\packages\\icu\\78.3\\lib\\win64\\{Configuration}\\{PdfiumIcuImport}.lib`
+- `CB_PDFIUM_ICU_LIB={InstallRoot}\\packages\\icu\\78.3\\lib\\Win64x\\{Configuration}\\{PdfiumIcuImport}.lib`
 - `CB_PDFIUM_FREETYPE_INCLUDE={InstallRoot}\packages\freetype\2.14.3\include\freetype2`
-- `CB_PDFIUM_FREETYPE_LIB={InstallRoot}\packages\freetype\2.14.3\lib\win64\{Configuration}\{PdfiumFreeTypeImport}.lib`
+- `CB_PDFIUM_FREETYPE_LIB={InstallRoot}\packages\freetype\2.14.3\lib\Win64x\{Configuration}\{PdfiumFreeTypeImport}.lib`
 - `CB_PDFIUM_ZLIB_INCLUDE={InstallRoot}\packages\zlib\1.3.2\include`
-- `CB_PDFIUM_ZLIB_LIB={InstallRoot}\packages\zlib\1.3.2\lib\win64\{Configuration}\{PdfiumZlibImport}.lib`
+- `CB_PDFIUM_ZLIB_LIB={InstallRoot}\packages\zlib\1.3.2\lib\Win64x\{Configuration}\{PdfiumZlibImport}.lib`
 - `CB_PDFIUM_PNG_INCLUDE={InstallRoot}\packages\libpng\1.6.58\include`
-- `CB_PDFIUM_PNG_LIB={InstallRoot}\packages\libpng\1.6.58\lib\win64\{Configuration}\{PdfiumPngImport}.lib`
+- `CB_PDFIUM_PNG_LIB={InstallRoot}\packages\libpng\1.6.58\lib\Win64x\{Configuration}\{PdfiumPngImport}.lib`
 - `CB_PDFIUM_JPEG_INCLUDE={InstallRoot}\packages\libjpeg-turbo\3.2.0\include`
-- `CB_PDFIUM_JPEG_LIB={InstallRoot}\packages\libjpeg-turbo\3.2.0\lib\win64\{Configuration}\{PdfiumJpegImport}.lib`
+- `CB_PDFIUM_JPEG_LIB={InstallRoot}\packages\libjpeg-turbo\3.2.0\lib\Win64x\{Configuration}\{PdfiumJpegImport}.lib`
 
 **Consumer rule:** Use the actual package export/target when present and the matching Debug/Release artifact and transitive dependency closure. An installed archive or DLL alone does not prove the installed application links, loads and releases resources correctly.
 
@@ -556,7 +556,7 @@ The separately uploaded `02-cmake-build(3).log` is the older 21:11:36 UTC linkin
 
 **Early failing gate:** Generated-Ninja preflight requires a BCC64X DLL link command with import-library emission, dynamic RTL, and `COMPONENT_BUILD`/`FPDF_IMPLEMENTATION` defines for `fpdfsdk/fpdf_view.cpp`. This check precedes expensive compilation.
 
-**Installed and published artifacts:** Each variant requires and installs `bin/win64/<Configuration>/pdfium.dll` and `lib/win64/<Configuration>/pdfium.lib`; the Release publish scope also includes the DLL. Both artifacts must exist before the package can progress. A complete static PDFium archive is no longer installed or exported.
+**Installed and published artifacts:** Each variant requires and installs `bin/Win64x/<Configuration>/pdfium.dll` and `lib/Win64x/<Configuration>/pdfium.lib`; the Release publish scope also includes the DLL. Both artifacts must exist before the package can progress. A complete static PDFium archive is no longer installed or exported.
 
 **External consumer contract:** `PDFium::pdfium` is `SHARED IMPORTED` with separate `IMPORTED_LOCATION_<CONFIG>` and `IMPORTED_IMPLIB_<CONFIG>`, and the consumer gets `COMPONENT_BUILD`. Runtime smoke checks the loaded `pdfium.dll` and public C exports via `GetModuleHandleW`/`GetProcAddress`, in addition to rendering the memory PDF. Dependency closure and runtime DLL search paths are supplied by BuildEngine's existing package-scope smoke environment.
 

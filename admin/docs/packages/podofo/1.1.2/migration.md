@@ -60,17 +60,17 @@ Direkt: `zlib@1.4`, `openssl@3.5.9`, `freetype@2.15.0`, `libxml2@2.15.3`, `libjp
 - `-DPDF_TEST_RESOURCE_PATH:PATH={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\test\resources`
 - `-DPDF_TEST_OUTPUT_PATH:PATH={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\test\out`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
-- `-DLIBXML2_LIBRARY:FILEPATH={DependencyRoot:libxml2}\lib\win64\Release\libxml2.lib`
+- `-DLIBXML2_LIBRARY:FILEPATH={DependencyRoot:libxml2}\lib\Win64x\Release\libxml2.lib`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
-- `-DLIBXML2_LIBRARY:FILEPATH={DependencyRoot:libxml2}\lib\win64\Debug\libxml2d.lib`
+- `-DLIBXML2_LIBRARY:FILEPATH={DependencyRoot:libxml2}\lib\Win64x\Debug\libxml2d.lib`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_DEBUG_POSTFIX:STRING=d`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
-- `-DPoDoFo_DIR:PATH={ConsumerRoot}\lib\win64\{Configuration}\cmake\podofo`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
+- `-DPoDoFo_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\podofo`
 
 ---
 

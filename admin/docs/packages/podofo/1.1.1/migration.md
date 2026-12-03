@@ -61,17 +61,17 @@ Direkt: `zlib@1.4`, `openssl@3.5.9`, `freetype@2.14.3`, `libxml2@2.15.3`, `libjp
 - `-DPDF_TEST_RESOURCE_PATH:PATH={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\test\resources`
 - `-DPDF_TEST_OUTPUT_PATH:PATH={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\test\out`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
-- `-DLIBXML2_LIBRARY:FILEPATH={DependencyRoot:libxml2}\lib\win64\Release\libxml2.lib`
+- `-DLIBXML2_LIBRARY:FILEPATH={DependencyRoot:libxml2}\lib\Win64x\Release\libxml2.lib`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
-- `-DLIBXML2_LIBRARY:FILEPATH={DependencyRoot:libxml2}\lib\win64\Debug\libxml2d.lib`
+- `-DLIBXML2_LIBRARY:FILEPATH={DependencyRoot:libxml2}\lib\Win64x\Debug\libxml2d.lib`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_DEBUG_POSTFIX:STRING=d`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
-- `-DPoDoFo_DIR:PATH={ConsumerRoot}\lib\win64\{Configuration}\cmake\podofo`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
+- `-DPoDoFo_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\podofo`
 
 ---
 
@@ -131,9 +131,9 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 | `PODOFO_BUILD_TEST` | `{TestsEnabled}` |
 | `PDF_TEST_RESOURCE_PATH` | `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\test\resources` |
 | `PDF_TEST_OUTPUT_PATH` | `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\test\out` |
-| `LIBXML2_LIBRARY` | `{InstallRoot}\packages\libxml2\2.15.3\lib\win64\Release\libxml2.lib` |
-| `LIBXML2_LIBRARY` | `{InstallRoot}\packages\libxml2\2.15.3\lib\win64\Debug\libxml2d.lib` |
-| `PoDoFo_DIR` | `{ConsumerRoot}\lib\win64\{Configuration}\cmake\podofo` |
+| `LIBXML2_LIBRARY` | `{InstallRoot}\packages\libxml2\2.15.3\lib\Win64x\Release\libxml2.lib` |
+| `LIBXML2_LIBRARY` | `{InstallRoot}\packages\libxml2\2.15.3\lib\Win64x\Debug\libxml2d.lib` |
+| `PoDoFo_DIR` | `{ConsumerRoot}\lib\Win64x\{Configuration}\cmake\podofo` |
 
 
 ## Build architecture, variants and paths
@@ -150,13 +150,13 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 - `-DCMAKE_PREFIX_PATH:PATH={InstallRoot}\packages\zlib\1.3.2;{DependencyRoot:openssl};{InstallRoot}\packages\freetype\2.14.3;{InstallRoot}\packages\libxml2\2.15.3;{InstallRoot}\packages\libjpeg-turbo\3.2.0;{InstallRoot}\packages\libpng\1.6.58;{InstallRoot}\packages\libtiff\4.7.2`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_DEBUG_POSTFIX:STRING=d`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 **Versioned source locations:**
 
@@ -166,7 +166,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `libarchive / podofo-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/podofo/1.1.1/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/podofo/1.1.1/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
