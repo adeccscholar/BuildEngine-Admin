@@ -57,3 +57,36 @@ create a historical execution ledger. Install `Update_13.sql` and
 registry and urgent notification functions are present. Do not insert
 synthetic historical execution timestamps for the definitions embedded in
 the base schema.
+
+## Update 15: suppress metadata-only StackBuilder notifications
+
+Apply `admin/Update_15.sql` after the verified Update 13/14 migrations,
+on **both development and production databases**. This changes the
+installed PostgreSQL function `observe_notification_scope`.
+Previously the complete monitored JSON was hashed and every change to it
+could produce a `dependency-change`. A StackBuilder state includes
+`archive.status`, `archive.fingerprint`, `contractTimestamp` and
+`availableVersions`, which can change **without any StackBuilder ZIP being
+built** or any library coordinate changing. Those changes remain observable
+in PostgreSQL but no longer produce library-version notifications.
+
+The new immutable comparator
+`buildengine.stack_coordinates_changed(previous,current)` compares
+canonical sets of (`library`,`version`) pairs from both
+`selectedVersions` and the full transitive `closure`, disregarding array
+order and unrelated fields. Only a genuine coordinate change creates
+`dependency-change`. Explicit `stack-definition`, `stack-published`,
+`stack-failed`, and `manual-report` events remain separate and unaffected.
+A `stack-published` event is still generated only after an archive is
+successfully created. Update 15 does not modify the archive cache.
+
+Run `admin/Test-Update_15.sql` for read-only assertions: unchanged
+bzip2/libarchive coordinates with updated metadata create no version change,
+while a library upgrade or changed transitive closure is detected.
+
+**Historical notifications:** Events persisted before Update 15 are not
+silently removed from the database, and digests already dispatched are not
+retracted. The server HTML now suppresses an identical Previous/Current
+version detail on such historical rows, but those old event records still
+exist and may already have been queued. Review pending digests separately
+if clean-up is required; do not delete notification history blindly.
