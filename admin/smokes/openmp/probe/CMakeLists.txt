@@ -15,4 +15,4 @@ target_compile_features(openmp-probe PRIVATE cxx_std_23)
 target_compile_options(openmp-probe PRIVATE -fopenmp)
 target_link_options(openmp-probe PRIVATE -fopenmp)
 
-install(TARGETS openmp-probe RUNTIME DESTINATION bin/win64/Release)
+install(TARGETS openmp-probe RUNTIME DESTINATION bin/Win64x/Release)
