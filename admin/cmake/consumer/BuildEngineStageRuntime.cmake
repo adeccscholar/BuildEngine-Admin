@@ -164,7 +164,7 @@ foreach(theRoot IN LISTS vecRoots)
    # names not supplied by that exact configuration. Collisions between
    # different managed package roots remain fatal and report both sources.
    set(vecSelectedVariantNames)
-   set(theVariantBin "${theRoot}/bin/win64/${ADECC_RUNTIME_CONFIGURATION}")
+   set(theVariantBin "${theRoot}/bin/Win64x/${ADECC_RUNTIME_CONFIGURATION}")
    if(IS_DIRECTORY "${theVariantBin}")
       file(GLOB vecFiles LIST_DIRECTORIES FALSE "${theVariantBin}/*")
       list(SORT vecFiles)
