@@ -38,14 +38,14 @@ Direct: none
 - `-DCMAKE_CXX_EXTENSIONS:BOOL=OFF`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
-- `-DCatch2_DIR:PATH={ConsumerRoot}\lib\win64\{Configuration}\cmake\Catch2`
-- `-DCatch2_DIR:PATH={ConsumerRoot}\lib\win64\{Configuration}\cmake\Catch2`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
+- `-DCatch2_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\Catch2`
+- `-DCatch2_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\Catch2`
 
 ---
 
@@ -102,7 +102,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 | `CATCH_BUILD_TESTING` | `{TestsEnabled}` |
 | `BUILD_TESTING` | `{TestsEnabled}` |
 | `Python3_EXECUTABLE` | `{Tool:python}` |
-| `Catch2_DIR` | `{ConsumerRoot}\lib\win64\{Configuration}\cmake\Catch2` |
+| `Catch2_DIR` | `{ConsumerRoot}\lib\Win64x\{Configuration}\cmake\Catch2` |
 
 
 ## Build architecture, variants and paths
@@ -121,12 +121,12 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 - `-DCMAKE_CXX_EXTENSIONS:BOOL=OFF`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 **Versioned source locations:**
 
@@ -136,7 +136,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `zip / Catch2-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/catch2/3.16.0/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/catch2/3.16.0/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -145,7 +145,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 ### Engineering constraints recorded in the executable contract
 
 - Catch2 3.16 identifies every compiler defining __BORLANDC__ as the historic Embarcadero compiler family and therefore enables CATCH_CONFIG_POLYFILL_ISNAN. That polyfill calls std::_isnan(), which is not available in the modern BCC64X 20.1.7 standard-library environment. Catch2 provides CATCH_CONFIG_NO_POLYFILL_ISNAN as the supported negative override, so no source patch is required. Catch2's UTF-8
-- Catch2 installs its CMake package relative to CMAKE_INSTALL_LIBDIR. Our variant layout therefore places it below lib/win64/{Configuration}/cmake/Catch2. A package smoke uses the package root as CMAKE_PREFIX_PATH, so the variant-specific config location is supplied explicitly instead of relocating Catch2's generated CMake export files.
+- Catch2 installs its CMake package relative to CMAKE_INSTALL_LIBDIR. Our variant layout therefore places it below lib/Win64x/{Configuration}/cmake/Catch2. A package smoke uses the package root as CMAKE_PREFIX_PATH, so the variant-specific config location is supplied explicitly instead of relocating Catch2's generated CMake export files.
 
 **Patch criterion:** A source or build-system patch is justified only when the selected upstream revision cannot satisfy this BCC64X contract by configuration or packaging alone. Version-bound patches must be checked against the exact source state and applied in their declared order. Packaging omissions and generic toolchain defects belong to their respective layers instead.
 

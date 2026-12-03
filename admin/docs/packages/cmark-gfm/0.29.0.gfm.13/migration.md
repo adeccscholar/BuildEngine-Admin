@@ -92,7 +92,7 @@ No switches of this category are explicitly selected in the parsed build argumen
 
 - `zip / cmark-gfm-587a12bb54d95ac37241377e6ddc93ea0e45439b`
 
-**Package-path convention:** `{InstallRoot}/packages/cmark-gfm/0.29.0.gfm.13/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/cmark-gfm/0.29.0.gfm.13/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -105,10 +105,10 @@ No switches of this category are explicitly selected in the parsed build argumen
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\src\libcmark-gfm.dll -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libcmark-gfm.dll`
-- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\src\libcmark-gfm.lib -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libcmark-gfm.lib`
-- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\extensions\libcmark-gfm-extensions.dll -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libcmark-gfm-extensions.dll`
-- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\extensions\libcmark-gfm-extensions.lib -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libcmark-gfm-extensions.lib`
+- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\src\libcmark-gfm.dll -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libcmark-gfm.dll`
+- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\src\libcmark-gfm.lib -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libcmark-gfm.lib`
+- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\extensions\libcmark-gfm-extensions.dll -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libcmark-gfm-extensions.dll`
+- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\extensions\libcmark-gfm-extensions.lib -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libcmark-gfm-extensions.lib`
 - `{Workspace}\src\cmark-gfm.h -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\cmark-gfm.h`
 - `{Workspace}\src\cmark-gfm-extension_api.h -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\cmark-gfm-extension_api.h`
 - `{Workspace}\extensions\cmark-gfm-core-extensions.h -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\cmark-gfm-core-extensions.h`
