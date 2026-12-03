@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <buildLibraries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="schemas/build-libraries.xsd" schemaVersion="17">
-   <library id="pugixml" version="1.16" category="data" timestamp="2026-12-03T22:45:00Z">
+   <library id="pugixml" version="1.16" category="data" timestamp="2026-08-29T17:38:02Z">
       <metadata description="Lightweight C++ XML processing library with DOM-style parsing, modification, and XPath support." licenseSignal="green" name="pugixml" supplier="pugixml project" homepage="https://pugixml.org/"/>
       <source>
          <download url="https://github.com/zeux/pugixml/releases/download/v{LibraryVersion}/pugixml-{LibraryVersion}.zip" archive="pugixml-{LibraryVersion}.zip"/>
@@ -102,7 +102,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="zlib" version="1.3.2" supersededBy="1.4" category="compression" timestamp="2026-12-03T22:45:00Z">
+   <library id="zlib" version="1.3.2" supersededBy="1.4" category="compression" timestamp="2026-11-23T06:20:00Z">
       <metadata description="General-purpose DEFLATE compression library used for gzip-compatible data and streams." licenseSignal="green" name="zlib" supplier="Jean-loup Gail and Mark Adler" homepage="https://zlib.net/"/>
       <source>
          <download url="https://github.com/madler/zlib/releases/download/v{LibraryVersion}/zlib132.zip" archive="zlib-{LibraryVersion}.zip" sha256="e8bf55f3017aa181690990cb58a994e77885da140609fc8f94abe9b65d2cae28"/>
@@ -264,7 +264,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="zlib" version="1.4" category="compression" timestamp="2026-12-03T22:45:00Z">
+   <library id="zlib" version="1.4" category="compression" timestamp="2026-11-07T17:24:00Z">
       <metadata description="General-purpose DEFLATE compression library used for gzip-compatible data and streams." licenseSignal="green" name="zlib" supplier="Jean-loup Gail and Mark Adler" homepage="https://zlib.net/"/>
       <source>
          <download url="https://github.com/madler/zlib/releases/download/v{LibraryVersion}/zlib14.zip" archive="zlib-{LibraryVersion}.zip" sha256="38bc7ed1c8ac3c870a159623deacf74a46c393ae1ad23f1dca1ed8e272deb058"/>
@@ -426,7 +426,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="libdeflate" version="1.26" category="compression" timestamp="2026-12-03T22:45:00Z">
+   <library id="libdeflate" version="1.26" category="compression" timestamp="2026-11-09T14:29:00Z">
       <dependency library="zlib" version="1.4"/>
       <metadata name="libdeflate" supplier="Eric Biggers and contributors" homepage="https://github.com/ebiggers/libdeflate"
                 description="Fast native DEFLATE, zlib and gzip compression/decompression; distinct from zlib streaming interfaces." licenseSignal="green">
@@ -532,7 +532,7 @@
          <argument value="-Dlibdeflate_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\libdeflate"/>
       </smoke>
    </library>
-   <library id="lz4" version="1.10.0" supersededBy="1.11.0" category="compression" timestamp="2026-12-03T22:45:00Z">
+   <library id="lz4" version="1.10.0" supersededBy="1.11.0" category="compression" timestamp="2026-11-07T16:00:00Z">
       <metadata description="Fast lossless LZ4 block and frame compression with BCC64X shared DLL." licenseSignal="green" name="LZ4" supplier="Yann Collet and contributors" homepage="https://github.com/lz4/lz4"/>
       <source>
          <!-- Git tag archive SHA-256 independently published by Homebrew for v1.10.0. -->
@@ -619,7 +619,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="lz4" version="1.11.0" category="compression" timestamp="2026-12-03T22:45:00Z">
+   <library id="lz4" version="1.11.0" category="compression" timestamp="2026-11-09T12:48:00Z">
       <metadata description="Fast lossless LZ4 block and frame compression with BCC64X shared DLL." licenseSignal="green" name="LZ4" supplier="Yann Collet and contributors" homepage="https://github.com/lz4/lz4"/>
       <source>
          <!-- Official upstream release tarball SHA-256 for v1.11.0. -->
@@ -706,7 +706,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="brotli" version="1.2.0" supersededBy="1.2.1" category="compression" timestamp="2026-12-03T22:45:00Z">
+   <library id="brotli" version="1.2.0" supersededBy="1.2.1" category="compression" timestamp="2026-10-30T18:45:00Z">
       <metadata description="General-purpose lossless compression library providing Brotli encoder and decoder support." licenseSignal="green" name="Brotli" supplier="Google" homepage="https://github.com/google/brotli"/>
       <source>
          <download url="https://github.com/google/brotli/archive/refs/tags/v{LibraryVersion}.tar.gz" archive="brotli-{LibraryVersion}.tar.gz" sha256="816c96e8e8f193b40151dad7e8ff37b1221d019dbcb9c35cd3fadbfe6477dfec"/>
@@ -813,7 +813,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="brotli" version="1.2.1" category="compression" timestamp="2026-12-03T22:45:00Z">
+   <library id="brotli" version="1.2.1" category="compression" timestamp="2026-10-30T19:15:00Z">
       <metadata description="General-purpose lossless compression library providing Brotli encoder and decoder support." licenseSignal="green" name="Brotli" supplier="Google" homepage="https://github.com/google/brotli"/>
       <source>
          <download url="https://github.com/google/brotli/archive/refs/tags/v{LibraryVersion}.tar.gz" archive="brotli-{LibraryVersion}.tar.gz" sha256="98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f"/>
@@ -920,7 +920,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="zstd" version="1.5.7" category="compression" timestamp="2026-12-03T22:45:00Z">
+   <library id="zstd" version="1.5.7" category="compression" timestamp="2026-08-29T17:38:02Z">
       <metadata description="High-performance lossless compression library implementing the Zstandard format." licenseSignal="green" name="Zstandard" supplier="Meta Platforms and contributors" homepage="https://github.com/facebook/zstd"/>
       <source>
          <!-- Official GitHub tag archive.  It represents the unmodified v1.5.7
@@ -1061,7 +1061,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="xz" version="5.8.3" supersededBy="5.8.4" category="compression" timestamp="2026-12-03T22:45:00Z">
+   <library id="xz" version="5.8.3" supersededBy="5.8.4" category="compression" timestamp="2026-11-23T09:45:00Z">
       <metadata description="Data compression library and tools providing the LZMA and LZMA2 algorithms through liblzma." licenseSignal="yellow" name="XZ Utils" supplier="Tukaani Project" homepage="https://tukaani.org/xz/"/>
       <source>
          <download url="https://github.com/tukaani-project/xz/releases/download/v{LibraryVersion}/xz-{LibraryVersion}.tar.gz" archive="xz-{LibraryVersion}.tar.gz" sha256="3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0"/>
@@ -1205,7 +1205,7 @@
       </smoke>
    </library>
 
-<library id="xz" version="5.8.4" category="compression" timestamp="2026-12-03T22:45:00Z">
+<library id="xz" version="5.8.4" category="compression" timestamp="2026-11-23T09:45:00Z">
       <metadata description="Data compression library and tools providing the LZMA and LZMA2 algorithms through liblzma." licenseSignal="yellow" name="XZ Utils" supplier="Tukaani Project" homepage="https://tukaani.org/xz/"/>
       <source>
          <download url="https://github.com/tukaani-project/xz/releases/download/v{LibraryVersion}/xz-{LibraryVersion}.tar.gz" archive="xz-{LibraryVersion}.tar.gz" sha256="0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9"/>
@@ -1348,7 +1348,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="libzip" version="1.11.4" supersededBy="1.12.1" category="archive" timestamp="2026-12-03T22:45:00Z">
+   <library id="libzip" version="1.11.4" supersededBy="1.12.1" category="archive" timestamp="2026-11-07T17:24:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="xz" version="5.8.4"/>
       <dependency library="zstd" version="1.5.7"/>
@@ -1554,7 +1554,7 @@
       </smoke>
    </library>
 
-   <library id="libzip" version="1.12.1" category="archive" timestamp="2026-12-03T22:45:00Z">
+   <library id="libzip" version="1.12.1" category="archive" timestamp="2026-11-08T00:00:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="xz" version="5.8.4"/>
       <dependency library="zstd" version="1.5.7"/>
@@ -1759,7 +1759,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="libarchive" version="3.8.9" supersededBy="3.8.10" category="archive" timestamp="2026-12-03T22:45:00Z">
+   <library id="libarchive" version="3.8.9" supersededBy="3.8.10" category="archive" timestamp="2026-10-21T01:10:00Z">
       <dependency library="zlib" version="1.3.2"/>
       <dependency library="xz" version="5.8.3"/>
       <dependency library="zstd" version="1.5.7"/>
@@ -1997,7 +1997,7 @@
       </smoke>
    </library>
 
-<library id="libarchive" version="3.8.10" supersededBy="3.8.11" category="archive" timestamp="2026-12-03T22:45:00Z">
+<library id="libarchive" version="3.8.10" supersededBy="3.8.11" category="archive" timestamp="2026-10-21T01:10:00Z">
       <dependency library="zlib" version="1.3.2"/>
       <dependency library="xz" version="5.8.4"/>
       <dependency library="zstd" version="1.5.7"/>
@@ -2234,7 +2234,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="libarchive" version="3.8.11" category="archive" timestamp="2026-12-03T22:45:00Z">
+   <library id="libarchive" version="3.8.11" category="archive" timestamp="2026-11-09T14:30:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="xz" version="5.8.4"/>
       <dependency library="zstd" version="1.5.7"/>
@@ -2498,7 +2498,7 @@
          <environment name="PATH" value="{DependencyRoot:lz4}\bin\Win64x\Release;{DependencyRoot:zlib}\bin\Win64x\Release;{DependencyRoot:xz}\bin\Win64x\Release;{DependencyRoot:zstd}\bin\Win64x\Release;{DependencyRoot:bzip2}\bin\Win64x\Release;{DependencyRoot:openssl}\bin\Win64x\Release;{ENV:PATH}"/>
       </smoke>
    </library>
-   <library id="openssl" version="3.5.8" supersededBy="3.5.9" category="security" timestamp="2026-12-03T22:45:00Z">
+   <library id="openssl" version="3.5.8" supersededBy="3.5.9" category="security" timestamp="2026-11-24T23:54:50Z">
       <dependency library="zlib" version="1.3.2"/>
       <dependency library="brotli" version="1.2.0"/>
       <dependency library="zstd" version="1.5.7"/>
@@ -2871,7 +2871,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="openssl" version="3.5.9" category="security" timestamp="2026-12-03T22:45:00Z">
+   <library id="openssl" version="3.5.9" category="security" timestamp="2026-11-07T17:24:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="brotli" version="1.2.1"/>
       <dependency library="zstd" version="1.5.7"/>
@@ -3232,7 +3232,7 @@
       </smoke>
    </library>
 
-   <library id="curl" version="8.21.0" supersededBy="8.23.0" category="network" timestamp="2026-12-03T22:45:00Z">
+   <library id="curl" version="8.21.0" supersededBy="8.23.0" category="network" timestamp="2026-08-29T23:18:00Z">
       <!-- First re-establish the historically verified curl baseline: TLS via
            OpenSSL plus zlib.  Brotli/Zstd remain built and published packages,
            but are re-enabled for curl only after this baseline is green. -->
@@ -3367,7 +3367,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="curl" version="8.23.0" category="network" timestamp="2026-12-03T22:45:00Z">
+   <library id="curl" version="8.23.0" category="network" timestamp="2026-11-08T02:00:00Z">
       <!-- curl/8.23.0 now tests the updated OpenSSL/3.5.9 dependency.
            Keep zlib enabled; Brotli/Zstd remain disabled until independently
            validated for this curl version and BCC64X runtime. -->
@@ -3521,7 +3521,7 @@
       </smoke>
    </library>
 
-   <library id="boost" version="1.92.0" category="foundation" timestamp="2026-12-03T22:45:00Z">
+   <library id="boost" version="1.92.0" category="foundation" timestamp="2026-11-07T17:24:00Z">
       <!--
          Canonical Boost model from the target-machine evidence:
          - one official upstream CMake source tree;
@@ -3831,7 +3831,7 @@
       </smoke>
 	  
    </library>
-   <library id="nlohmann-json" version="3.12.0" category="data" timestamp="2026-12-03T22:45:00Z">
+   <library id="nlohmann-json" version="3.12.0" category="data" timestamp="2026-08-29T17:38:02Z">
       <metadata artifactType="interface" description="Modern C++ JSON library offering intuitive STL-like parsing, serialization, and data access." licenseSignal="green" name="JSON for Modern C++" supplier="Niels Lohmann and contributors" homepage="https://github.com/nlohmann/json"/>
       <source>
          <download url="https://github.com/nlohmann/json/releases/download/v{LibraryVersion}/include.zip" archive="nlohmann-json-{LibraryVersion}-include.zip" sha256="b8cb0ef2dd7f57f18933997c9934bb1fa962594f701cd5a8d3c2c80541559372"/>
@@ -3873,7 +3873,7 @@
    deleted after the block has been copied into build-libraries.xml.
 -->
 
-<library id="ace" version="8.0.6" supersededBy="8.0.8" category="middleware" timestamp="2026-12-03T22:45:00Z">
+<library id="ace" version="8.0.6" supersededBy="8.0.8" category="middleware" timestamp="2026-11-07T17:24:00Z">
    <dependency library="openssl" version="3.5.9"/>
    <dependency library="xerces-c" version="3.3.0"/>
    <dependency library="zlib" version="1.4"/>
@@ -4114,7 +4114,7 @@
    </publish>
    
 </library>
-<library id="ace" version="8.0.8" category="middleware" timestamp="2026-12-03T22:45:00Z">
+<library id="ace" version="8.0.8" category="middleware" timestamp="2026-11-08T15:43:00Z">
    <dependency library="openssl" version="3.5.9"/>
    <dependency library="xerces-c" version="3.3.0"/>
    <dependency library="zlib" version="1.4"/>
@@ -4324,7 +4324,7 @@
    
 </library>
 
-<library id="tao" version="4.0.6" supersededBy="4.0.8" category="middleware" timestamp="2026-12-03T22:45:00Z">
+<library id="tao" version="4.0.6" supersededBy="4.0.8" category="middleware" timestamp="2026-11-25T14:30:00Z">
    <extension library="ace" version="8.0.6" source="TAO" producer="ACE_wrappers" install=".">
       <shared path="bin"/>
       <shared path="lib"/>
@@ -4466,7 +4466,7 @@
    </smoke>
    
 </library>
-<library id="tao" version="4.0.8" category="middleware" timestamp="2026-12-03T22:45:00Z">
+<library id="tao" version="4.0.8" category="middleware" timestamp="2026-11-25T14:30:00Z">
    <extension library="ace" version="8.0.8" source="TAO" producer="ACE_wrappers" install=".">
       <shared path="bin"/>
       <shared path="lib"/>
@@ -4609,7 +4609,7 @@
    
 </library>
 
-<library id="bzip2" version="1.0.8" category="compression" timestamp="2026-12-03T22:45:00Z">
+<library id="bzip2" version="1.0.8" category="compression" timestamp="2026-10-20T20:30:00Z">
       <metadata name="bzip2" supplier="Julian Seward / sourceware.org" description="Lossless block-sorting compression library implementing the bzip2 format." licenseSignal="green" homepage="https://sourceware.org/bzip2/"><license name="bzip2 License" spdx="bzip2-1.0.6" file="LICENSE"/></metadata>
       <security>
          <repository url="https://sourceware.org/git/bzip2.git"/>
@@ -4638,7 +4638,7 @@
       <smoke id="consumer" source="smokes\bzip2\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="bzip2-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/></smoke>
       <smoke scope="package" id="consumer" source="smokes\bzip2\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="bzip2-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBZip2_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\BZip2"/></smoke>
    </library>
-<library id="glew" version="2.3.1" category="graphics" timestamp="2026-12-03T22:45:00Z">
+<library id="glew" version="2.3.1" category="graphics" timestamp="2026-11-20T14:15:00Z">
       <dependency library="opengl" version="26.2.1"/>
       <metadata name="GLEW" supplier="GLEW project" homepage="https://glew.sourceforge.net/" description="OpenGL Extension Wrangler Library for discovering and loading OpenGL extensions and entry points." licenseSignal="yellow"><license name="BSD 3-Clause License" spdx="BSD-3-Clause" file="LICENSE.txt"/></metadata>
       <source><download url="https://github.com/nigels-com/glew/releases/download/glew-{LibraryVersion}/glew-{LibraryVersion}.zip" archive="glew-{LibraryVersion}.zip" sha256="09e0083ae46930aba9b53e72c92ee1a557e24ed393526fec26cb0ebabd834720"/><extract format="zip" root="glew-{LibraryVersion}"><require path="src\glew.c"/><require path="include\GL\glew.h"/><require path="LICENSE.txt"/></extract></source>
@@ -4651,7 +4651,7 @@
       <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include"/><files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib"/><files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll"/><cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake"/></publish>
       <smoke id="consumer" source="smokes\glew\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="glew-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/></smoke>
    </library>
-<library id="dxil-validator" version="1.9.2609" category="graphics" timestamp="2026-12-03T22:45:00Z">
+<library id="dxil-validator" version="1.9.2609" category="graphics" timestamp="2026-11-28T15:12:07Z">
       <metadata artifactType="shared" name="Microsoft DXIL Validator Runtime"
          supplier="Microsoft" homepage="https://github.com/microsoft/DirectXShaderCompiler"
          description="Pinned x64 DXIL shader validator runtime extracted from the official Microsoft DXC v1.9.2609 release. Used by Mesa Gallium D3D12 without requiring an SDK-installed validator."
@@ -4689,7 +4689,7 @@
          <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" names="dxil.dll"/>
       </publish>
    </library>
-<library id="opengl" version="26.2.1" category="graphics" timestamp="2026-12-03T22:45:00Z">
+<library id="opengl" version="26.2.1" category="graphics" timestamp="2026-11-28T19:20:00Z">
       <dependency library="directx-headers" version="1.619.1"/>
       <dependency library="dxil-validator" version="1.9.2609"/>
       <dependency library="vulkan-loader" version="1.4.368"/>
@@ -4930,7 +4930,7 @@
          <environment name="PATH" value="{InstallRoot}\Win64x\bin;{ENV:PATH}"/>
       </smoke>
    </library>
-<library id="raylib" version="6.0" supersededBy="6.2" category="graphics" timestamp="2026-12-03T22:45:00Z">
+<library id="raylib" version="6.0" supersededBy="6.2" category="graphics" timestamp="2026-10-20T00:55:00Z">
       <dependency library="opengl" version="26.2.1"/>
       <metadata name="raylib" supplier="raylib project" homepage="https://www.raylib.com/" description="Simple cross-platform C library for graphics, audio, input, and game and application development." licenseSignal="green"><license name="zlib License" spdx="Zlib" file="LICENSE"/></metadata>
       <source><download url="https://github.com/raysan5/raylib/archive/dbc56a87da87d973a9c5baa4e7438a9d20121d28.zip" archive="raylib-dbc56a87da87d973a9c5baa4e7438a9d20121d28.zip"/><extract format="zip" root="raylib-dbc56a87da87d973a9c5baa4e7438a9d20121d28"><require path="LICENSE"/><require path="src\raylib.h"/><require path="src\raymath.h"/><require path="src\rcamera.h"/><require path="src\rlgl.h"/><require path="src\rcore.c"/><require path="src\rshapes.c"/><require path="src\rtextures.c"/><require path="src\rtext.c"/><require path="src\rmodels.c"/><require path="src\raudio.c"/></extract></source>
@@ -4942,7 +4942,7 @@
       <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include"/><files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib"/><files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll"/><cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake"/></publish>
       <smoke id="consumer" source="smokes\raylib\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="raylib-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/></smoke>
    </library>
-   <library id="raylib" version="6.2" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="raylib" version="6.2" category="graphics" timestamp="2026-11-09T15:36:01Z">
       <dependency library="opengl" version="26.2.1"/>
       <metadata name="raylib" supplier="raylib project" homepage="https://www.raylib.com/" description="Simple cross-platform C library for graphics, audio, input, and game and application development." licenseSignal="green"><license name="zlib License" spdx="Zlib" file="LICENSE"/></metadata>
       <source><download url="https://github.com/raysan5/raylib/archive/02566453880e06bec97f5b8160fa6fe1e98397ca.zip" archive="raylib-02566453880e06bec97f5b8160fa6fe1e98397ca.zip"/><extract format="zip" root="raylib-02566453880e06bec97f5b8160fa6fe1e98397ca"><require path="LICENSE"/><require path="src\raylib.h"/><require path="src\raymath.h"/><require path="src\rcamera.h"/><require path="src\rlgl.h"/><require path="src\rcore.c"/><require path="src\rshapes.c"/><require path="src\rtextures.c"/><require path="src\rtext.c"/><require path="src\rmodels.c"/><require path="src\raudio.c"/></extract><copy source="{BuildFileDir}\patches\raylib\6.2\bcc64x-c-bool.patch" target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-c-bool.patch" overwrite="true" preserveCurrentArtifact="true"/><execute name="bool-patch-check" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-c-bool.patch"/></execute><execute name="bool-patch-apply" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-c-bool.patch"/></execute></source>
@@ -4954,7 +4954,7 @@
       <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include"/><files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib"/><files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll"/><cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake"/></publish>
       <smoke id="consumer" source="smokes\raylib\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="raylib-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/></smoke>
    </library>
-<library id="sdl2" version="2.32.10" category="graphics" timestamp="2026-12-03T22:45:00Z">
+<library id="sdl2" version="2.32.10" category="graphics" timestamp="2026-09-01T14:43:00Z">
       <metadata name="SDL2" supplier="SDL project" homepage="https://www.libsdl.org/" description="Cross-platform multimedia library for windows, input, audio, rendering, and platform integration." licenseSignal="green"><license name="zlib License" spdx="Zlib" file="LICENSE.txt"/></metadata>
       <source><download url="https://github.com/libsdl-org/SDL/releases/download/release-{LibraryVersion}/SDL2-{LibraryVersion}.zip" archive="SDL2-{LibraryVersion}.zip" sha256="12b2dc2eb8f2836100a7916b5d394a0c82f1f7e32693f95f98305403af242f08"/><extract format="zip" root="SDL2-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="include\SDL.h"/><require path="LICENSE.txt"/></extract></source>
       <build testsAffectBuild="false"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
@@ -4979,7 +4979,7 @@
       <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include"/><files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib"/><files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll"/><cmake source="lib\cmake" target="lib\cmake"/></publish>
       <smoke id="consumer" source="smokes\sdl2\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="sdl2-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/></smoke>
    </library>
-<library id="sqlite" version="3.53.4" supersededBy="3.54.1" category="database" timestamp="2026-12-03T22:45:00Z">
+<library id="sqlite" version="3.53.4" supersededBy="3.54.1" category="database" timestamp="2026-10-20T00:55:00Z">
       <metadata name="SQLite" supplier="SQLite Consortium" homepage="https://www.sqlite.org/" description="Embedded relational database engine providing a self-contained SQL database in a single library." licenseSignal="green"><license name="Public Domain" spdx="blessing"/></metadata>
       <security>
          <repository url="https://github.com/sqlite/sqlite.git" ref="version-{LibraryVersion}"/>
@@ -4994,7 +4994,7 @@
       <smoke id="consumer" source="smokes\sqlite\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="sqlite-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/></smoke>
    </library>
 
-   <library id="sqlite" version="3.54.1" category="database" timestamp="2026-12-03T22:45:00Z">
+   <library id="sqlite" version="3.54.1" category="database" timestamp="2026-11-08T00:00:00Z">
       <metadata name="SQLite" supplier="SQLite Consortium" homepage="https://www.sqlite.org/" description="Embedded relational database engine providing a self-contained SQL database in a single library." licenseSignal="green"><license name="Public Domain" spdx="blessing"/></metadata>
       <security>
          <repository url="https://github.com/sqlite/sqlite.git" ref="version-{LibraryVersion}"/>
@@ -5009,7 +5009,7 @@
       <smoke id="consumer" source="smokes\sqlite\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="sqlite-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/></smoke>
    </library>
 
-<library id="libpq" version="18.6" category="database" timestamp="2026-12-03T22:45:00Z">
+<library id="libpq" version="18.6" category="database" timestamp="2026-11-07T17:24:00Z">
       <dependency library="openssl" version="3.5.9"/>
       <dependency library="zlib" version="1.4"/>
       <metadata name="PostgreSQL libpq" supplier="PostgreSQL Global Development Group" homepage="https://www.postgresql.org/" description="Official PostgreSQL C client library and wire-protocol access API." licenseSignal="green">
@@ -5200,7 +5200,7 @@
       </smoke>
    </library>
 
-   <library id="libpqxx" version="8.0.2" category="database" timestamp="2026-12-03T22:45:00Z">
+   <library id="libpqxx" version="8.0.2" category="database" timestamp="2026-11-07T17:24:00Z">
       <extension type="package" library="libpq" version="18.6"/>
       <metadata name="libpqxx" supplier="libpqxx project" homepage="https://pqxx.org/development/libpqxx/" description="Modern C++ client API for PostgreSQL built on the official libpq C client library." licenseSignal="green">
          <license name="BSD-3-Clause" file="COPYING"/>
@@ -5301,7 +5301,7 @@
          <argument value="-DPostgreSQL_LIBRARY:FILEPATH={DependencyRoot:libpq}\lib\Win64x\Release\libpq.lib"/>
       </smoke>
    </library>
-<library id="xerces-c" version="3.3.0" category="data" timestamp="2026-12-03T22:45:00Z">
+<library id="xerces-c" version="3.3.0" category="data" timestamp="2026-08-31T01:00:00Z">
       <metadata description="Apache C++ XML parser supporting DOM, SAX, validation, and XML Schema." licenseSignal="green" name="bzip2" supplier="Julian Seward and contributors" homepage="https://sourceware.org/bzip2/"/>
       <security>
          <repository url="https://github.com/apache/xerces-c.git" ref="v{LibraryVersion}"/>
@@ -5476,7 +5476,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="soil2" version="1.3.0" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="soil2" version="1.3.0" category="graphics" timestamp="2026-09-03T15:15:00Z">
       <dependency library="opengl" version="26.2.1"/>
       <metadata name="SOIL2" supplier="Martín Lucas Golini / SpartanJ" homepage="https://github.com/SpartanJ/SOIL2" description="Small image-loading helper library for OpenGL textures based on stb image decoders." licenseSignal="green">
          <license name="MIT No Attribution" spdx="MIT-0" file="LICENSE"/>
@@ -5502,7 +5502,7 @@
       <smoke id="consumer" source="smokes\soil2\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="soil2-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/></smoke>
    </library>
 
-   <library id="vtk" version="9.6.2" supersededBy="9.7.2" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="vtk" version="9.6.2" supersededBy="9.7.2" category="graphics" timestamp="2026-11-08T19:45:01Z">
       <dependency library="onetbb" version="2023.2.0"/><dependency library="llvm-openmp" version="20.1.7"/>
       <metadata name="VTK" supplier="Kitware / VTK contributors" homepage="https://vtk.org/" description="Visualization Toolkit for 3D computer graphics, image processing, scientific visualization, and data analysis. Native oneTBB 2023.2 and LLVM OpenMP 20.1.7 SMP backends configured; consumer regression pending." licenseSignal="green"><license name="BSD 3-Clause License" spdx="BSD-3-Clause" file="Copyright.txt"/></metadata>
       <source>
@@ -5525,7 +5525,7 @@
       <smoke id="consumer" source="smokes\vtk\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="vtk-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><environment name="PATH" value="{DependencyRoot:onetbb}\bin\Win64x\Release;{DependencyRoot:llvm-openmp}\bin\Win64x\Release;{ENV:PATH}"/></smoke>
    </library>
 
-   <library id="vtk" version="9.7.2" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="vtk" version="9.7.2" category="graphics" timestamp="2026-11-30T13:10:00Z">
       <dependency library="onetbb" version="2023.2.0"/><dependency library="llvm-openmp" version="20.1.7"/><dependency library="opengl" version="26.2.1"/><dependency library="kissfft" version="131.1.0"/><dependency library="loguru" version="2.2.0"/><dependency library="fmt" version="12.1.0"/><dependency library="jsoncpp" version="1.9.6"/><dependency library="verdict" version="1.4.5"/><dependency library="scn" version="4.0.1"/><dependency library="pegtl" version="2.8.3"/><dependency library="fast_float" version="8.3.3"/>
       <dependency library="freetype" version="2.15.0"/><dependency library="libjpeg-turbo" version="3.2.1"/><dependency library="lz4" version="1.11.0"/><dependency library="xz" version="5.8.4"/><dependency library="libpng" version="1.6.59"/><dependency library="pugixml" version="1.16"/><dependency library="zlib" version="1.4"/><dependency library="libtiff" version="4.7.2"/><dependency library="nlohmann-json" version="3.12.0"/><dependency library="token" version="24.09.0"/>
       <metadata name="VTK" supplier="Kitware / VTK contributors" homepage="https://vtk.org/" description="Visualization Toolkit for 3D computer graphics, image processing, scientific visualization, and data analysis. VTK 9.7.2 shared: OpenGL2/Win32-WGL, GPU volume rendering, FlowPaths stream tracing, general/modeling filters and native interaction widgets; managed OpenGL 26.2.1 imports, oneTBB and OpenMP; BCC64X expanded-module validation pending." licenseSignal="green"><license name="BSD 3-Clause License" spdx="BSD-3-Clause" file="Copyright.txt"/></metadata>
@@ -5575,7 +5575,7 @@
 
    </library>
 
-   <library id="leptonica" version="1.87.0" category="image" timestamp="2026-12-03T22:45:00Z">
+   <library id="leptonica" version="1.87.0" category="image" timestamp="2026-11-09T14:30:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="libpng" version="1.6.59"/>
       <dependency library="libjpeg-turbo" version="3.2.1"/>
@@ -5615,7 +5615,7 @@
          <argument value="-DLeptonica_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\leptonica"/>
       </smoke>
    </library>
-   <library id="tesseract" version="5.5.3" supersededBy="5.5.4" category="text" timestamp="2026-12-03T22:45:00Z">
+   <library id="tesseract" version="5.5.3" supersededBy="5.5.4" category="text" timestamp="2026-11-24T23:04:06Z">
       <dependency library="leptonica" version="1.87.0"/>
       <metadata name="Tesseract OCR" supplier="Tesseract OCR Project" homepage="https://github.com/tesseract-ocr/tesseract" description="Dynamically linked C++ OCR engine; language traineddata is provisioned and licensed separately." licenseSignal="yellow"><license name="Apache License 2.0" spdx="Apache-2.0" file="LICENSE"/></metadata>
       <source>
@@ -5660,7 +5660,7 @@
       </smoke>
    </library>
 
-   <library id="tesseract" version="5.5.4" category="text" timestamp="2026-12-03T22:45:00Z">
+   <library id="tesseract" version="5.5.4" category="text" timestamp="2026-11-24T23:04:06Z">
       <dependency library="leptonica" version="1.87.0"/>
       <metadata name="Tesseract OCR" supplier="Tesseract OCR Project" homepage="https://github.com/tesseract-ocr/tesseract" description="Dynamically linked C++ OCR engine; language traineddata is provisioned and licensed separately." licenseSignal="yellow"><license name="Apache License 2.0" spdx="Apache-2.0" file="LICENSE"/></metadata>
       <source>
@@ -5750,7 +5750,7 @@
          <argument value="-Dwil_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\cmake\WIL"/>
       </smoke>
    </library>
-   <library id="opencv" version="5.0.0" supersededBy="5.1.0" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="opencv" version="5.0.0" supersededBy="5.1.0" category="graphics" timestamp="2026-11-08T19:45:01Z">
       <dependency library="onetbb" version="2023.2.0"/><dependency library="llvm-openmp" version="20.1.7"/>
       <dependency library="zlib" version="1.4"/>
       <metadata name="OpenCV" supplier="OpenCV project" homepage="https://opencv.org/" description="Computer vision and image-processing library with algorithms for vision, geometry, filtering, and machine learning, Windows DirectShow camera capture (MSMF COM compatibility pending), and image stitching. Native oneTBB 2023.2 parallel backend configured; Release consumer smoke regression pending; LLVM OpenMP 20.1.7 enabled as a build dependency." licenseSignal="yellow"><license name="Apache License 2.0" spdx="Apache-2.0" file="LICENSE"/></metadata>
@@ -5805,7 +5805,7 @@
       <smoke id="consumer" source="smokes\opencv\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="opencv-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><environment name="PATH" value="{DependencyRoot:onetbb}\bin\Win64x\Release;{DependencyRoot:llvm-openmp}\bin\Win64x\Release;{ENV:PATH}"/></smoke>
 	  
    </library>
-   <library id="opencv" version="5.1.0" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="opencv" version="5.1.0" category="graphics" timestamp="2026-11-15T16:58:00Z">
       <dependency library="onetbb" version="2023.2.0"/><dependency library="llvm-openmp" version="20.1.7"/>
       <dependency library="zlib" version="1.4"/>
       <metadata name="OpenCV" supplier="OpenCV project" homepage="https://opencv.org/" description="Computer vision and image-processing library with algorithms for vision, geometry, filtering, and machine learning, Windows DirectShow camera capture (MSMF COM compatibility pending), image stitching, and selected Contrib algorithms (img_hash, optflow, quality, ximgproc). Native oneTBB 2023.2 parallel backend configured; Release consumer smoke regression pending; LLVM OpenMP 20.1.7 enabled as a build dependency." licenseSignal="yellow"><license name="Apache License 2.0" spdx="Apache-2.0" file="LICENSE"/></metadata>
@@ -5869,7 +5869,7 @@
 	  
    </library>
 
-   <library id="cmark-gfm" version="0.29.0.gfm.13" category="documentation" timestamp="2026-12-03T22:45:00Z">
+   <library id="cmark-gfm" version="0.29.0.gfm.13" category="documentation" timestamp="2026-09-05T02:46:00Z">
       <metadata name="cmark-gfm" supplier="GitHub" homepage="https://github.com/github/cmark-gfm" description="CommonMark parser with GitHub Flavored Markdown extensions." licenseSignal="green">
          <license name="BSD-style and bundled third-party notices" file="licenses\cmark-gfm\COPYING"/>
       </metadata>
@@ -5937,7 +5937,7 @@
       </smoke>
    </library>
 
-   <library id="googletest" version="1.17.0" supersededBy="1.18.0" category="testing" timestamp="2026-12-03T22:45:00Z">
+   <library id="googletest" version="1.17.0" supersededBy="1.18.0" category="testing" timestamp="2026-09-05T02:46:00Z">
       <metadata name="GoogleTest" supplier="Google" homepage="https://github.com/google/googletest" description="C++ testing framework providing GoogleTest and GoogleMock for unit tests and mocks." licenseSignal="green"><license name="BSD 3-Clause" spdx="BSD-3-Clause" file="licenses\googletest\LICENSE"/></metadata>
       <security><repository url="https://github.com/google/googletest.git" commit="52eb8108c5bdec04579160ae17225d66034bd723"/></security>
       <source>
@@ -5984,7 +5984,7 @@
          <argument value="-DGTest_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\GTest"/>
       </smoke>
    </library>
-<library id="googletest" version="1.18.0" category="testing" timestamp="2026-12-03T22:45:00Z">
+<library id="googletest" version="1.18.0" category="testing" timestamp="2026-11-08T19:45:00Z">
       <metadata name="GoogleTest" supplier="Google" homepage="https://github.com/google/googletest" description="C++ testing framework providing GoogleTest and GoogleMock for unit tests and mocks." licenseSignal="green"><license name="BSD 3-Clause" spdx="BSD-3-Clause" file="licenses\googletest\LICENSE"/></metadata>
       <security><repository url="https://github.com/google/googletest.git" commit="063de7e9578f82b369302001269680b4b1553359"/></security>
       <source>
@@ -6031,7 +6031,7 @@
          <argument value="-DGTest_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\GTest"/>
       </smoke>
    </library>
-   <library id="google-benchmark" version="1.10.0" category="testing" timestamp="2026-12-03T22:45:00Z">
+   <library id="google-benchmark" version="1.10.0" category="testing" timestamp="2026-11-09T12:48:00Z">
       <metadata name="Google Benchmark" supplier="Google" homepage="https://github.com/google/benchmark"
                 description="C++ microbenchmark framework for reproducible performance measurements and JSON reports in BuildEngine-Tests." licenseSignal="green">
          <license name="Apache License 2.0" spdx="Apache-2.0" file="LICENSE"/>
@@ -6116,7 +6116,7 @@
       </smoke>
    </library>
 
-   <library id="catch2" version="3.16.0" supersededBy="3.16.1" category="testing" timestamp="2026-12-03T22:45:00Z">
+   <library id="catch2" version="3.16.0" supersededBy="3.16.1" category="testing" timestamp="2026-09-08T01:20:00Z">
       <metadata
          name="Catch2"
          supplier="Catch2 Authors"
@@ -6431,7 +6431,7 @@
             value="-DCatch2_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\Catch2"/>
       </smoke>
    </library>
-<library id="catch2" version="3.16.1" category="testing" timestamp="2026-12-03T22:45:00Z">
+<library id="catch2" version="3.16.1" category="testing" timestamp="2026-11-08T19:45:00Z">
       <metadata
          name="Catch2"
          supplier="Catch2 Authors"
@@ -6885,7 +6885,7 @@
       </smoke>
    </library>
    
-<library id="libjpeg-turbo" version="3.2.0" supersededBy="3.2.1" category="image" timestamp="2026-12-03T22:45:00Z">
+<library id="libjpeg-turbo" version="3.2.0" supersededBy="3.2.1" category="image" timestamp="2026-10-15T23:00:00Z">
    <metadata description="High-performance JPEG codec using SIMD acceleration while remaining API-compatible with libjpeg." licenseSignal="yellow" name="libjpeg-turbo" supplier="libjpeg-turbo project" homepage="https://libjpeg-turbo.org/"/>
    <source>
       <download
@@ -7064,7 +7064,7 @@
    </smoke>
 </library>
 
-   <library id="libjpeg-turbo" version="3.2.1" category="image" timestamp="2026-12-03T22:45:00Z">
+   <library id="libjpeg-turbo" version="3.2.1" category="image" timestamp="2026-11-08T03:45:00Z">
    <metadata description="High-performance JPEG codec using SIMD acceleration while remaining API-compatible with libjpeg." licenseSignal="yellow" name="libjpeg-turbo" supplier="libjpeg-turbo project" homepage="https://libjpeg-turbo.org/"/>
    <source>
       <download
@@ -7243,7 +7243,7 @@
    </smoke>
 </library>
 
-<library id="libpng" version="1.6.58" supersededBy="1.6.59" category="image" timestamp="2026-12-03T22:45:00Z">
+<library id="libpng" version="1.6.58" supersededBy="1.6.59" category="image" timestamp="2026-09-06T04:30:00Z">
    <dependency library="zlib" version="1.3.2"/>
 
    <metadata description="Reference PNG library for reading, writing, and manipulating Portable Network Graphics images." licenseSignal="green" name="libpng" supplier="PNG Development Group" homepage="https://libpng.sourceforge.io/"/>
@@ -7353,7 +7353,7 @@
    </smoke>
 </library>
 
-<library id="libpng" version="1.6.59" category="image" timestamp="2026-12-03T22:45:00Z">
+<library id="libpng" version="1.6.59" category="image" timestamp="2026-11-07T17:24:00Z">
    <dependency library="zlib" version="1.4"/>
 
    <metadata description="Reference PNG library for reading, writing, and manipulating Portable Network Graphics images." licenseSignal="green" name="libpng" supplier="PNG Development Group" homepage="https://libpng.sourceforge.io/"/>
@@ -7463,7 +7463,7 @@
    </smoke>
 </library>
 
-   <library id="harfbuzz" version="14.4.0" supersededBy="15.1.0" category="text" timestamp="2026-12-03T22:45:00Z">
+   <library id="harfbuzz" version="14.4.0" supersededBy="15.1.0" category="text" timestamp="2026-10-20T20:30:00Z">
 
       <metadata
          name="HarfBuzz"
@@ -7774,7 +7774,7 @@
          <argument value="-Dharfbuzz_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\harfbuzz"/>
       </smoke>
    </library>
-   <library id="harfbuzz" version="15.1.0" category="text" timestamp="2026-12-03T22:45:00Z">
+   <library id="harfbuzz" version="15.1.0" category="text" timestamp="2026-11-08T04:59:00Z">
 
       <metadata
          name="HarfBuzz"
@@ -8086,7 +8086,7 @@
       </smoke>
    </library>
 
-<library id="freetype" version="2.14.3" supersededBy="2.15.0" category="text" timestamp="2026-12-03T22:45:00Z">
+<library id="freetype" version="2.14.3" supersededBy="2.15.0" category="text" timestamp="2026-11-07T17:24:00Z">
    <dependency library="zlib" version="1.4"/>
    <dependency library="bzip2" version="1.0.8"/>
    <dependency library="brotli" version="1.2.1"/>
@@ -8270,7 +8270,7 @@
       <environment name="CB_BDS" value="{BDS}"/>
    </smoke>
 </library>
-   <library id="freetype" version="2.15.0" category="text" timestamp="2026-12-03T22:45:00Z">
+   <library id="freetype" version="2.15.0" category="text" timestamp="2026-11-08T05:30:00Z">
    <dependency library="zlib" version="1.4"/>
    <dependency library="bzip2" version="1.0.8"/>
    <dependency library="brotli" version="1.2.1"/>
@@ -8457,7 +8457,7 @@
    </smoke>
 </library>
 
-<library id="libtiff" version="4.7.2" category="image" timestamp="2026-12-03T22:45:00Z">
+<library id="libtiff" version="4.7.2" category="image" timestamp="2026-11-09T16:49:00Z">
    <dependency library="zlib" version="1.4"/>
    <dependency library="libjpeg-turbo" version="3.2.1"/>
 
@@ -8575,7 +8575,7 @@
    </smoke>
 </library>
 
-   <library id="skia" version="144" supersededBy="153" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="skia" version="144" supersededBy="153" category="graphics" timestamp="2026-11-24T23:04:06Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="libjpeg-turbo" version="3.2.0"/>
       <dependency library="libpng" version="1.6.59"/>
@@ -8796,7 +8796,7 @@
 </library>
 
 
-   <library id="piex" version="0.27" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="piex" version="0.27" category="graphics" timestamp="2026-11-15T21:00:00Z">
       <metadata name="PIE-X" supplier="Google" homepage="https://github.com/google/piex" description="Preview Image Extractor for camera RAW image metadata and embedded thumbnails, built from upstream GYP sources using the BuildEngine CMake adapter." licenseSignal="green">
          <license name="Apache License 2.0" spdx="Apache-2.0" file="licenses\piex\LICENSE"/>
       </metadata>
@@ -8852,7 +8852,7 @@
       </publish>
    </library>
 
-   <library id="libgav1" version="0.20.0" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="libgav1" version="0.20.0" category="graphics" timestamp="2026-11-16T00:00:00Z">
       <metadata name="libgav1" supplier="libgav1 Authors" homepage="https://chromium.googlesource.com/codecs/libgav1/" description="Independent AV1 decoder package built from upstream libgav1 0.20.0 with BCC64X and dynamic runtime." licenseSignal="green">
          <license name="Apache License 2.0" spdx="Apache-2.0" file="licenses\libgav1\LICENSE"/>
       </metadata>
@@ -8922,7 +8922,7 @@
          <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" optional="true"/>
       </publish>
    </library>
-   <library id="libwebp" version="1.6.0" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="libwebp" version="1.6.0" category="graphics" timestamp="2026-11-15T20:30:00Z">
       <metadata name="libwebp" supplier="WebM Project" homepage="https://developers.google.com/speed/webp" description="WebP image encoding, decoding and muxing with a native BCC64X shared-library build." licenseSignal="green">
          <license name="BSD 3-Clause" spdx="BSD-3-Clause" file="licenses\libwebp\COPYING"/>
       </metadata>
@@ -8981,7 +8981,7 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-   <library id="xmp-toolkit" version="7.0.0" category="data" timestamp="2026-12-03T22:45:00Z">
+   <library id="xmp-toolkit" version="7.0.0" category="data" timestamp="2026-11-16T14:09:00Z">
       <dependency library="expat" version="2.10.0"/>
       <dependency library="zlib" version="1.4"/>
       <metadata name="Adobe XMP Toolkit" supplier="Adobe Inc." homepage="https://www.adobe.com/devnet/xmp.html" description="Adobe XMP Core 7.0 and XMP Files 7.0, preserved in the DNG SDK 1.7.1 Build 2802 source distribution; BCC64X dynamic producer with managed Expat and zlib." licenseSignal="yellow">
@@ -9131,7 +9131,7 @@
          <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release;{DependencyRoot:expat}\bin\Win64x\Release;{DependencyRoot:zlib}\bin\Win64x\Release;{ENV:PATH}"/>
       </smoke>
    </library>
-   <library id="dng-sdk" version="1.7.1.2802" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="dng-sdk" version="1.7.1.2802" category="graphics" timestamp="2026-11-16T14:01:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="libjpeg-turbo" version="3.2.1"/>
       <dependency library="libjxl" version="0.13.0"/>
@@ -9249,7 +9249,7 @@
          <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release;{DependencyRoot:libjpeg-turbo}\bin\Win64x\Release;{DependencyRoot:libjxl}\bin\Win64x\Release;{DependencyRoot:zlib}\bin\Win64x\Release;{DependencyRoot:xmp-toolkit}\bin\Win64x\Release;{DependencyRoot:expat}\bin\Win64x\Release;{ENV:PATH}"/>
       </smoke>
    </library>
-   <library id="skia" version="153" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="skia" version="153" category="graphics" timestamp="2026-11-25T21:06:02Z">
       <dependency library="opengl" version="26.2.1"/>
       <dependency library="zlib" version="1.4"/>
       <dependency library="brotli" version="1.2.1"/>
@@ -10673,7 +10673,7 @@
       XeTeX preparation stack. These are normal BuildEngine library participants.
       No XeTeX/XeLaTeX tool promotion is defined here yet.
    -->
-   <library id="graphite2" version="1.3.15" category="text" timestamp="2026-12-03T22:45:00Z">
+   <library id="graphite2" version="1.3.15" category="text" timestamp="2026-10-16T13:45:00Z">
       <metadata name="Graphite2" supplier="SIL Global" homepage="https://graphite.sil.org/" description="Smart-font rendering engine for Graphite fonts and complex text shaping." licenseSignal="yellow"/>
       <security>
          <repository url="https://github.com/silnrsi/graphite.git" ref="{LibraryVersion}"/>
@@ -10901,7 +10901,7 @@
       </publish>
    </library>
 
-   <library id="expat" version="2.8.4" supersededBy="2.9.0" category="data" timestamp="2026-12-03T22:45:00Z">
+   <library id="expat" version="2.8.4" supersededBy="2.9.0" category="data" timestamp="2026-09-20T18:30:00Z">
       <metadata name="Expat" supplier="Expat Project" homepage="https://libexpat.github.io/" description="Streaming XML parser used as a native dependency by TECkit SFconv and other XML-consuming components." licenseSignal="green">
          <license name="MIT" spdx="MIT" file="COPYING"/>
       </metadata>
@@ -11030,7 +11030,7 @@
       </smoke>
    </library>
 
-<library id="expat" version="2.9.0" supersededBy="2.10.0" category="data" timestamp="2026-12-03T22:45:00Z">
+<library id="expat" version="2.9.0" supersededBy="2.10.0" category="data" timestamp="2026-10-15T21:30:00Z">
       <metadata name="Expat" supplier="Expat Project" homepage="https://libexpat.github.io/" description="Streaming XML parser used as a native dependency by TECkit SFconv and other XML-consuming components." licenseSignal="green">
          <license name="MIT" spdx="MIT" file="COPYING"/>
       </metadata>
@@ -11159,7 +11159,7 @@
       </smoke>
    </library>
 
-   <library id="expat" version="2.10.0" category="data" timestamp="2026-12-03T22:45:00Z">
+   <library id="expat" version="2.10.0" category="data" timestamp="2026-11-08T03:45:00Z">
       <metadata name="Expat" supplier="Expat Project" homepage="https://libexpat.github.io/" description="Streaming XML parser used as a native dependency by TECkit SFconv and other XML-consuming components." licenseSignal="green">
          <license name="MIT" spdx="MIT" file="COPYING"/>
       </metadata>
@@ -11291,7 +11291,7 @@
       </smoke>
    </library>
 
-   <library id="teckit" version="2.5.13" category="text" timestamp="2026-12-03T22:45:00Z">
+   <library id="teckit" version="2.5.13" category="text" timestamp="2026-11-09T14:30:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="expat" version="2.10.0"/>
       <metadata name="TECkit" supplier="SIL Global" homepage="https://software.sil.org/teckit/" description="Text encoding conversion toolkit with runtime engine, mapping compiler, and Unicode conversion utilities." licenseSignal="yellow"/>
@@ -11417,7 +11417,7 @@
       </publish>
    </library>
 
-   <library id="icu" version="78.3" supersededBy="79.1" category="text" timestamp="2026-12-03T22:45:00Z">
+   <library id="icu" version="78.3" supersededBy="79.1" category="text" timestamp="2026-11-25T02:10:00Z">
       <metadata name="ICU4C" supplier="Unicode Consortium" homepage="https://icu.unicode.org/" description="Unicode and globalization library providing text, locale, normalization, collation, and conversion services." licenseSignal="yellow"/>
       <security>
          <repository url="https://github.com/unicode-org/icu.git" ref="release-{LibraryVersion}"/>
@@ -11631,7 +11631,7 @@
          <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" optional="false"/>
       </publish>
    </library>
-   <library id="icu" version="79.1" category="text" timestamp="2026-12-03T22:45:00Z">
+   <library id="icu" version="79.1" category="text" timestamp="2026-11-09T15:36:00Z">
       <metadata name="ICU4C" supplier="Unicode Consortium" homepage="https://icu.unicode.org/" description="Unicode and globalization library providing text, locale, normalization, collation, and conversion services." licenseSignal="yellow"/>
       <security>
          <repository url="https://github.com/unicode-org/icu.git" ref="release-{LibraryVersion}"/>
@@ -11848,7 +11848,7 @@
       </publish>
    </library>
 
-   <library id="libxml2" version="2.15.3" supersededBy="2.15.4" category="data" timestamp="2026-12-03T22:45:00Z">
+   <library id="libxml2" version="2.15.3" supersededBy="2.15.4" category="data" timestamp="2026-11-07T17:24:00Z">
       <dependency library="zlib" version="1.4"/>
       <metadata name="libxml2" supplier="GNOME / libxml2 contributors" homepage="https://gitlab.gnome.org/GNOME/libxml2" description="C XML toolkit providing parsing, XPath, XML Schema, Relax NG, XInclude and serialization support." licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="Copyright"/>
@@ -11979,7 +11979,7 @@
          <argument value="-DLibXml2_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\libxml2"/>
       </smoke>
    </library>
-   <library id="libxml2" version="2.15.4" category="data" timestamp="2026-12-03T22:45:00Z">
+   <library id="libxml2" version="2.15.4" category="data" timestamp="2026-11-15T16:50:00Z">
       <dependency library="zlib" version="1.4"/>
       <metadata name="libxml2" supplier="GNOME / libxml2 contributors" homepage="https://gitlab.gnome.org/GNOME/libxml2" description="C XML toolkit providing parsing, XPath, XML Schema, Relax NG, XInclude and serialization support." licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="Copyright"/>
@@ -12110,7 +12110,7 @@
          <argument value="-DLibXml2_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\libxml2"/>
       </smoke>
    </library>
-   <library id="qpdf" version="12.4.1" supersededBy="12.4.2" category="documentation" timestamp="2026-12-03T22:45:00Z">
+   <library id="qpdf" version="12.4.1" supersededBy="12.4.2" category="documentation" timestamp="2026-11-07T17:24:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="libjpeg-turbo" version="3.2.0"/>
       <metadata name="QPDF" supplier="QPDF Project" homepage="https://qpdf.sourceforge.io/" description="PDF structural transformation library and command-line toolkit for inspecting, rewriting, encrypting and validating PDF files." licenseSignal="green">
@@ -12305,7 +12305,7 @@
          <argument value="-Dqpdf_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\qpdf"/>
       </smoke>
    </library>
-<library id="qpdf" version="12.4.2" category="documentation" timestamp="2026-12-03T22:45:00Z">
+<library id="qpdf" version="12.4.2" category="documentation" timestamp="2026-11-09T14:30:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="libjpeg-turbo" version="3.2.1"/>
       <metadata name="QPDF" supplier="QPDF Project" homepage="https://qpdf.sourceforge.io/" description="PDF structural transformation library and command-line toolkit for inspecting, rewriting, encrypting and validating PDF files." licenseSignal="green">
@@ -12500,7 +12500,7 @@
          <argument value="-Dqpdf_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\qpdf"/>
       </smoke>
    </library>
-   <library id="podofo" version="1.1.1" supersededBy="1.1.2" category="documentation" timestamp="2026-12-03T22:45:00Z">
+   <library id="podofo" version="1.1.1" supersededBy="1.1.2" category="documentation" timestamp="2026-11-07T17:24:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="openssl" version="3.5.9"/>
       <dependency library="freetype" version="2.14.3"/>
@@ -12793,7 +12793,7 @@
          <argument value="-DPoDoFo_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\podofo"/>
       </smoke>
    </library>
-   <library id="podofo" version="1.1.2" category="documentation" timestamp="2026-12-03T22:45:00Z">
+   <library id="podofo" version="1.1.2" category="documentation" timestamp="2026-11-09T14:30:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="openssl" version="3.5.9"/>
       <dependency library="freetype" version="2.15.0"/>
@@ -13087,7 +13087,7 @@
          <argument value="-DPoDoFo_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\podofo"/>
       </smoke>
    </library>
-   <library id="win-iconv" version="0.0.8" category="text" timestamp="2026-12-03T22:45:00Z">
+   <library id="win-iconv" version="0.0.8" category="text" timestamp="2026-09-22T22:58:00Z">
       <metadata name="win-iconv" supplier="Yukihiro Nakadaira / win-iconv contributors" homepage="https://github.com/win-iconv/win-iconv" description="Small Windows iconv implementation using the Win32 character conversion APIs." licenseSignal="green">
          <license name="Public Domain" file="readme.txt"/>
       </metadata>
@@ -13199,7 +13199,7 @@
          <argument value="-DIconv_LIBRARY:FILEPATH={ConsumerRoot}\lib\Win64x\{Configuration}\libiconv.lib"/>
       </smoke>
    </library>
-   <library id="poppler" version="26.09.0" supersededBy="26.11.0" category="documentation" timestamp="2026-12-03T22:45:00Z">
+   <library id="poppler" version="26.09.0" supersededBy="26.11.0" category="documentation" timestamp="2026-11-08T04:59:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="freetype" version="2.15.0"/>
       <dependency library="libjpeg-turbo" version="3.2.0"/>
@@ -13319,7 +13319,7 @@
          <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" optional="true"/>
       </publish>
    </library>
-<library id="poppler" version="26.11.0" category="documentation" timestamp="2026-12-03T22:45:00Z">
+<library id="poppler" version="26.11.0" category="documentation" timestamp="2026-11-09T14:30:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="freetype" version="2.15.0"/>
       <dependency library="harfbuzz" version="15.1.0"/>
@@ -13494,7 +13494,7 @@
    </library>
 
 
-   <library id="openxlsx" version="0.5.1" category="data" timestamp="2026-12-03T22:45:00Z">
+   <library id="openxlsx" version="0.5.1" category="data" timestamp="2026-11-09T15:43:00Z">
       <dependency library="pugixml" version="1.16"/>
       <dependency library="libzip" version="1.12.1"/>
       <dependency library="boost" version="1.92.0"/>
@@ -13636,7 +13636,7 @@
          <argument value="-Dpugixml_DIR:PATH={DependencyRoot:pugixml}\lib\Win64x\Release\cmake\pugixml"/>
       </smoke>
    </library>
-   <library id="fast_float" version="8.2.3" supersededBy="8.3.3" category="data" timestamp="2026-12-03T22:45:00Z">
+   <library id="fast_float" version="8.2.3" supersededBy="8.3.3" category="data" timestamp="2026-10-15T12:53:00Z">
       <metadata artifactType="interface" name="fast_float" supplier="fast_float authors" homepage="https://github.com/fastfloat/fast_float" description="High-performance C++ floating-point parser" licenseSignal="yellow">
          <license name="MIT" spdx="MIT" file="licenses\fast_float\LICENSE-MIT"/>
       </metadata>
@@ -13702,7 +13702,7 @@
          <argument value="-DFastFloat_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\FastFloat"/>
       </smoke>
    </library>
-<library id="fast_float" version="8.3.3" category="data" timestamp="2026-12-03T22:45:00Z">
+<library id="fast_float" version="8.3.3" category="data" timestamp="2026-11-08T15:43:00Z">
       <metadata artifactType="interface" name="fast_float" supplier="fast_float authors" homepage="https://github.com/fastfloat/fast_float" description="High-performance C++ floating-point parser" licenseSignal="yellow">
          <license name="MIT" spdx="MIT" file="licenses\fast_float\LICENSE-MIT"/>
       </metadata>
@@ -13769,7 +13769,7 @@
       </smoke>
    </library>
 
-   <library id="abseil" version="20260817.0" category="core" timestamp="2026-12-03T22:45:00Z">
+   <library id="abseil" version="20260817.0" category="core" timestamp="2026-10-15T19:45:00Z">
       <metadata name="abseil" supplier="Google" homepage="https://github.com/abseil/abseil-cpp" description="Google Abseil C++ utilities and containers" runtimeDll="libabseil_dll.dll" licenseSignal="yellow">
          <license name="Apache-2.0" spdx="Apache-2.0" file="licenses\abseil\LICENSE"/>
       </metadata>
@@ -13906,7 +13906,7 @@
       </smoke>
    </library>
 
-   <library id="lcms2" version="2.19.1" supersededBy="2.20" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="lcms2" version="2.19.1" supersededBy="2.20" category="graphics" timestamp="2026-10-15T15:20:00Z">
       <metadata name="lcms2" supplier="LittleCMS" homepage="https://github.com/mm2/Little-CMS" description="LittleCMS 2 ICC color-management engine (GPL plugins excluded)" licenseSignal="yellow">
          <license name="MIT" spdx="MIT" file="licenses\lcms2\LICENSE"/>
       </metadata>
@@ -13995,7 +13995,7 @@
          <argument value="-Dlcms2_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\lcms2"/>
       </smoke>
    </library>
-   <library id="lcms2" version="2.20" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="lcms2" version="2.20" category="graphics" timestamp="2026-11-08T04:59:00Z">
       <metadata name="lcms2" supplier="LittleCMS" homepage="https://github.com/mm2/Little-CMS" description="LittleCMS 2 ICC color-management engine (GPL plugins excluded)" licenseSignal="yellow">
          <license name="MIT" spdx="MIT" file="licenses\lcms2\LICENSE"/>
       </metadata>
@@ -14085,7 +14085,7 @@
       </smoke>
    </library>
 
-   <library id="openjpeg" version="2.5.4" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="openjpeg" version="2.5.4" category="graphics" timestamp="2026-10-15T12:53:00Z">
       <metadata name="openjpeg" supplier="OpenJPEG developers" homepage="https://github.com/uclouvain/openjpeg" description="OpenJPEG JPEG 2000 encoder and decoder library" licenseSignal="yellow">
          <license name="BSD-2-Clause" spdx="BSD-2-Clause" file="licenses\openjpeg\LICENSE"/>
       </metadata>
@@ -14160,7 +14160,7 @@
          <argument value="-DOpenJPEG_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\openjpeg-2.5"/>
       </smoke>
    </library>
-   <library id="simdutf" version="9.3.0" supersededBy="9.3.3" category="text" timestamp="2026-12-03T22:45:00Z">
+   <library id="simdutf" version="9.3.0" supersededBy="9.3.3" category="text" timestamp="2026-10-16T16:34:00Z">
       <metadata name="simdutf" supplier="simdutf contributors" homepage="https://github.com/simdutf/simdutf" description="SIMD accelerated Unicode and Base64 processing" licenseSignal="yellow"/>
       <source>
          <download url="https://github.com/simdutf/simdutf/archive/refs/tags/v9.3.0.tar.gz" archive="simdutf-9.3.0.tar.gz"/>
@@ -14223,7 +14223,7 @@
          <argument value="-Dsimdutf_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\simdutf"/>
       </smoke>
    </library>
-   <library id="simdutf" version="9.3.3" category="text" timestamp="2026-12-03T22:45:00Z">
+   <library id="simdutf" version="9.3.3" category="text" timestamp="2026-11-09T12:48:00Z">
       <metadata name="simdutf" supplier="simdutf contributors" homepage="https://github.com/simdutf/simdutf" description="SIMD accelerated Unicode and Base64 processing" licenseSignal="yellow"/>
       <source>
          <download url="https://github.com/simdutf/simdutf/archive/refs/tags/v9.3.3.tar.gz" archive="simdutf-9.3.3.tar.gz"/>
@@ -14286,7 +14286,7 @@
          <argument value="-Dsimdutf_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\simdutf"/>
       </smoke>
    </library>
-   <library id="agg" version="2.6" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="agg" version="2.6" category="graphics" timestamp="2026-10-16T16:34:00Z">
       <metadata name="Anti-Grain Geometry" supplier="AGG contributors" homepage="https://github.com/ghaerr/agg-2.6" description="AGG core rasterization without GPC" licenseSignal="yellow"/>
       <source>
          <download url="https://github.com/ghaerr/agg-2.6/archive/c4f36b4432142f22c0bf82c6fbdb41567a236be2.tar.gz" archive="agg-2.6-c4f36b44.tar.gz"/>
@@ -14349,7 +14349,7 @@
         No implicit DEPS synchronization; only BuildEngine-controlled source inputs.
         PDFium BCC64X and external-Skia adapters remain required before it can pass.
         Never mark this package ready merely because its source was downloaded. -->
-   <library id="pdfium" version="2025.11.19" category="documentation" timestamp="2026-12-03T22:45:00Z">
+   <library id="pdfium" version="2025.11.19" category="documentation" timestamp="2026-11-27T02:50:01Z">
       <dependency library="abseil" version="20260817.0"/>
        <dependency library="fast_float" version="8.3.3"/>
       <dependency library="skia" version="153"/>
@@ -14851,7 +14851,7 @@
          <run executable="pdfium-loader-probe.exe"/>
       </smoke>
    </library>
-   <library id="onetbb" version="2023.1.0" supersededBy="2023.2.0" category="concurrency" timestamp="2026-12-03T22:45:00Z">
+   <library id="onetbb" version="2023.1.0" supersededBy="2023.2.0" category="concurrency" timestamp="2026-10-21T17:45:00Z">
       <metadata name="Intel oneTBB" supplier="UXL Foundation" homepage="https://github.com/uxlfoundation/oneTBB"
          description="Task-based C++ parallelism runtime, parallel algorithms and flow graphs." licenseSignal="green">
          <license name="Apache License 2.0" spdx="Apache-2.0" file="LICENSE.txt"/>
@@ -15003,7 +15003,7 @@
          <argument value="-DTBB_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\TBB"/>
       </smoke>
 </library>
-<library id="onetbb" version="2023.2.0" category="concurrency" timestamp="2026-12-03T22:45:00Z">
+<library id="onetbb" version="2023.2.0" category="concurrency" timestamp="2026-11-08T19:45:00Z">
       <metadata name="Intel oneTBB" supplier="UXL Foundation" homepage="https://github.com/uxlfoundation/oneTBB"
          description="Task-based C++ parallelism runtime, parallel algorithms and flow graphs." licenseSignal="green">
          <license name="Apache License 2.0" spdx="Apache-2.0" file="LICENSE.txt"/>
@@ -15156,7 +15156,7 @@
       </smoke>
 </library>
 
-   <library id="llvm-openmp" version="20.1.7" category="concurrency" timestamp="2026-12-03T22:45:00Z">
+   <library id="llvm-openmp" version="20.1.7" category="concurrency" timestamp="2026-10-22T21:20:00Z">
       <metadata name="LLVM OpenMP Runtime" supplier="LLVM Project"
          homepage="https://openmp.llvm.org/"
          description="Self-built dynamic LLVM libomp runtime, BCC64X compiler consumer validation." licenseSignal="green">
@@ -15302,7 +15302,7 @@
       </smoke>
    </library>
 
-   <library id="mariadb-connector-c" version="3.4.11" category="database" timestamp="2026-12-03T22:45:00Z">
+   <library id="mariadb-connector-c" version="3.4.11" category="database" timestamp="2026-11-07T17:24:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="zstd" version="1.5.7"/>
       <metadata name="MariaDB Connector/C" supplier="MariaDB Foundation" homepage="https://mariadb.com/docs/connectors/mariadb-connector-c/" description="MariaDB native C client as a BCC64X-built shared DLL." licenseSignal="green">
@@ -15412,7 +15412,7 @@
          <argument value="-DMARIADB_LIBRARY:FILEPATH={ConsumerRoot}\lib\libmariadb.lib"/>
       </smoke>
    </library>
-   <library id="vulkan-loader" version="1.4.368" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="vulkan-loader" version="1.4.368" category="graphics" timestamp="2026-11-28T17:07:29Z">
       <dependency library="vulkan-headers" version="1.4.368"/>
       <metadata artifactType="shared" name="Khronos Vulkan Loader" supplier="Khronos Group"
          homepage="https://github.com/KhronosGroup/Vulkan-Loader"
@@ -15539,7 +15539,7 @@
          <tree source="include" target="include" optional="false"/>
       </publish>
    </library>
-   <library id="highway" version="1.4.0" category="math" timestamp="2026-12-03T22:45:00Z">
+   <library id="highway" version="1.4.0" category="math" timestamp="2026-11-15T16:49:00Z">
       <metadata name="Highway" supplier="Google" homepage="https://github.com/google/highway" description="Portable cross-platform SIMD operations for C++" licenseSignal="green">
          <license name="Apache License 2.0" spdx="Apache-2.0" file="licenses\highway\LICENSE"/>
       </metadata>
@@ -15647,7 +15647,7 @@
          <tree source="include" target="include" optional="false"/>
       </publish>
    </library>
-   <library id="spirv-cross" version="vulkan-sdk-1.4.363.0" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="spirv-cross" version="vulkan-sdk-1.4.363.0" category="graphics" timestamp="2026-11-15T23:10:00Z">
       <metadata name="spirv-cross" supplier="Khronos Group" homepage="https://github.com/KhronosGroup/SPIRV-Cross" description="SPIR-V shader reflection and cross-compilation" licenseSignal="green">
          <license name="Apache License 2.0" spdx="Apache-2.0" file="licenses\spirv-cross\LICENSE"/>
       </metadata>
@@ -15712,7 +15712,7 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-   <library id="glslang" version="16.6.0" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="glslang" version="16.6.0" category="graphics" timestamp="2026-11-16T12:05:00Z">
       <dependency library="spirv-tools" version="2026.4"/>
       <metadata name="glslang" supplier="Khronos Group" homepage="https://github.com/KhronosGroup/glslang" description="GLSL/HLSL to SPIR-V compiler, validator and libraries" licenseSignal="green">
          <license name="BSD 3-Clause" spdx="BSD-3-Clause" file="licenses\glslang\LICENSE.txt"/>
@@ -15767,7 +15767,7 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-   <library id="spirv-tools" version="2026.4" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="spirv-tools" version="2026.4" category="graphics" timestamp="2026-11-26T22:30:00Z">
       <dependency library="spirv-headers" version="v1.202609.0"/>
       <metadata name="SPIRV-Tools" supplier="Khronos Group" homepage="https://github.com/KhronosGroup/SPIRV-Tools" description="SPIR-V assembler, validator, optimizer and associated libraries" licenseSignal="green">
          <license name="Apache License 2.0" spdx="Apache-2.0" file="licenses\spirv-tools\LICENSE"/>
@@ -15822,7 +15822,7 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-   <library id="libjxl" version="0.13.0" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="libjxl" version="0.13.0" category="graphics" timestamp="2026-11-15T16:49:00Z">
       <dependency library="highway" version="1.4.0"/>
       <dependency library="brotli" version="1.2.1"/>
       <dependency library="lcms2" version="2.20"/>
@@ -15887,7 +15887,7 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-   <library id="libyuv" version="r1924" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="libyuv" version="r1924" category="graphics" timestamp="2026-11-15T18:20:00Z">
       <metadata name="libyuv" supplier="Chromium project" homepage="https://chromium.googlesource.com/libyuv/libyuv" description="YUV scaling and color conversion; Chromium M149 pinned revision, JPEG add-on disabled" licenseSignal="green">
          <license name="BSD 3-Clause" spdx="BSD-3-Clause" file="licenses\libyuv\LICENSE"/>
       </metadata>
@@ -15935,7 +15935,7 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-   <library id="libaom" version="3.15.1" supersededBy="3.15.3" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="libaom" version="3.15.1" supersededBy="3.15.3" category="graphics" timestamp="2026-11-15T18:32:00Z">
       <metadata name="libaom" supplier="Alliance for Open Media" homepage="https://aomedia.org/" description="AV1 encoder and decoder for the independently managed libavif codec" licenseSignal="green">
          <license name="BSD 2-Clause" spdx="BSD-2-Clause" file="licenses\libaom\LICENSE"/>
       </metadata>
@@ -16013,7 +16013,7 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-   <library id="libaom" version="3.15.3" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="libaom" version="3.15.3" category="graphics" timestamp="2026-11-15T16:50:00Z">
       <metadata name="libaom" supplier="Alliance for Open Media" homepage="https://aomedia.org/" description="AV1 encoder and decoder for the independently managed libavif codec" licenseSignal="green">
          <license name="BSD 2-Clause" spdx="BSD-2-Clause" file="licenses\libaom\LICENSE"/>
       </metadata>
@@ -16091,7 +16091,7 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-   <library id="libavif" version="1.4.2" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="libavif" version="1.4.2" category="graphics" timestamp="2026-11-15T23:57:00Z">
       <dependency library="libaom" version="3.15.3"/>
       <dependency library="libyuv" version="r1924"/>
       <dependency library="libgav1" version="0.20.0"/>
@@ -16159,7 +16159,7 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-   <library id="sdl3" version="3.4.20" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="sdl3" version="3.4.20" category="graphics" timestamp="2026-11-17T03:40:00Z">
       <metadata name="SDL3" supplier="SDL project" homepage="https://www.libsdl.org/" description="SDL3 multimedia framework for windows, controller input, audio, GPU, and rendering." licenseSignal="green">
          <license name="zlib License" spdx="Zlib" file="licenses\sdl3\LICENSE.txt"/>
       </metadata>
@@ -16244,7 +16244,7 @@
       </smoke>
    </library>
 
-   <library id="box2d" version="3.2.0" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="box2d" version="3.2.0" category="graphics" timestamp="2026-11-17T03:20:00Z">
       <metadata name="Box2D" supplier="Erin Catto" homepage="https://box2d.org/" description="Deterministic 2D rigid body dynamics, collision detection, and game physics." licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\box2d\LICENSE"/>
       </metadata>
@@ -16307,7 +16307,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="imgui" version="1.93.0" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="imgui" version="1.93.0" category="graphics" timestamp="2026-11-24T23:04:06Z">
       <dependency library="sdl2" version="2.32.10"/>
       <dependency library="glew" version="2.3.1"/>
       <dependency library="opengl" version="26.2.1"/>
@@ -16366,7 +16366,7 @@
          <argument value="-DIMGUI_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="implot" version="1.1" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="implot" version="1.1" category="graphics" timestamp="2026-12-03T03:12:19Z">
       <extension type="package" library="imgui" version="1.93.0"/>
       <metadata name="ImPlot" supplier="Evan Pezent and contributors" homepage="https://github.com/epezent/implot" description="Immediate-mode plotting extension for Dear ImGui, with native 2D graphs, histograms, heatmaps and interactive axes." artifactType="shared" licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\implot\LICENSE"/>
@@ -16444,7 +16444,7 @@
          <argument value="-DRAYLIB_PACKAGE_ROOT:PATH={DependencyRoot:raylib}"/>
       </smoke>
    </library>
-   <library id="matplotplusplus" version="1.2.2" category="math" timestamp="2026-12-03T22:45:00Z">
+   <library id="matplotplusplus" version="1.2.2" category="math" timestamp="2026-11-25T00:43:38Z">
       <metadata name="Matplot++" supplier="Alan de Freitas and contributors" homepage="https://github.com/alandefreitas/matplotplusplus" description="Mathematical native C++ plotting library for 2D and 3D graphs, export and numerical visualization, with an independently verified graphics backend." artifactType="shared" licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\matplotplusplus\LICENSE"/>
       </metadata>
@@ -16590,7 +16590,7 @@
          <argument value="-DEIGEN_PACKAGE_ROOT:PATH={InstallRoot}\packages\eigen\5.0.1"/>
       </smoke>
    </library>
-   <library id="zxing-cpp" version="3.1.1" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="zxing-cpp" version="3.1.1" category="graphics" timestamp="2026-11-20T05:40:00Z">
       <dependency library="zint" version="2.16.0"/>
       <dependency library="libpng" version="1.6.59"/>
       <dependency library="zlib" version="1.4"/>
@@ -16664,7 +16664,7 @@
          <argument value="-DZINT_PACKAGE_ROOT:PATH={DependencyRoot:zint}"/>
       </smoke>
    </library>
-   <library id="recastnavigation" version="1.6.0" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="recastnavigation" version="1.6.0" category="graphics" timestamp="2026-11-20T01:50:00Z">
       <metadata name="Recast Navigation" supplier="Recast Navigation contributors" homepage="https://github.com/recastnavigation/recastnavigation" description="Recast and Detour native navigation and pathfinding libraries, with demos and tests disabled." artifactType="shared" licenseSignal="green">
          <license name="Zlib License" spdx="Zlib" file="licenses\recastnavigation\License.txt"/>
       </metadata>
@@ -16734,7 +16734,7 @@
          <argument value="-DRECAST_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="jolt-physics" version="5.7.0" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="jolt-physics" version="5.7.0" category="graphics" timestamp="2026-11-26T22:15:00Z">
       <metadata name="Jolt Physics" supplier="Jorrit Rouwe and contributors" homepage="https://github.com/jrouwe/JoltPhysics" description="Jolt CPU physics engine built as native BCC64X shared library with optional backends and samples disabled." artifactType="shared" licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\jolt-physics\LICENSE"/>
       </metadata>
@@ -16813,7 +16813,7 @@
          <argument value="-DJOLT_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="zint" version="2.16.0" category="image" timestamp="2026-12-03T22:45:00Z">
+   <library id="zint" version="2.16.0" category="image" timestamp="2026-11-20T05:30:00Z">
       <dependency library="libpng" version="1.6.59"/>
       <dependency library="zlib" version="1.4"/>
       <metadata name="Zint" supplier="Robin Stuart and Zint contributors" homepage="https://zint.org.uk/" description="Native shared barcode generation library and external ZXing-C++ writer backend." artifactType="shared" licenseSignal="green">
@@ -16885,7 +16885,7 @@
          <argument value="-DZINT_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="gflags" version="2.3.1" category="foundation" timestamp="2026-12-03T22:45:00Z">
+   <library id="gflags" version="2.3.1" category="foundation" timestamp="2026-11-21T04:00:00Z">
       <metadata name="gflags" supplier="gflags upstream contributors" homepage="https://github.com/gflags/gflags" description="Native BCC64X shared-library integration of gflags; independent DLL consumer validation required." licenseSignal="yellow">
          <license name="BSD-style upstream license" file="COPYING.txt"/>
       </metadata>
@@ -16948,7 +16948,7 @@
 
       </smoke>
    </library>
-   <library id="glog" version="0.7.1" category="foundation" timestamp="2026-12-03T22:45:00Z">
+   <library id="glog" version="0.7.1" category="foundation" timestamp="2026-11-21T05:00:00Z">
       <dependency library="gflags" version="2.3.1"/>
       <metadata name="glog" supplier="glog upstream contributors" homepage="https://github.com/google/glog" description="Native BCC64X shared-library integration of glog; independent DLL consumer validation required." licenseSignal="yellow">
          <license name="BSD-style upstream license" file="COPYING"/>
@@ -17007,7 +17007,7 @@
          <argument value="-DGFLAGS_PACKAGE_ROOT:PATH={DependencyRoot:gflags}"/>
       </smoke>
    </library>
-   <library id="imath" version="3.2.3" category="image" timestamp="2026-12-03T22:45:00Z">
+   <library id="imath" version="3.2.3" category="image" timestamp="2026-11-21T02:15:00Z">
       <metadata name="Imath" supplier="Academy Software Foundation" homepage="https://github.com/AcademySoftwareFoundation/Imath" description="External shared Imath numerical types and math for OpenEXR." licenseSignal="yellow">
          <license name="BSD 3-Clause License" spdx="BSD-3-Clause" file="licenses\imath\LICENSE.md"/>
       </metadata>
@@ -17056,7 +17056,7 @@
          <argument value="-DIMATH_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="openjph" version="0.33.0" category="image" timestamp="2026-12-03T22:45:00Z">
+   <library id="openjph" version="0.33.0" category="image" timestamp="2026-11-21T02:15:00Z">
       <metadata name="OpenJPH" supplier="OpenJPH contributors" homepage="https://github.com/aous72/OpenJPH" description="Open-source high-throughput JPEG 2000 codec independently installed for OpenEXR." licenseSignal="yellow">
          <license name="BSD 2-Clause License" spdx="BSD-2-Clause" file="licenses\openjph\LICENSE"/>
       </metadata>
@@ -17108,7 +17108,7 @@
          <argument value="-DOPENJPH_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="ceres-solver" version="2.2.0" supersededBy="2.3.0" category="math" timestamp="2026-12-03T22:45:00Z">
+   <library id="ceres-solver" version="2.2.0" supersededBy="2.3.0" category="math" timestamp="2026-11-21T12:00:00Z">
       <dependency library="eigen" version="5.0.1"/>
       <dependency library="glog" version="0.7.1"/>
       <dependency library="gflags" version="2.3.1"/>
@@ -17204,7 +17204,7 @@
          <argument value="-DGFLAGS_PACKAGE_ROOT:PATH={DependencyRoot:gflags}"/>
       </smoke>
    </library>
-   <library id="ceres-solver" version="2.3.0" category="math" timestamp="2026-12-03T22:45:00Z">
+   <library id="ceres-solver" version="2.3.0" category="math" timestamp="2026-11-21T10:00:00Z">
       <dependency library="eigen" version="5.0.1"/>
       <dependency library="abseil" version="20260817.0"/>
       <metadata name="Ceres Solver" supplier="Ceres Solver contributors" homepage="https://ceres-solver.org/" description="Native C++ nonlinear least-squares optimization library with independently managed dependencies and version-specific solver backends." licenseSignal="yellow">
@@ -17284,7 +17284,7 @@
          <argument value="-DABSEIL_PACKAGE_ROOT:PATH={DependencyRoot:abseil}"/>
       </smoke>
    </library>
-   <library id="openexr" version="3.5.4" category="image" timestamp="2026-12-03T22:45:00Z">
+   <library id="openexr" version="3.5.4" category="image" timestamp="2026-11-21T05:00:00Z">
       <dependency library="imath" version="3.2.3"/>
       <dependency library="openjph" version="0.33.0"/>
       <dependency library="libdeflate" version="1.26"/>
@@ -17382,7 +17382,7 @@
          <argument value="-DZSTD_PACKAGE_ROOT:PATH={DependencyRoot:zstd}"/>
       </smoke>
    </library>
-   <library id="xtl" version="0.8.0" category="foundation" timestamp="2026-12-03T22:45:00Z">
+   <library id="xtl" version="0.8.0" category="foundation" timestamp="2026-11-24T23:54:50Z">
       <dependency library="doctest" version="2.4.12"/>
       <metadata name="xtl" supplier="xtl contributors" homepage="https://github.com/xtensor-stack/xtl" description="Header-only C++ building block for the xtensor numerical stack." licenseSignal="green" artifactType="interface">
          <license name="BSD 3-Clause License" spdx="BSD-3-Clause" file="licenses\xtl\LICENSE"/>
@@ -17464,7 +17464,7 @@
          <argument value="-DDOCTEST_PACKAGE_ROOT:PATH={DependencyRoot:doctest}"/>
       </smoke>
    </library>
-   <library id="xsimd" version="13.2.0" category="math" timestamp="2026-12-03T22:45:00Z">
+   <library id="xsimd" version="13.2.0" category="math" timestamp="2026-11-21T14:00:00Z">
       <dependency library="doctest" version="2.4.12"/>
       <metadata name="xsimd" supplier="xsimd contributors" homepage="https://github.com/xtensor-stack/xsimd" description="Header-only C++ building block for the xtensor numerical stack." licenseSignal="green" artifactType="interface">
          <license name="BSD 3-Clause License" spdx="BSD-3-Clause" file="licenses\xsimd\LICENSE"/>
@@ -17522,7 +17522,7 @@
          <argument value="-DDOCTEST_PACKAGE_ROOT:PATH={DependencyRoot:doctest}"/>
       </smoke>
    </library>
-   <library id="xtensor" version="0.27.1" category="math" timestamp="2026-12-03T22:45:00Z">
+   <library id="xtensor" version="0.27.1" category="math" timestamp="2026-11-21T17:30:00Z">
       <dependency library="doctest" version="2.4.12"/>
       <dependency library="nlohmann-json" version="3.12.0"/>
       <dependency library="xtl" version="0.8.0"/>
@@ -17606,7 +17606,7 @@
          <argument value="-DXSIMD_PACKAGE_ROOT:PATH={DependencyRoot:xsimd}"/>
       </smoke>
    </library>
-   <library id="assimp" version="6.0.6" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="assimp" version="6.0.6" category="graphics" timestamp="2026-11-21T22:14:00Z">
       <dependency library="zlib" version="1.4"/>
       <metadata name="Assimp" supplier="Assimp contributors" homepage="https://github.com/assimp/assimp" description="C++ 3D model import library using independently managed zlib, subject to component audit." licenseSignal="yellow" artifactType="shared">
          <license name="BSD 3-Clause License and bundled component notices" spdx="BSD-3-Clause" file="licenses\assimp\LICENSE"/>
@@ -17688,7 +17688,7 @@
          <argument value="-DZLIB_PACKAGE_ROOT:PATH={DependencyRoot:zlib}"/>
       </smoke>
    </library>
-   <library id="cgal" version="6.2.1" category="math" timestamp="2026-12-03T22:45:00Z">
+   <library id="cgal" version="6.2.1" category="math" timestamp="2026-11-21T22:14:00Z">
       <dependency library="boost" version="1.92.0"/>
       <metadata name="CGAL" supplier="CGAL contributors" homepage="https://github.com/CGAL/cgal" description="CGAL geometry kernel evaluation only; GPL algorithms require separate commercial or GPL terms." licenseSignal="yellow" artifactType="interface">
          <license name="LGPL-3.0-or-later and GPL-3.0-or-later by source file" file="licenses\cgal\LICENSE"/>
@@ -17754,7 +17754,7 @@
          <argument value="-DBOOST_PACKAGE_ROOT:PATH={DependencyRoot:boost}"/>
       </smoke>
    </library>
-   <library id="openal-soft" version="1.25.2" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="openal-soft" version="1.25.2" category="graphics" timestamp="2026-12-02T00:14:00Z">
       <metadata name="OpenAL Soft" supplier="OpenAL Soft contributors" homepage="https://github.com/kcat/openal-soft" description="Windows OpenAL 3D audio engine, native DLL, LGPL-compliant distribution obligations." licenseSignal="yellow" artifactType="shared">
          <license name="GNU Library General Public License version 2" file="licenses\openal-soft\COPYING"/>
       </metadata>
@@ -17917,7 +17917,7 @@
          <argument value="-DDOCTEST_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="directx-headers" version="1.619.1" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="directx-headers" version="1.619.1" category="graphics" timestamp="2026-11-22T19:30:00Z">
       <dependency library="googletest" version="1.18.0"/>
       <metadata name="Microsoft DirectX-Headers" supplier="Microsoft"
          homepage="https://github.com/microsoft/DirectX-Headers"
@@ -18035,7 +18035,7 @@
          <argument value="-Ddirectx-headers_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\directx-headers\cmake"/>
       </smoke>
    </library>
-   <library id="detours" version="4.0.1" category="systems" timestamp="2026-12-03T22:45:00Z">
+   <library id="detours" version="4.0.1" category="systems" timestamp="2026-11-22T14:14:49Z">
       <metadata artifactType="shared" name="Microsoft Detours" supplier="Microsoft"
          homepage="https://github.com/microsoft/detours"
          description="Windows API interception and instrumentation, reusable BCC64X DLL and Vulkan Loader test source." licenseSignal="yellow">
@@ -18141,7 +18141,7 @@
          <argument value="-DDetours_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\detours\cmake"/>
       </smoke>
    </library>
-   <library id="directxmath" version="3.21" category="math" timestamp="2026-12-03T22:45:00Z">
+   <library id="directxmath" version="3.21" category="math" timestamp="2026-11-22T04:35:00Z">
       <metadata artifactType="interface" name="Microsoft DirectXMath" supplier="Microsoft"
          homepage="https://github.com/microsoft/DirectXMath"
          description="Header-only SIMD math and DirectXCollision geometry from the original Microsoft June 2026 source." licenseSignal="yellow">
@@ -18209,7 +18209,7 @@
          <argument value="-Ddirectxmath_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\directxmath"/>
       </smoke>
    </library>
-   <library id="directxmesh" version="1.7.2" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="directxmesh" version="1.7.2" category="graphics" timestamp="2026-11-22T22:25:00Z">
       <dependency library="directxmath" version="3.21"/>
       <dependency library="directx-headers" version="1.619.1"/>
       <metadata artifactType="shared" name="Microsoft DirectXMesh" supplier="Microsoft"
@@ -18287,7 +18287,7 @@
          <argument value="-Ddirectxmesh_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\directxmesh"/>
       </smoke>
    </library>
-   <library id="directxtex" version="2.1.1" category="image" timestamp="2026-12-03T22:45:00Z">
+   <library id="directxtex" version="2.1.1" category="image" timestamp="2026-11-23T01:33:00Z">
       <dependency library="directxmath" version="3.21"/>
       <dependency library="directx-headers" version="1.619.1"/>
       <dependency library="openexr" version="3.5.4"/>
@@ -18484,7 +18484,7 @@
          <argument value="-DWINMD_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="cppwinrt" version="3.0.260818.1" category="foundation" timestamp="2026-12-03T22:45:00Z">
+   <library id="cppwinrt" version="3.0.260818.1" category="foundation" timestamp="2026-11-28T03:42:02Z">
       <dependency library="winmd" version="0f1eae3b"/>
       <metadata artifactType="tool" name="Microsoft C++/WinRT" supplier="Microsoft" homepage="https://github.com/microsoft/cppwinrt" description="Native WinRT source-projection generator with managed winmd metadata reader and original upstream test project." licenseSignal="yellow"><license name="Upstream License" file="LICENSE"/></metadata>
       <security><repository url="https://github.com/microsoft/cppwinrt.git" ref="3.0.260818.1"/></security>
@@ -18651,7 +18651,7 @@
          <argument value="-DCPPWINRT_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="dxc" version="1.9.2609" category="graphics" timestamp="2026-12-03T22:45:00Z">\n      <dependency library="dxil-validator" version="1.9.2609"/>\n      <dependency library="spirv-headers" version="v1.202609.0"/>\n      <dependency library="spirv-tools" version="2026.4"/>
+   <library id="dxc" version="1.9.2609" category="graphics" timestamp="2026-11-28T21:31:26Z">\n      <dependency library="dxil-validator" version="1.9.2609"/>\n      <dependency library="spirv-headers" version="v1.202609.0"/>\n      <dependency library="spirv-tools" version="2026.4"/>
       <metadata artifactType="shared" name="Microsoft DirectX Shader Compiler (DXC)" supplier="Microsoft" homepage="https://github.com/microsoft/DirectXShaderCompiler" description="Full native HLSL LLVM-based compiler, DXIL toolchain and Windows compiler runtime targeted at BCC64X." licenseSignal="yellow"><license name="Upstream License" file="LICENSE.TXT"/></metadata>
       <security><repository url="https://github.com/microsoft/DirectXShaderCompiler.git" ref="v1.9.2609"/></security>
       <source>
@@ -19034,7 +19034,7 @@
           <argument value="-DDXIL_VALIDATOR_PACKAGE_ROOT:PATH={DependencyRoot:dxil-validator}"/>
       </smoke>
    </library>
-   <library id="directxtk12" version="1.6.6" category="graphics" timestamp="2026-12-03T22:45:00Z">
+   <library id="directxtk12" version="1.6.6" category="graphics" timestamp="2026-11-27T20:33:08Z">
       <dependency library="directxmath" version="3.21"/>
       <dependency library="directx-headers" version="1.619.1"/>
       <dependency library="dxc" version="1.9.2609"/>
@@ -19160,7 +19160,7 @@
          <argument value="-Ddirectxtk12_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\directxtk12"/>
       </smoke>
    </library>
-   <library id="directstorage-gdeflate" version="9352da00" category="compression" timestamp="2026-12-03T22:45:00Z">
+   <library id="directstorage-gdeflate" version="9352da00" category="compression" timestamp="2026-11-22T05:30:00Z">
       <dependency library="libdeflate-gdeflate" version="1.8-8ba9502f"/>
       <metadata artifactType="shared" name="Microsoft DirectStorage GDeflate Reference" supplier="Microsoft and NVIDIA contributors"
          homepage="https://github.com/microsoft/DirectStorage"
@@ -19233,7 +19233,7 @@
          <argument value="-DGDeflate_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\gdeflate\cmake"/>
       </smoke>
    </library>
-   <library id="libdeflate-gdeflate" version="1.8-8ba9502f" category="compression" timestamp="2026-12-03T22:45:00Z">
+   <library id="libdeflate-gdeflate" version="1.8-8ba9502f" category="compression" timestamp="2026-11-22T12:29:00Z">
       <metadata artifactType="shared" name="NVIDIA GDeflate fork" supplier="NVIDIA" homepage="https://github.com/NVIDIA/libdeflate" description="GDeflate-specific libdeflate 1.8 fork from DirectStorage submodule, separate DLL and source ownership." licenseSignal="yellow"><license name="MIT and Apache-2.0" file="COPYING"/></metadata>
       <security><repository url="https://github.com/NVIDIA/libdeflate.git" commit="8ba9502fb30d2bf728592d121f0d402e40c8cb05"/></security>
       <source><download url="https://github.com/NVIDIA/libdeflate/archive/8ba9502fb30d2bf728592d121f0d402e40c8cb05.tar.gz" archive="nvidia-libdeflate-8ba9502fb30d2bf728592d121f0d402e40c8cb05.tar.gz"/>
@@ -19278,7 +19278,7 @@
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
          <argument value="-DLibdeflateGDeflate_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\libdeflate-gdeflate\cmake"/>
       </smoke></library>
-   <library id="jsoncpp" version="1.9.6" category="data" timestamp="2026-12-03T22:45:00Z">
+   <library id="jsoncpp" version="1.9.6" category="data" timestamp="2026-11-29T18:00:00Z">
       <metadata name="jsoncpp" supplier="JsonCpp contributors" homepage="https://github.com/open-source-parsers/jsoncpp" description="JSON parser and writer with shared-library CMake package." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
       <security><repository url="https://github.com/open-source-parsers/jsoncpp.git" ref="1.9.6" commit="89e2973c754a9c02a49974d839779b151e95afd6"/></security>
       <source>
@@ -19316,7 +19316,7 @@
       <smoke id="consumer" scope="package" source="smokes\jsoncpp\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="jsoncpp-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\jsoncpp\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="jsoncpp-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="verdict" version="1.4.5" category="math" timestamp="2026-12-03T22:45:00Z">
+   <library id="verdict" version="1.4.5" category="math" timestamp="2026-11-29T18:00:00Z">
       <dependency library="googletest" version="1.18.0"/>
       <metadata name="verdict" supplier="Sandia National Laboratories" homepage="https://github.com/sandialabs/verdict" description="Finite element mesh quality metrics." licenseSignal="green"><license name="BSD-3-Clause" spdx="BSD-3-Clause" file="LICENSE"/></metadata>
       <security><repository url="https://github.com/sandialabs/verdict.git" ref="1.4.5" commit="220188cf8707dd79119d0c3658afd2b3612dda5b"/></security>
@@ -19351,7 +19351,7 @@
       <smoke id="consumer" scope="package" source="smokes\verdict\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="verdict-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\verdict\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="verdict-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="scn" version="4.0.1" category="data" timestamp="2026-12-03T22:45:00Z">
+   <library id="scn" version="4.0.1" category="data" timestamp="2026-11-29T20:35:00Z">
       <dependency library="fast_float" version="8.3.3"/>
       <dependency library="googletest" version="1.18.0"/>
       <metadata name="scn" supplier="scnlib contributors" homepage="https://github.com/eliaskosunen/scnlib" description="Modern formatted input and scanning library." licenseSignal="green"><license name="Apache-2.0" spdx="Apache-2.0" file="LICENSE"/></metadata>
@@ -19399,7 +19399,7 @@
       <smoke id="consumer" scope="package" source="smokes\scn\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="scn-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DFastFloat_DIR:PATH={DependencyRoot:fast_float}\lib\Win64x\{Configuration}\cmake\FastFloat"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\scn\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="scn-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DFastFloat_DIR:PATH={DependencyRoot:fast_float}\lib\Win64x\{Configuration}\cmake\FastFloat"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="kissfft" version="131.1.0" category="math" timestamp="2026-12-03T22:45:00Z">
+   <library id="kissfft" version="131.1.0" category="math" timestamp="2026-11-29T21:34:00Z">
       <metadata name="kissfft" supplier="KissFFT contributors" homepage="https://github.com/mborgerding/kissfft" description="FFT transform library, double precision shared ABI for VTK." licenseSignal="green"><license name="BSD-3-Clause" spdx="BSD-3-Clause" file="COPYING"/></metadata>
       <security><repository url="https://github.com/mborgerding/kissfft.git" ref="131.1.0" commit="8f47a67f595a6641c566087bf5277034be64f24d"/></security>
       <source>
@@ -19437,7 +19437,7 @@
       <smoke id="consumer" scope="package" source="smokes\kissfft\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="kissfft-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\kissfft\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="kissfft-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="fmt" version="12.1.0" category="data" timestamp="2026-12-03T22:45:00Z">
+   <library id="fmt" version="12.1.0" category="data" timestamp="2026-11-29T20:36:00Z">
       <dependency library="googletest" version="1.18.0"/>
       <metadata name="fmt" supplier="fmtlib contributors" homepage="https://github.com/fmtlib/fmt" description="Format string processing library as shared DLL." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
       <security><repository url="https://github.com/fmtlib/fmt.git" ref="12.1.0" commit="407c905e45ad75fc29bf0f9bb7c5c2fd3475976f"/></security>
@@ -19481,7 +19481,7 @@
       <smoke id="consumer" scope="package" source="smokes\fmt\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="fmt-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\fmt\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="fmt-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="pegtl" version="2.8.3" category="data" timestamp="2026-12-03T22:45:00Z">
+   <library id="pegtl" version="2.8.3" category="data" timestamp="2026-11-29T18:00:00Z">
       <metadata artifactType="interface" name="pegtl" supplier="taocpp contributors" homepage="https://github.com/taocpp/PEGTL" description="Header-only Parsing Expression Grammar Template Library." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
       <security><repository url="https://github.com/taocpp/PEGTL.git" ref="2.8.3" commit="47e878ad4fd72c91253c9d47b6f17e001ca2dfcf"/></security>
       <source>
@@ -19509,7 +19509,7 @@
       <smoke id="consumer" scope="package" source="smokes\pegtl\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="pegtl-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\pegtl\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="pegtl-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="loguru" version="2.2.0" category="logging" timestamp="2026-12-03T22:45:00Z">
+   <library id="loguru" version="2.2.0" category="logging" timestamp="2026-11-29T21:34:01Z">
       <dependency library="fmt" version="12.1.0"/>
       <metadata name="Loguru" supplier="Emil Ernerfeldt and contributors" homepage="https://github.com/emilk/loguru" description="Lightweight C++ logging library, standalone shared DLL linked to managed fmt." licenseSignal="green"><license name="The Unlicense" spdx="Unlicense" file="LICENSE"/></metadata>
       <security><repository url="https://github.com/emilk/loguru.git" ref="v2.2.0" commit="ba2240d19baedc5a6727383040ff309810f0f825"/></security>
@@ -19550,7 +19550,7 @@
       <smoke id="consumer" scope="package" source="smokes\loguru\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="loguru-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_FMT_ROOT:PATH={DependencyRoot:fmt}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\loguru\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="loguru-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_FMT_ROOT:PATH={DependencyRoot:fmt}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-<library id="token" version="24.09.0" category="data" timestamp="2026-12-03T22:45:00Z">
+<library id="token" version="24.09.0" category="data" timestamp="2026-11-30T13:10:00Z">
       <dependency library="nlohmann-json" version="3.12.0"/>
       <metadata name="Token" supplier="Kitware" homepage="https://gitlab.kitware.com/utils/token" description="Shared string interning and token management library." licenseSignal="green"><license name="BSD 3-Clause License" spdx="BSD-3-Clause" file="license.md"/></metadata>
       <security><repository url="https://github.com/Kitware/VTK.git" commit="e52a6ebd23a2725bbe46fdf6f3dfe4209ef480c4"/></security>
