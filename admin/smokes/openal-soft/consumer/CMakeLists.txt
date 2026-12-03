@@ -10,7 +10,7 @@ endif()
 
 find_library(OPENAL_LIBRARY
    NAMES OpenAL32 libOpenAL32 OpenAL libopenal
-   PATHS "${OPENAL_PACKAGE_ROOT}/lib/win64/${CMAKE_BUILD_TYPE}"
+   PATHS "${OPENAL_PACKAGE_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}"
    NO_DEFAULT_PATH REQUIRED)
 message(STATUS "OpenAL smoke import library: ${OPENAL_LIBRARY}")
 add_executable(openal-soft-consumer main.cpp)
