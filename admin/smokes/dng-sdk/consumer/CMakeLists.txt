@@ -10,7 +10,7 @@ if(NOT EXISTS "${DNG_SDK_ROOT}/include/dng_sdk/source/dng_host.h")
 endif()
 find_library(DNG_SDK_IMPORT_LIBRARY
    NAMES dng_sdk
-   PATHS "${DNG_SDK_ROOT}/lib/win64/Release"
+   PATHS "${DNG_SDK_ROOT}/lib/Win64x/Release"
    NO_DEFAULT_PATH REQUIRED)
 
 add_executable(dng-sdk-consumer main.cpp)
