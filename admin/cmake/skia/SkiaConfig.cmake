@@ -9,10 +9,10 @@ function(_skia_import_component target_name binary_name)
       add_library(Skia::${target_name} SHARED IMPORTED)
       set_target_properties(Skia::${target_name} PROPERTIES
          IMPORTED_CONFIGURATIONS "Release;Debug"
-         IMPORTED_LOCATION_RELEASE "${_SKIA_ROOT}/bin/win64/Release/${binary_name}.dll"
-         IMPORTED_IMPLIB_RELEASE "${_SKIA_ROOT}/lib/win64/Release/${binary_name}.lib"
-         IMPORTED_LOCATION_DEBUG "${_SKIA_ROOT}/bin/win64/Debug/${binary_name}.dll"
-         IMPORTED_IMPLIB_DEBUG "${_SKIA_ROOT}/lib/win64/Debug/${binary_name}.lib"
+         IMPORTED_LOCATION_RELEASE "${_SKIA_ROOT}/bin/Win64x/Release/${binary_name}.dll"
+         IMPORTED_IMPLIB_RELEASE "${_SKIA_ROOT}/lib/Win64x/Release/${binary_name}.lib"
+         IMPORTED_LOCATION_DEBUG "${_SKIA_ROOT}/bin/Win64x/Debug/${binary_name}.dll"
+         IMPORTED_IMPLIB_DEBUG "${_SKIA_ROOT}/lib/Win64x/Debug/${binary_name}.lib"
          INTERFACE_INCLUDE_DIRECTORIES "${_SKIA_ROOT}/include"
       )
    endif()
