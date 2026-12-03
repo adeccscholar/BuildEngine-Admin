@@ -17,10 +17,10 @@ Direkt: `opengl@26.2.1`
 
 - `-DRAYLIB_SOURCE_DIR:PATH={Workspace}`
 - `-DBCC64X_EXECUTABLE:FILEPATH={Tool:bcc64x}`
-- `-DOPENGL_LIBRARY:FILEPATH={DependencyRoot:opengl}\lib\win64\{Configuration}\opengl32.lib`
+- `-DOPENGL_LIBRARY:FILEPATH={DependencyRoot:opengl}\lib\Win64x\{Configuration}\opengl32.lib`
 - `-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\win64\{Configuration}`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin\win64\{Configuration}`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\Win64x\{Configuration}`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin\Win64x\{Configuration}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 
@@ -66,7 +66,7 @@ No switches of this category are explicitly selected in the parsed build argumen
 | --- | --- |
 | `RAYLIB_SOURCE_DIR` | `{Workspace}` |
 | `BCC64X_EXECUTABLE` | `{Tool:bcc64x}` |
-| `OPENGL_LIBRARY` | `{InstallRoot}\packages\opengl\26.2.1\lib\win64\{Configuration}\opengl32.lib` |
+| `OPENGL_LIBRARY` | `{InstallRoot}\packages\opengl\26.2.1\lib\Win64x\{Configuration}\opengl32.lib` |
 
 
 ## Build architecture, variants and paths
@@ -76,8 +76,8 @@ No switches of this category are explicitly selected in the parsed build argumen
 **Representative compiler, installation and workflow arguments:**
 
 - `-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\win64\{Configuration}`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin\win64\{Configuration}`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\Win64x\{Configuration}`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin\Win64x\{Configuration}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 
@@ -89,7 +89,7 @@ No switches of this category are explicitly selected in the parsed build argumen
 
 - `zip / raylib-dbc56a87da87d973a9c5baa4e7438a9d20121d28`
 
-**Package-path convention:** `{InstallRoot}/packages/raylib/6.0/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/raylib/6.0/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -102,8 +102,8 @@ No switches of this category are explicitly selected in the parsed build argumen
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin\win64\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}`
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\win64\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin\Win64x\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\Win64x\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}`
 - `{Workspace}\src\raylib.h -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\raylib.h`
 - `{Workspace}\src\raymath.h -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\raymath.h`
 - `{Workspace}\src\rcamera.h -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\rcamera.h`

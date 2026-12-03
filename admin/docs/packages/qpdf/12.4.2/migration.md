@@ -43,24 +43,24 @@ Direkt: `zlib@1.4`, `libjpeg-turbo@3.2.1`
 - `-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:zlib};{DependencyRoot:libjpeg-turbo}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DZLIB_H_PATH:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\win64\Release\libz.lib`
+- `-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Release\libz.lib`
 - `-DLIBJPEG_H_PATH:PATH={DependencyRoot:libjpeg-turbo}\include`
-- `-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\win64\Release\libjpeg.lib`
+- `-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\Release\libjpeg.lib`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DZLIB_H_PATH:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\win64\Debug\libzd.lib`
+- `-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Debug\libzd.lib`
 - `-DLIBJPEG_H_PATH:PATH={DependencyRoot:libjpeg-turbo}\include`
-- `-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\win64\Debug\libjpegd.lib`
+- `-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\Debug\libjpegd.lib`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_DEBUG_POSTFIX:STRING=d`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
-- `-Dqpdf_DIR:PATH={ConsumerRoot}\lib\win64\{Configuration}\cmake\qpdf`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
+- `-Dqpdf_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\qpdf`
 
 ---
 
@@ -119,24 +119,24 @@ flowchart LR
 - `-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:zlib};{DependencyRoot:libjpeg-turbo}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DZLIB_H_PATH:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\win64\Release\libz.lib`
+- `-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Release\libz.lib`
 - `-DLIBJPEG_H_PATH:PATH={DependencyRoot:libjpeg-turbo}\include`
-- `-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\win64\Release\libjpeg.lib`
+- `-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\Release\libjpeg.lib`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DZLIB_H_PATH:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\win64\Debug\libzd.lib`
+- `-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Debug\libzd.lib`
 - `-DLIBJPEG_H_PATH:PATH={DependencyRoot:libjpeg-turbo}\include`
-- `-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\win64\Debug\libjpegd.lib`
+- `-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\Debug\libjpegd.lib`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_DEBUG_POSTFIX:STRING=d`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
-- `-Dqpdf_DIR:PATH={ConsumerRoot}\lib\win64\{Configuration}\cmake\qpdf`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
+- `-Dqpdf_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\qpdf`
 
 ### Build environment
 
@@ -154,7 +154,7 @@ flowchart LR
 - `PATH={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\libqpdf;{ENV:PATH}`
 - `CB_BCC64X={Tool:bcc64x}`
 - `CB_BDS={BDS}`
-- `PATH={ConsumerRoot}\bin;{DependencyRoot:libjpeg-turbo}\bin\win64\{Configuration};{DependencyRoot:zlib}\bin\win64\{Configuration};{ENV:PATH}`
+- `PATH={ConsumerRoot}\bin;{DependencyRoot:libjpeg-turbo}\bin\Win64x\{Configuration};{DependencyRoot:zlib}\bin\Win64x\{Configuration};{ENV:PATH}`
 
 ### Sources
 

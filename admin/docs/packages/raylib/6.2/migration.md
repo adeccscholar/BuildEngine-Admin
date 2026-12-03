@@ -17,10 +17,10 @@ Direkt: `opengl@26.2.1`
 
 - `-DRAYLIB_SOURCE_DIR:PATH={Workspace}`
 - `-DBCC64X_EXECUTABLE:FILEPATH={Tool:bcc64x}`
-- `-DOPENGL_LIBRARY:FILEPATH={DependencyRoot:opengl}\lib\win64\{Configuration}\opengl32.lib`
+- `-DOPENGL_LIBRARY:FILEPATH={DependencyRoot:opengl}\lib\Win64x\{Configuration}\opengl32.lib`
 - `-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\win64\{Configuration}`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin\win64\{Configuration}`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\Win64x\{Configuration}`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin\Win64x\{Configuration}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 
@@ -59,10 +59,10 @@ flowchart LR
 
 - `-DRAYLIB_SOURCE_DIR:PATH={Workspace}`
 - `-DBCC64X_EXECUTABLE:FILEPATH={Tool:bcc64x}`
-- `-DOPENGL_LIBRARY:FILEPATH={DependencyRoot:opengl}\lib\win64\{Configuration}\opengl32.lib`
+- `-DOPENGL_LIBRARY:FILEPATH={DependencyRoot:opengl}\lib\Win64x\{Configuration}\opengl32.lib`
 - `-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\win64\{Configuration}`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin\win64\{Configuration}`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\Win64x\{Configuration}`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin\Win64x\{Configuration}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 
@@ -81,7 +81,7 @@ flowchart LR
 
 **Explizit geforderte Installationsartefakte:**
 
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\{BaseName}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\{BaseName}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\{BaseName}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\{BaseName}.lib`
 
 **Verbindliche Sources:** `admin/build-libraries.xml` for configuration and pins; FSM/build logs for actual execution. [Library catalog](/manual/libraries.md).

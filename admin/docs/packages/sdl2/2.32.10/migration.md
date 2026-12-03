@@ -17,8 +17,8 @@ Direct: none
 - `-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}`
 - `-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}`
 - `-DCMAKE_INSTALL_INCLUDEDIR:STRING=include`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\win64\{Configuration}`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin\win64\{Configuration}`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\Win64x\{Configuration}`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin\Win64x\{Configuration}`
 - `-DSDL_SHARED:BOOL=ON`
 - `-DSDL_STATIC:BOOL=OFF`
 - `-DSDL_TEST:BOOL=OFF`
@@ -91,8 +91,8 @@ No switches of this category are explicitly selected in the parsed build argumen
 - `-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}`
 - `-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}`
 - `-DCMAKE_INSTALL_INCLUDEDIR:STRING=include`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\win64\{Configuration}`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin\win64\{Configuration}`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib\Win64x\{Configuration}`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin\Win64x\{Configuration}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
@@ -106,7 +106,7 @@ No switches of this category are explicitly selected in the parsed build argumen
 
 - `zip / SDL2-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/sdl2/2.32.10/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/sdl2/2.32.10/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -119,8 +119,8 @@ No switches of this category are explicitly selected in the parsed build argumen
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin\win64\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}`
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\win64\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin\Win64x\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\Win64x\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}`
 - `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\include -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include`
 - `{BuildFileDir}\cmake\sdl2-package\SDL2Config.cmake -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\cmake\SDL2\SDL2Config.cmake`
 - `{Workspace}\LICENSE.txt -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE.txt`

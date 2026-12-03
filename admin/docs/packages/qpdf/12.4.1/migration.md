@@ -43,24 +43,24 @@ Direkt: `zlib@1.4`, `libjpeg-turbo@3.2.0`
 - `-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:zlib};{DependencyRoot:libjpeg-turbo}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DZLIB_H_PATH:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\win64\Release\libz.lib`
+- `-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Release\libz.lib`
 - `-DLIBJPEG_H_PATH:PATH={DependencyRoot:libjpeg-turbo}\include`
-- `-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\win64\Release\libjpeg.lib`
+- `-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\Release\libjpeg.lib`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DZLIB_H_PATH:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\win64\Debug\libzd.lib`
+- `-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Debug\libzd.lib`
 - `-DLIBJPEG_H_PATH:PATH={DependencyRoot:libjpeg-turbo}\include`
-- `-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\win64\Debug\libjpegd.lib`
+- `-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\Debug\libjpegd.lib`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_DEBUG_POSTFIX:STRING=d`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
-- `-Dqpdf_DIR:PATH={ConsumerRoot}\lib\win64\{Configuration}\cmake\qpdf`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
+- `-Dqpdf_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\qpdf`
 
 ---
 
@@ -125,12 +125,12 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 | Contract switch | Value |
 | --- | --- |
 | `ZLIB_H_PATH` | `{InstallRoot}\packages\zlib\1.3.2\include` |
-| `ZLIB_LIB_PATH` | `{InstallRoot}\packages\zlib\1.3.2\lib\win64\Release\libz.lib` |
+| `ZLIB_LIB_PATH` | `{InstallRoot}\packages\zlib\1.3.2\lib\Win64x\Release\libz.lib` |
 | `LIBJPEG_H_PATH` | `{InstallRoot}\packages\libjpeg-turbo\3.2.0\include` |
-| `LIBJPEG_LIB_PATH` | `{InstallRoot}\packages\libjpeg-turbo\3.2.0\lib\win64\Release\libjpeg.lib` |
-| `ZLIB_LIB_PATH` | `{InstallRoot}\packages\zlib\1.3.2\lib\win64\Debug\libzd.lib` |
-| `LIBJPEG_LIB_PATH` | `{InstallRoot}\packages\libjpeg-turbo\3.2.0\lib\win64\Debug\libjpegd.lib` |
-| `qpdf_DIR` | `{ConsumerRoot}\lib\win64\{Configuration}\cmake\qpdf` |
+| `LIBJPEG_LIB_PATH` | `{InstallRoot}\packages\libjpeg-turbo\3.2.0\lib\Win64x\Release\libjpeg.lib` |
+| `ZLIB_LIB_PATH` | `{InstallRoot}\packages\zlib\1.3.2\lib\Win64x\Debug\libzd.lib` |
+| `LIBJPEG_LIB_PATH` | `{InstallRoot}\packages\libjpeg-turbo\3.2.0\lib\Win64x\Debug\libjpegd.lib` |
+| `qpdf_DIR` | `{ConsumerRoot}\lib\Win64x\{Configuration}\cmake\qpdf` |
 
 
 ## Build architecture, variants and paths
@@ -147,14 +147,14 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_DEBUG_POSTFIX:STRING=d`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 **Versioned source locations:**
 
@@ -164,7 +164,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `libarchive / qpdf-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/qpdf/12.4.1/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/qpdf/12.4.1/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 

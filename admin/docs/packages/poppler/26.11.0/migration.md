@@ -43,7 +43,7 @@ Direkt: `zlib@1.4`, `freetype@2.15.0`, `harfbuzz@15.1.0`, `libjpeg-turbo@3.2.1`,
 - `-DCMAKE_INSTALL_INCLUDEDIR:STRING=include`
 - `-DCMAKE_INSTALL_LIBDIR:STRING=lib`
 - `-DCMAKE_INSTALL_BINDIR:STRING=bin`
-- `-DBUILDENGINE_HARFBUZZ_CONFIG_DIR:PATH={DependencyRoot:harfbuzz}\lib\win64\{Configuration}\cmake\harfbuzz`
+- `-DBUILDENGINE_HARFBUZZ_CONFIG_DIR:PATH={DependencyRoot:harfbuzz}\lib\Win64x\{Configuration}\cmake\harfbuzz`
 - `-DBUILDENGINE_HARFBUZZ_INCLUDE_DIR:PATH={DependencyRoot:harfbuzz}\include`
 - `-DBUILD_SHARED_LIBS:BOOL=ON`
 - `-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF`
@@ -72,12 +72,12 @@ Direkt: `zlib@1.4`, `freetype@2.15.0`, `harfbuzz@15.1.0`, `libjpeg-turbo@3.2.1`,
 - `-DENABLE_RELOCATABLE:BOOL=ON`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DIconv_INCLUDE_DIR:PATH={DependencyRoot:win-iconv}\include`
-- `-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\win64\Release\libiconv.lib`
+- `-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\Win64x\Release\libiconv.lib`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DIconv_INCLUDE_DIR:PATH={DependencyRoot:win-iconv}\include`
-- `-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\win64\Debug\libiconv.lib`
+- `-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\Win64x\Debug\libiconv.lib`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
 
@@ -138,7 +138,7 @@ flowchart LR
 - `-DCMAKE_INSTALL_INCLUDEDIR:STRING=include`
 - `-DCMAKE_INSTALL_LIBDIR:STRING=lib`
 - `-DCMAKE_INSTALL_BINDIR:STRING=bin`
-- `-DBUILDENGINE_HARFBUZZ_CONFIG_DIR:PATH={DependencyRoot:harfbuzz}\lib\win64\{Configuration}\cmake\harfbuzz`
+- `-DBUILDENGINE_HARFBUZZ_CONFIG_DIR:PATH={DependencyRoot:harfbuzz}\lib\Win64x\{Configuration}\cmake\harfbuzz`
 - `-DBUILDENGINE_HARFBUZZ_INCLUDE_DIR:PATH={DependencyRoot:harfbuzz}\include`
 - `-DBUILD_SHARED_LIBS:BOOL=ON`
 - `-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF`
@@ -167,12 +167,12 @@ flowchart LR
 - `-DENABLE_RELOCATABLE:BOOL=ON`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DIconv_INCLUDE_DIR:PATH={DependencyRoot:win-iconv}\include`
-- `-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\win64\Release\libiconv.lib`
+- `-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\Win64x\Release\libiconv.lib`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DIconv_INCLUDE_DIR:PATH={DependencyRoot:win-iconv}\include`
-- `-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\win64\Debug\libiconv.lib`
+- `-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\Win64x\Debug\libiconv.lib`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
 
