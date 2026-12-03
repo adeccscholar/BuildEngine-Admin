@@ -48,3 +48,12 @@ controlled by `BuildEngine.xml` `notifications/@enabled`.
 Remember that the registry cannot reconstruct whether Update_10 and Update_11
 were originally executed or their original execution dates. The read-only
 functional inspection is evidence of currently installed features only.
+
+## Fresh database setup
+
+The base `BuildEngine.sql` creates the core schema but does not itself
+create a historical execution ledger. Install `Update_13.sql` and
+`Update_14.sql` after the base schema on new databases as well, so the
+registry and urgent notification functions are present. Do not insert
+synthetic historical execution timestamps for the definitions embedded in
+the base schema.
