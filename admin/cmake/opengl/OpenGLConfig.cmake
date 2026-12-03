@@ -2,7 +2,7 @@ get_filename_component(_OPENGL_LIBROOT "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUT
 get_filename_component(_OPENGL_CONFIGURATION "${_OPENGL_LIBROOT}" NAME)
 
 # The same config is installed in two layouts:
-#   package:   <root>/lib/win64/<Configuration>/cmake/OpenGL
+#   package:   <root>/lib/Win64x/<Configuration>/cmake/OpenGL
 #   published: <root>/lib/cmake/OpenGL
 # The import library exists next to the CMake tree in both layouts, so it
 # cannot distinguish them. Select the layout by the corresponding Mesa
@@ -10,7 +10,7 @@ get_filename_component(_OPENGL_CONFIGURATION "${_OPENGL_LIBROOT}" NAME)
 get_filename_component(_OPENGL_PACKAGE_ROOT
   "${CMAKE_CURRENT_LIST_DIR}/../../../../.." ABSOLUTE)
 set(_OPENGL_PACKAGE_BINDIR
-  "${_OPENGL_PACKAGE_ROOT}/bin/win64/${_OPENGL_CONFIGURATION}")
+  "${_OPENGL_PACKAGE_ROOT}/bin/Win64x/${_OPENGL_CONFIGURATION}")
 
 get_filename_component(_OPENGL_PUBLISHED_ROOT
   "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
