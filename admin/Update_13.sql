@@ -56,7 +56,7 @@ SELECT s.migration_no,
            THEN 'POSSIBLY_APPLIED_UNVERIFIED'
         ELSE 'UNKNOWN' END AS status,
    m.applied_at,m.applied_by,m.evidence
-FROM generate_series(1,13) AS s(migration_no)
+FROM generate_series(1,14) AS s(migration_no)
 CROSS JOIN detected AS d
 LEFT JOIN buildengine.schema_migration AS m ON m.migration_no=s.migration_no
 ORDER BY s.migration_no;
