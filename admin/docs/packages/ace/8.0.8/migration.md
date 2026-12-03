@@ -77,13 +77,13 @@ flowchart LR
 - `ACE_ROOT={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\ACE_wrappers`
 - `SSL_ROOT={DependencyRoot:openssl}`
 - `SSL_INCDIR={DependencyRoot:openssl}\include`
-- `SSL_LIBDIR={DependencyRoot:openssl}\lib\win64\{Configuration}`
+- `SSL_LIBDIR={DependencyRoot:openssl}\lib\Win64x\{Configuration}`
 - `XERCESC_INCDIR={DependencyRoot:xerces-c}\include`
-- `XERCESC_LIBDIR={DependencyRoot:xerces-c}\lib\win64\{Configuration}`
+- `XERCESC_LIBDIR={DependencyRoot:xerces-c}\lib\Win64x\{Configuration}`
 - `XERCESLIB={XercesLibrary}`
 - `ZLIB_ROOT={DependencyRoot:zlib}`
 - `ZLIB_INCDIR={DependencyRoot:zlib}\include`
-- `ZLIB_LIBDIR={DependencyRoot:zlib}\lib\win64\{Configuration}`
+- `ZLIB_LIBDIR={DependencyRoot:zlib}\lib\Win64x\{Configuration}`
 - `BCC32C=`
 - `BCC64=`
 - `BCC64X=1`
@@ -92,7 +92,7 @@ flowchart LR
 - `UNICODE=`
 - `DEBUG={DebugFlag}`
 - `RELEASE={ReleaseFlag}`
-- `PATH={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\ACE_wrappers\lib;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\ACE_wrappers\bin;{DependencyRoot:openssl}\bin\win64\{Configuration};{DependencyRoot:xerces-c}\bin\win64\{Configuration};{DependencyRoot:zlib}\bin\win64\{Configuration};{ToolDir:perl};{ToolDir:bcc64x};{ToolDir:embarcadero-make};{ENV:PATH}`
+- `PATH={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\ACE_wrappers\lib;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\ACE_wrappers\bin;{DependencyRoot:openssl}\bin\Win64x\{Configuration};{DependencyRoot:xerces-c}\bin\Win64x\{Configuration};{DependencyRoot:zlib}\bin\Win64x\{Configuration};{ToolDir:perl};{ToolDir:bcc64x};{ToolDir:embarcadero-make};{ENV:PATH}`
 
 **Versionsgebundene Patches:**
 
@@ -107,7 +107,7 @@ flowchart LR
 
 **Explizit geforderte Installationsartefakte:**
 
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\tools\bin\win64\{Configuration}\ace_gperf.exe`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\tools\bin\Win64x\{Configuration}\ace_gperf.exe`
 - `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\ace`
 - `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\ace\ACE.h`
 - `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING`

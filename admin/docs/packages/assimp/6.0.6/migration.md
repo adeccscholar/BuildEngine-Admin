@@ -15,14 +15,14 @@ flowchart LR
 
 | Variant | zlib import library | Runtime DLL |
 | --- | --- | --- |
-| Release | `lib/win64/Release/libz.lib` | `bin/win64/Release/libz.dll` |
-| Debug | `lib/win64/Debug/libzd.lib` | `bin/win64/Debug/libzd.dll` |
+| Release | `lib/Win64x/Release/libz.lib` | `bin/Win64x/Release/libz.dll` |
+| Debug | `lib/Win64x/Debug/libzd.lib` | `bin/Win64x/Debug/libzd.dll` |
 
 ## Incident and correction
 
 The Release consumer exited with 0xC0000135 before any smoke CHECK. A reported `libzd.dll` request suggests a variant mismatch, but the exit code alone cannot establish which binary imports it.
 
-The XML explicitly supplies ZLIB_LIBRARY, ZLIB_LIBRARY_RELEASE and ZLIB_LIBRARY_DEBUG from the installed zlib package. Because Assimp installs separate CMake exports into `lib/win64/Release/cmake/assimp-6.0` and `lib/win64/Debug/cmake/assimp-6.0`, the consumer now resolves **only** the exact selected configuration. It requires matching `IMPORTED_CONFIGURATIONS`, `IMPORTED_LOCATION_<CONFIG>` and `IMPORTED_IMPLIB_<CONFIG>` values, and checks the imported DLL and library paths against the selected variant. CMake must not silently substitute a Debug import library for Release. The actual imported DLL is staged under its target-defined filename, and an x64 PE import audit checks the smoke executable's import of that exact DLL along with the zlib variant. Incorrect native links fail before the smoke executes; the opposite-variant DLL is never deployed as a workaround.
+The XML explicitly supplies ZLIB_LIBRARY, ZLIB_LIBRARY_RELEASE and ZLIB_LIBRARY_DEBUG from the installed zlib package. Because Assimp installs separate CMake exports into `lib/Win64x/Release/cmake/assimp-6.0` and `lib/Win64x/Debug/cmake/assimp-6.0`, the consumer now resolves **only** the exact selected configuration. It requires matching `IMPORTED_CONFIGURATIONS`, `IMPORTED_LOCATION_<CONFIG>` and `IMPORTED_IMPLIB_<CONFIG>` values, and checks the imported DLL and library paths against the selected variant. CMake must not silently substitute a Debug import library for Release. The actual imported DLL is staged under its target-defined filename, and an x64 PE import audit checks the smoke executable's import of that exact DLL along with the zlib variant. Incorrect native links fail before the smoke executes; the opposite-variant DLL is never deployed as a workaround.
 
 The version-bound Clang/BCC64X compatibility patch uses the existing idempotent reverse-checked driver. The real model import, upstream tests, compiler and feature set are retained.
 

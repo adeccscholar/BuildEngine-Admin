@@ -91,7 +91,7 @@ No switches of this category are explicitly selected in the parsed build argumen
 
 - `zip / ACE_wrappers`
 
-**Package-path convention:** `{InstallRoot}/packages/ace/8.0.6/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/ace/8.0.6/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -134,13 +134,13 @@ These steps are owned by the XML-driven FSM, not by a separately invoked ad hoc 
 - `ACE_ROOT={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\ACE_wrappers`
 - `SSL_ROOT={DependencyRoot:openssl}`
 - `SSL_INCDIR={DependencyRoot:openssl}\include`
-- `SSL_LIBDIR={DependencyRoot:openssl}\lib\win64\{Configuration}`
+- `SSL_LIBDIR={DependencyRoot:openssl}\lib\Win64x\{Configuration}`
 - `XERCESC_INCDIR={InstallRoot}\packages\xerces-c\3.3.0\include`
-- `XERCESC_LIBDIR={InstallRoot}\packages\xerces-c\3.3.0\lib\win64\{Configuration}`
+- `XERCESC_LIBDIR={InstallRoot}\packages\xerces-c\3.3.0\lib\Win64x\{Configuration}`
 - `XERCESLIB={XercesLibrary}`
 - `ZLIB_ROOT={InstallRoot}\packages\zlib\1.3.2`
 - `ZLIB_INCDIR={InstallRoot}\packages\zlib\1.3.2\include`
-- `ZLIB_LIBDIR={InstallRoot}\packages\zlib\1.3.2\lib\win64\{Configuration}`
+- `ZLIB_LIBDIR={InstallRoot}\packages\zlib\1.3.2\lib\Win64x\{Configuration}`
 - `BCC32C=`
 - `BCC64=`
 - `BCC64X=1`

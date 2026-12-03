@@ -69,7 +69,7 @@ No switches of this category are explicitly selected in the parsed build argumen
 
 - `zip / BitmapPlusPlus-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/bitmapplusplus/1.1.1/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/bitmapplusplus/1.1.1/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
