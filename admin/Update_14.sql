@@ -47,6 +47,23 @@ BEGIN
          WHERE re.recipient_id=the_recipient.recipient_id
            AND re.digest_id IS NULL;
       IF arr_events IS NULL THEN CONTINUE; END IF;
+      -- Never collapse a pending Stack Definition Changed event and a later
+      -- Stack Archive Published/Failed event into the same email. When both
+      -- phases are queued before dispatch, send the definitions first and
+      -- leave completed archive events pending for the next digest.
+      IF EXISTS(SELECT 1 FROM buildengine.notification_event AS e
+            WHERE e.event_id=ANY(arr_events)
+              AND e.event_kind='stack-definition')
+         AND EXISTS(SELECT 1 FROM buildengine.notification_event AS e
+            WHERE e.event_id=ANY(arr_events)
+              AND e.event_kind IN ('stack-published','stack-failed'))
+      THEN
+         SELECT array_agg(e.event_id ORDER BY e.event_id)
+            INTO arr_events
+            FROM buildengine.notification_event AS e
+            WHERE e.event_id=ANY(arr_events)
+              AND e.event_kind NOT IN ('stack-published','stack-failed');
+      END IF;
       -- A phase transition or explicit report request flushes ALL pending
       -- events for this recipient in a single digest, without a daily cap.
       IF the_oldest>clock_timestamp()-make_interval(mins=>i_aggregation_minutes)
