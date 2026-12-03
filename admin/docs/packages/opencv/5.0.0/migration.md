@@ -23,9 +23,9 @@ Direkt: `onetbb@2023.2.0`, `llvm-openmp@20.1.7`, `zlib@1.4`
 - `-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}`
 - `-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}`
 - `-DOPENCV_INCLUDE_INSTALL_PATH:STRING=include/opencv5`
-- `-DOPENCV_LIB_INSTALL_PATH:STRING=lib/win64/{Configuration}`
-- `-DOPENCV_BIN_INSTALL_PATH:STRING=bin/win64/{Configuration}`
-- `-DOPENCV_CONFIG_INSTALL_PATH:STRING=lib/win64/{Configuration}/cmake/opencv5`
+- `-DOPENCV_LIB_INSTALL_PATH:STRING=lib/Win64x/{Configuration}`
+- `-DOPENCV_BIN_INSTALL_PATH:STRING=bin/Win64x/{Configuration}`
+- `-DOPENCV_CONFIG_INSTALL_PATH:STRING=lib/Win64x/{Configuration}/cmake/opencv5`
 - `-DOPENCV_SKIP_CMAKE_ROOT_CONFIG:BOOL=ON`
 - `-DOPENCV_EXTRA_MODULES_PATH:PATH={Workspace}\opencv_contrib-755e50675d97db9b7d449d8bd6b09888646f6c6e\modules`
 - `-DBUILD_SHARED_LIBS:BOOL=ON`
@@ -50,11 +50,11 @@ Direkt: `onetbb@2023.2.0`, `llvm-openmp@20.1.7`, `zlib@1.4`
 - `-DWITH_DIRECTML:BOOL=OFF`
 - `-DWITH_TBB:BOOL=ON`
 - `-DWITH_OPENMP:BOOL=ON`
-- `-DTBB_DIR:PATH={DependencyRoot:onetbb}\lib\win64\{Configuration}\cmake\TBB`
+- `-DTBB_DIR:PATH={DependencyRoot:onetbb}\lib\Win64x\{Configuration}\cmake\TBB`
 - `-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:onetbb}`
 - `-DOpenMP_CXX_FLAGS:STRING=-fopenmp`
 - `-DOpenMP_CXX_LIB_NAMES:STRING=omp`
-- `-DOpenMP_omp_LIBRARY:FILEPATH={DependencyRoot:llvm-openmp}\lib\win64\{Configuration}\libomp.lib`
+- `-DOpenMP_omp_LIBRARY:FILEPATH={DependencyRoot:llvm-openmp}\lib\Win64x\{Configuration}\libomp.lib`
 - `-DBUILD_TBB:BOOL=OFF`
 - `-DWITH_FFMPEG:BOOL=OFF`
 - `-DWITH_GSTREAMER:BOOL=OFF`
@@ -79,7 +79,7 @@ Direkt: `onetbb@2023.2.0`, `llvm-openmp@20.1.7`, `zlib@1.4`
 - `-DBUILD_OPENJPEG:BOOL=ON`
 - `-DBUILD_ZLIB:BOOL=OFF`
 - `-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\win64\{Configuration}\{ZlibLibrary}`
+- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibLibrary}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
@@ -172,12 +172,12 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 | Contract switch | Value |
 | --- | --- |
 | `OPENCV_INCLUDE_INSTALL_PATH` | `include/opencv5` |
-| `OPENCV_LIB_INSTALL_PATH` | `lib/win64/{Configuration}` |
-| `OPENCV_BIN_INSTALL_PATH` | `bin/win64/{Configuration}` |
-| `OPENCV_CONFIG_INSTALL_PATH` | `lib/win64/{Configuration}/cmake/opencv5` |
+| `OPENCV_LIB_INSTALL_PATH` | `lib/Win64x/{Configuration}` |
+| `OPENCV_BIN_INSTALL_PATH` | `bin/Win64x/{Configuration}` |
+| `OPENCV_CONFIG_INSTALL_PATH` | `lib/Win64x/{Configuration}/cmake/opencv5` |
 | `BUILD_LIST` | `core,imgproc,geometry,flann,features,video,photo,stereo,ptcloud,calib,dnn,objdetect,imgcodecs,videoio,highgui` |
 | `ZLIB_INCLUDE_DIR` | `{InstallRoot}\packages\zlib\1.3.2\include` |
-| `ZLIB_LIBRARY` | `{InstallRoot}\packages\zlib\1.3.2\lib\win64\{Configuration}\{ZlibLibrary}` |
+| `ZLIB_LIBRARY` | `{InstallRoot}\packages\zlib\1.3.2\lib\Win64x\{Configuration}\{ZlibLibrary}` |
 
 
 ## Build architecture, variants and paths
@@ -204,7 +204,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `zip / opencv-40738fb16ceddb5fb3fea747585f7ce6abb0605b`
 
-**Package-path convention:** `{InstallRoot}/packages/opencv/5.0.0/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/opencv/5.0.0/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -228,8 +228,8 @@ These steps are owned by the XML-driven FSM, not by a separately invoked ad hoc 
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin\win64\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}`
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\win64\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin\Win64x\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\Win64x\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}`
 - `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\include -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include`
 - `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\etc\licenses -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses`
 - `{Workspace}\LICENSE -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE`

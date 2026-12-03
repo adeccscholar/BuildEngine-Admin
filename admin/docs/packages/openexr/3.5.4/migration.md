@@ -24,7 +24,7 @@ After the external Imath, OpenJPH, libdeflate and zstd dependency audit succeeds
 
 ## Installed CMake consumer location correction (21 November 2026)
 
-Native Release and Debug builds, installs, publication and documentation now pass. The independent consumer configures `OpenEXR_DIR` explicitly to the actual managed `lib/win64/Release/cmake/OpenEXR` installation and checks that `OpenEXRConfig.cmake` exists there before calling `find_package(OpenEXR CONFIG REQUIRED)`. The smoke continues to load external Imath, OpenJPH, libdeflate and zstd package targets, and retains the native header assertion and SMOKE protocol. The provided FSM summary does not include the full `find_package` diagnostic at smoke `CMakeLists.txt:16`, so this directory correction is targeted but still requires native verification.
+Native Release and Debug builds, installs, publication and documentation now pass. The independent consumer configures `OpenEXR_DIR` explicitly to the actual managed `lib/Win64x/Release/cmake/OpenEXR` installation and checks that `OpenEXRConfig.cmake` exists there before calling `find_package(OpenEXR CONFIG REQUIRED)`. The smoke continues to load external Imath, OpenJPH, libdeflate and zstd package targets, and retains the native header assertion and SMOKE protocol. The provided FSM summary does not include the full `find_package` diagnostic at smoke `CMakeLists.txt:16`, so this directory correction is targeted but still requires native verification.
 
 
 ## Smoke-only recovery (21 November 2026)

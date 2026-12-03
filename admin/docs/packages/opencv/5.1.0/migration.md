@@ -31,9 +31,9 @@ Direkt: `onetbb@2023.2.0`, `llvm-openmp@20.1.7`, `zlib@1.4`
 - `-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}`
 - `-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}`
 - `-DOPENCV_INCLUDE_INSTALL_PATH:STRING=include/opencv5`
-- `-DOPENCV_LIB_INSTALL_PATH:STRING=lib/win64/{Configuration}`
-- `-DOPENCV_BIN_INSTALL_PATH:STRING=bin/win64/{Configuration}`
-- `-DOPENCV_CONFIG_INSTALL_PATH:STRING=lib/win64/{Configuration}/cmake/opencv5`
+- `-DOPENCV_LIB_INSTALL_PATH:STRING=lib/Win64x/{Configuration}`
+- `-DOPENCV_BIN_INSTALL_PATH:STRING=bin/Win64x/{Configuration}`
+- `-DOPENCV_CONFIG_INSTALL_PATH:STRING=lib/Win64x/{Configuration}/cmake/opencv5`
 - `-DOPENCV_SKIP_CMAKE_ROOT_CONFIG:BOOL=ON`
 - `-DOPENCV_EXTRA_MODULES_PATH:PATH={Workspace}\opencv_contrib-b67a855188a3d683813731010f6d39ac614733a4\modules`
 - `-DBUILD_SHARED_LIBS:BOOL=ON`
@@ -58,11 +58,11 @@ Direkt: `onetbb@2023.2.0`, `llvm-openmp@20.1.7`, `zlib@1.4`
 - `-DWITH_DIRECTML:BOOL=OFF`
 - `-DWITH_TBB:BOOL=ON`
 - `-DWITH_OPENMP:BOOL=ON`
-- `-DTBB_DIR:PATH={DependencyRoot:onetbb}\lib\win64\{Configuration}\cmake\TBB`
+- `-DTBB_DIR:PATH={DependencyRoot:onetbb}\lib\Win64x\{Configuration}\cmake\TBB`
 - `-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:onetbb}`
 - `-DOpenMP_CXX_FLAGS:STRING=-fopenmp`
 - `-DOpenMP_CXX_LIB_NAMES:STRING=omp`
-- `-DOpenMP_omp_LIBRARY:FILEPATH={DependencyRoot:llvm-openmp}\lib\win64\{Configuration}\libomp.lib`
+- `-DOpenMP_omp_LIBRARY:FILEPATH={DependencyRoot:llvm-openmp}\lib\Win64x\{Configuration}\libomp.lib`
 - `-DBUILD_TBB:BOOL=OFF`
 - `-DWITH_FFMPEG:BOOL=OFF`
 - `-DWITH_GSTREAMER:BOOL=OFF`
@@ -87,7 +87,7 @@ Direkt: `onetbb@2023.2.0`, `llvm-openmp@20.1.7`, `zlib@1.4`
 - `-DBUILD_OPENJPEG:BOOL=ON`
 - `-DBUILD_ZLIB:BOOL=OFF`
 - `-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\win64\{Configuration}\{ZlibLibrary}`
+- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibLibrary}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
@@ -136,9 +136,9 @@ flowchart LR
 - `-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}`
 - `-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}`
 - `-DOPENCV_INCLUDE_INSTALL_PATH:STRING=include/opencv5`
-- `-DOPENCV_LIB_INSTALL_PATH:STRING=lib/win64/{Configuration}`
-- `-DOPENCV_BIN_INSTALL_PATH:STRING=bin/win64/{Configuration}`
-- `-DOPENCV_CONFIG_INSTALL_PATH:STRING=lib/win64/{Configuration}/cmake/opencv5`
+- `-DOPENCV_LIB_INSTALL_PATH:STRING=lib/Win64x/{Configuration}`
+- `-DOPENCV_BIN_INSTALL_PATH:STRING=bin/Win64x/{Configuration}`
+- `-DOPENCV_CONFIG_INSTALL_PATH:STRING=lib/Win64x/{Configuration}/cmake/opencv5`
 - `-DOPENCV_SKIP_CMAKE_ROOT_CONFIG:BOOL=ON`
 - `-DOPENCV_EXTRA_MODULES_PATH:PATH={Workspace}\opencv_contrib-b67a855188a3d683813731010f6d39ac614733a4\modules`
 - `-DBUILD_SHARED_LIBS:BOOL=ON`
@@ -163,11 +163,11 @@ flowchart LR
 - `-DWITH_DIRECTML:BOOL=OFF`
 - `-DWITH_TBB:BOOL=ON`
 - `-DWITH_OPENMP:BOOL=ON`
-- `-DTBB_DIR:PATH={DependencyRoot:onetbb}\lib\win64\{Configuration}\cmake\TBB`
+- `-DTBB_DIR:PATH={DependencyRoot:onetbb}\lib\Win64x\{Configuration}\cmake\TBB`
 - `-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:onetbb}`
 - `-DOpenMP_CXX_FLAGS:STRING=-fopenmp`
 - `-DOpenMP_CXX_LIB_NAMES:STRING=omp`
-- `-DOpenMP_omp_LIBRARY:FILEPATH={DependencyRoot:llvm-openmp}\lib\win64\{Configuration}\libomp.lib`
+- `-DOpenMP_omp_LIBRARY:FILEPATH={DependencyRoot:llvm-openmp}\lib\Win64x\{Configuration}\libomp.lib`
 - `-DBUILD_TBB:BOOL=OFF`
 - `-DWITH_FFMPEG:BOOL=OFF`
 - `-DWITH_GSTREAMER:BOOL=OFF`
@@ -192,7 +192,7 @@ flowchart LR
 - `-DBUILD_OPENJPEG:BOOL=ON`
 - `-DBUILD_ZLIB:BOOL=OFF`
 - `-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\win64\{Configuration}\{ZlibLibrary}`
+- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibLibrary}`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
 - `-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
@@ -224,36 +224,36 @@ flowchart LR
 
 **Explizit geforderte Installationsartefakte:**
 
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_core510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_core510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_imgproc510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_imgproc510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_geometry510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_geometry510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_flann510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_flann510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_features510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_features510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_video510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_video510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_photo510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_photo510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_stereo510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_stereo510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_ptcloud510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_ptcloud510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_calib510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_calib510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_ml510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_ml510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_dnn510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_dnn510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_objdetect510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_objdetect510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_imgcodecs510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_imgcodecs510{DebugPostfix}.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libopencv_videoio510{DebugPostfix}.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libopencv_videoio510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_core510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_core510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_imgproc510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_imgproc510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_geometry510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_geometry510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_flann510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_flann510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_features510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_features510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_video510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_video510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_photo510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_photo510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_stereo510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_stereo510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_ptcloud510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_ptcloud510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_calib510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_calib510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_ml510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_ml510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_dnn510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_dnn510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_objdetect510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_objdetect510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_imgcodecs510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_imgcodecs510{DebugPostfix}.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libopencv_videoio510{DebugPostfix}.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libopencv_videoio510{DebugPostfix}.lib`
 - 11 additional records in the XML contract.
 
 **Verbindliche Sources:** `admin/build-libraries.xml` for configuration and pins; FSM/build logs for actual execution. [Library catalog](/manual/libraries.md).

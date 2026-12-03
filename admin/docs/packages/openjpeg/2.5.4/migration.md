@@ -25,14 +25,14 @@ Direct: none
 - `-DBUILD_JPIP:BOOL=OFF`
 - `-DBUILD_VIEWER:BOOL=OFF`
 - `-DBUILD_JAVA:BOOL=OFF`
-- `-DOPENJPEG_INSTALL_PACKAGE_DIR:STRING=lib/win64/{Configuration}/cmake/openjpeg-2.5`
+- `-DOPENJPEG_INSTALL_PACKAGE_DIR:STRING=lib/Win64x/{Configuration}/cmake/openjpeg-2.5`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
-- `-DOpenJPEG_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\Release\cmake\openjpeg-2.5`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
+- `-DOpenJPEG_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\openjpeg-2.5`
 
 ---
 
@@ -82,8 +82,8 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 | Contract switch | Value |
 | --- | --- |
-| `OPENJPEG_INSTALL_PACKAGE_DIR` | `lib/win64/{Configuration}/cmake/openjpeg-2.5` |
-| `OpenJPEG_DIR` | `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\Release\cmake\openjpeg-2.5` |
+| `OPENJPEG_INSTALL_PACKAGE_DIR` | `lib/Win64x/{Configuration}/cmake/openjpeg-2.5` |
+| `OpenJPEG_DIR` | `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\openjpeg-2.5` |
 
 
 ## Build architecture, variants and paths
@@ -97,11 +97,11 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 - `-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}`
 - `-DCMAKE_INSTALL_INCLUDEDIR:STRING=include`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 **Versioned source locations:**
 
@@ -111,7 +111,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `libarchive / openjpeg-2.5.4`
 
-**Package-path convention:** `{InstallRoot}/packages/openjpeg/2.5.4/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/openjpeg/2.5.4/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 

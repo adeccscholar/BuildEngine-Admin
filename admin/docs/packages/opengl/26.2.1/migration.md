@@ -115,7 +115,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 - `libarchive / mako-1.4.1`
 - `libarchive / pyyaml-6.0.3`
 
-**Package-path convention:** `{InstallRoot}/packages/opengl/26.2.1/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/opengl/26.2.1/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -135,8 +135,8 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin\win64\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}`
-- `{BuildFileDir}\cmake\opengl\OpenGLConfig.cmake -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\cmake\OpenGL\OpenGLConfig.cmake`
+- `{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin\Win64x\{Configuration} -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}`
+- `{BuildFileDir}\cmake\opengl\OpenGLConfig.cmake -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\OpenGL\OpenGLConfig.cmake`
 - `{Workspace}\include\GL -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\GL`
 - `{Workspace}\include\KHR -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\KHR`
 - `{Workspace}\docs\license.rst -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE-MESA.rst`
