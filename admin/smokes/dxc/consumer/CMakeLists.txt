@@ -11,17 +11,17 @@ endif()
 # package. Reject any reinstated duplicate from an upstream install.
 foreach(_dxil_path IN ITEMS
    "${DXC_PACKAGE_ROOT}/bin/dxil.dll"
-   "${DXC_PACKAGE_ROOT}/bin/win64/Release/dxil.dll"
-   "${DXC_PACKAGE_ROOT}/bin/win64/Debug/dxil.dll")
+   "${DXC_PACKAGE_ROOT}/bin/Win64x/Release/dxil.dll"
+   "${DXC_PACKAGE_ROOT}/bin/Win64x/Debug/dxil.dll")
    if(EXISTS "${_dxil_path}")
       message(FATAL_ERROR "Duplicate DXIL runtime in DXC package: ${_dxil_path}")
    endif()
 endforeach()
-if(NOT EXISTS "${DXIL_VALIDATOR_PACKAGE_ROOT}/bin/win64/Release/dxil.dll")
+if(NOT EXISTS "${DXIL_VALIDATOR_PACKAGE_ROOT}/bin/Win64x/Release/dxil.dll")
    message(FATAL_ERROR "Official managed DXIL validator DLL not installed")
 endif()
 if(NOT EXISTS "${DXC_PACKAGE_ROOT}/bin/dxcompiler.dll" AND
-   NOT EXISTS "${DXC_PACKAGE_ROOT}/bin/win64/Release/dxcompiler.dll")
+   NOT EXISTS "${DXC_PACKAGE_ROOT}/bin/Win64x/Release/dxcompiler.dll")
    message(FATAL_ERROR "Native DXC compiler runtime is missing from the DXC package")
 endif()
 add_executable(dxc-consumer main.cpp)
