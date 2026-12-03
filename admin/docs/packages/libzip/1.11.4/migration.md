@@ -27,13 +27,13 @@ flowchart LR
 - `-DLIBZIP_DO_INSTALL:BOOL=ON`
 - `-DSHARED_LIB_VERSIONNING:BOOL=ON`
 - `-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\win64\{Configuration}\{ZlibImportLibrary}`
+- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibImportLibrary}`
 - `-DENABLE_BZIP2:BOOL=OFF`
 - `-DENABLE_LZMA:BOOL=ON`
 - `-DLIBLZMA_INCLUDE_DIR:PATH={DependencyRoot:xz}\include`
-- `-DLIBLZMA_LIBRARY:FILEPATH={DependencyRoot:xz}\lib\win64\{Configuration}\liblzma.lib`
+- `-DLIBLZMA_LIBRARY:FILEPATH={DependencyRoot:xz}\lib\Win64x\{Configuration}\liblzma.lib`
 - `-DENABLE_ZSTD:BOOL=ON`
-- `-Dzstd_DIR:PATH={DependencyRoot:zstd}\lib\win64\{Configuration}\cmake\zstd`
+- `-Dzstd_DIR:PATH={DependencyRoot:zstd}\lib\Win64x\{Configuration}\cmake\zstd`
 - `-DENABLE_WINDOWS_CRYPTO:BOOL=ON`
 - `-DENABLE_COMMONCRYPTO:BOOL=OFF`
 - `-DENABLE_OPENSSL:BOOL=OFF`
@@ -47,12 +47,12 @@ flowchart LR
 - `-DBUILD_DOC:BOOL=OFF`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 ---
 
@@ -118,10 +118,10 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 | Contract switch | Value |
 | --- | --- |
 | `ZLIB_INCLUDE_DIR` | `{InstallRoot}\packages\zlib\1.3.2\include` |
-| `ZLIB_LIBRARY` | `{InstallRoot}\packages\zlib\1.3.2\lib\win64\{Configuration}\{ZlibImportLibrary}` |
+| `ZLIB_LIBRARY` | `{InstallRoot}\packages\zlib\1.3.2\lib\Win64x\{Configuration}\{ZlibImportLibrary}` |
 | `LIBLZMA_INCLUDE_DIR` | `{DependencyRoot:xz}\include` |
-| `LIBLZMA_LIBRARY` | `{DependencyRoot:xz}\lib\win64\{Configuration}\liblzma.lib` |
-| `zstd_DIR` | `{InstallRoot}\packages\zstd\1.5.7\lib\win64\{Configuration}\cmake\zstd` |
+| `LIBLZMA_LIBRARY` | `{DependencyRoot:xz}\lib\Win64x\{Configuration}\liblzma.lib` |
+| `zstd_DIR` | `{InstallRoot}\packages\zstd\1.5.7\lib\Win64x\{Configuration}\cmake\zstd` |
 
 
 ## Build architecture, variants and paths
@@ -136,12 +136,12 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 - `-DCMAKE_INSTALL_INCLUDEDIR:STRING=include`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 **Versioned source locations:**
 
@@ -151,7 +151,7 @@ The entries below are actual flags in `build-libraries.xml`, not a generic upstr
 
 - `libarchive / libzip-{LibraryVersion}`
 
-**Package-path convention:** `{InstallRoot}/packages/libzip/1.11.4/`; variant-specific binaries/import libraries generally use `lib/win64/{Configuration}` and `bin/win64/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
+**Package-path convention:** `{InstallRoot}/packages/libzip/1.11.4/`; variant-specific binaries/import libraries generally use `lib/Win64x/{Configuration}` and `bin/Win64x/{Configuration}`, unless the actual per-library install contract specifies another layout. The XML is authoritative for each copied file; do not assume every package has all these directories.
 
 ## Difficulties, workarounds and unavoidable patches
 
@@ -179,9 +179,9 @@ These steps are owned by the XML-driven FSM, not by a separately invoked ad hoc 
 
 **Explicit copy/repair destinations from the contract:**
 
-- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\src\zipcmp.exe -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\zipcmp.exe`
-- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\src\zipmerge.exe -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\zipmerge.exe`
-- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\src\ziptool.exe -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\ziptool.exe`
+- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\src\zipcmp.exe -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\zipcmp.exe`
+- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\src\zipmerge.exe -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\zipmerge.exe`
+- `{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\src\ziptool.exe -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\ziptool.exe`
 - `{Workspace}\LICENSE -> {InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE`
 
 **Declared smoke tests:**

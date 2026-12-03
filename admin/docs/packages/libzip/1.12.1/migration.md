@@ -27,13 +27,13 @@ flowchart LR
 - `-DLIBZIP_DO_INSTALL:BOOL=ON`
 - `-DSHARED_LIB_VERSIONNING:BOOL=ON`
 - `-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\win64\{Configuration}\{ZlibImportLibrary}`
+- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibImportLibrary}`
 - `-DENABLE_BZIP2:BOOL=OFF`
 - `-DENABLE_LZMA:BOOL=ON`
 - `-DLIBLZMA_INCLUDE_DIR:PATH={DependencyRoot:xz}\include`
-- `-DLIBLZMA_LIBRARY:FILEPATH={DependencyRoot:xz}\lib\win64\{Configuration}\liblzma.lib`
+- `-DLIBLZMA_LIBRARY:FILEPATH={DependencyRoot:xz}\lib\Win64x\{Configuration}\liblzma.lib`
 - `-DENABLE_ZSTD:BOOL=ON`
-- `-Dzstd_DIR:PATH={DependencyRoot:zstd}\lib\win64\{Configuration}\cmake\zstd`
+- `-Dzstd_DIR:PATH={DependencyRoot:zstd}\lib\Win64x\{Configuration}\cmake\zstd`
 - `-DENABLE_WINDOWS_CRYPTO:BOOL=ON`
 - `-DENABLE_COMMONCRYPTO:BOOL=OFF`
 - `-DENABLE_OPENSSL:BOOL=OFF`
@@ -47,12 +47,12 @@ flowchart LR
 - `-DBUILD_DOC:BOOL=OFF`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 ---
 
@@ -99,13 +99,13 @@ flowchart LR
 - `-DLIBZIP_DO_INSTALL:BOOL=ON`
 - `-DSHARED_LIB_VERSIONNING:BOOL=ON`
 - `-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include`
-- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\win64\{Configuration}\{ZlibImportLibrary}`
+- `-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibImportLibrary}`
 - `-DENABLE_BZIP2:BOOL=OFF`
 - `-DENABLE_LZMA:BOOL=ON`
 - `-DLIBLZMA_INCLUDE_DIR:PATH={DependencyRoot:xz}\include`
-- `-DLIBLZMA_LIBRARY:FILEPATH={DependencyRoot:xz}\lib\win64\{Configuration}\liblzma.lib`
+- `-DLIBLZMA_LIBRARY:FILEPATH={DependencyRoot:xz}\lib\Win64x\{Configuration}\liblzma.lib`
 - `-DENABLE_ZSTD:BOOL=ON`
-- `-Dzstd_DIR:PATH={DependencyRoot:zstd}\lib\win64\{Configuration}\cmake\zstd`
+- `-Dzstd_DIR:PATH={DependencyRoot:zstd}\lib\Win64x\{Configuration}\cmake\zstd`
 - `-DENABLE_WINDOWS_CRYPTO:BOOL=ON`
 - `-DENABLE_COMMONCRYPTO:BOOL=OFF`
 - `-DENABLE_OPENSSL:BOOL=OFF`
@@ -119,12 +119,12 @@ flowchart LR
 - `-DBUILD_DOC:BOOL=OFF`
 - `-DCMAKE_BUILD_TYPE:STRING=Release`
 - `-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Release`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Release`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release`
 - `-DCMAKE_BUILD_TYPE:STRING=Debug`
 - `-DCMAKE_C_FLAGS_DEBUG:STRING=-O0`
-- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/win64/Debug`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/Debug`
+- `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
 
 **Build environment:**
 
@@ -143,18 +143,18 @@ flowchart LR
 
 **Explizit geforderte Installationsartefakte:**
 
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\libzip.dll`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\zipcmp.exe`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\zipmerge.exe`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\{Configuration}\ziptool.exe`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\libzip.lib`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\cmake\libzip\libzip-config.cmake`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\cmake\libzip\libzip-config-version.cmake`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\cmake\libzip\libzip-targets.cmake`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\cmake\libzip\libzip-targets-{CMakeExportConfiguration}.cmake`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\cmake\libzip\libzip-bin-targets.cmake`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\cmake\libzip\libzip-bin-targets-{CMakeExportConfiguration}.cmake`
-- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\win64\{Configuration}\pkgconfig\libzip.pc`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libzip.dll`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\zipcmp.exe`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\zipmerge.exe`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\ziptool.exe`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libzip.lib`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\libzip\libzip-config.cmake`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\libzip\libzip-config-version.cmake`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\libzip\libzip-targets.cmake`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\libzip\libzip-targets-{CMakeExportConfiguration}.cmake`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\libzip\libzip-bin-targets.cmake`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\libzip\libzip-bin-targets-{CMakeExportConfiguration}.cmake`
+- `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\libzip.pc`
 - `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\zip.h`
 - `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\zipconf.h`
 - `{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE`

@@ -21,8 +21,8 @@ Direct: none
 - `-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}`
 - `-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}`
 - `-DCMAKE_INSTALL_INCLUDEDIR:STRING=include`
-- `-DOPENMP_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}`
+- `-DOPENMP_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}`
 - `-DLIBOMP_LIB_TYPE:STRING=normal`
 - `-DLIBOMP_ARCH:STRING=x86_64`
 - `-DLIBOMP_COPY_EXPORTS:BOOL=OFF`
@@ -74,8 +74,8 @@ flowchart LR
 - `-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}`
 - `-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}`
 - `-DCMAKE_INSTALL_INCLUDEDIR:STRING=include`
-- `-DOPENMP_INSTALL_LIBDIR:STRING=lib/win64/{Configuration}`
-- `-DCMAKE_INSTALL_BINDIR:STRING=bin/win64/{Configuration}`
+- `-DOPENMP_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}`
+- `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}`
 - `-DLIBOMP_LIB_TYPE:STRING=normal`
 - `-DLIBOMP_ARCH:STRING=x86_64`
 - `-DLIBOMP_COPY_EXPORTS:BOOL=OFF`
@@ -99,12 +99,12 @@ flowchart LR
 - `CB_WINDOWS_RC={Tool:windows-rc}`
 - `CB_BCC64X={Tool:bcc64x}`
 - `CB_BDS={BDS}`
-- `PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\Release;{ENV:PATH}`
-- `OPENMP_PACKAGE_RUNTIME_DLL={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\Release\libomp.dll`
+- `PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release;{ENV:PATH}`
+- `OPENMP_PACKAGE_RUNTIME_DLL={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release\libomp.dll`
 - `CB_BCC64X={Tool:bcc64x}`
 - `CB_BDS={BDS}`
-- `PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\Debug;{ENV:PATH}`
-- `OPENMP_PACKAGE_RUNTIME_DLL={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\win64\Debug\libomp.dll`
+- `PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Debug;{ENV:PATH}`
+- `OPENMP_PACKAGE_RUNTIME_DLL={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Debug\libomp.dll`
 
 ### Sources
 

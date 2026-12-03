@@ -12,9 +12,9 @@ On 2026-10-28 both Debug and Release originally failed during compilation of `CM
 
 ## Install issue: missing `libmariadb.lib` (2026-10-28)
 
-The user-reported BuildEngine FSM confirms both DLL build variants PASS. The former install contract required `lib/win64/{Configuration}/libmariadb.lib` without ensuring that upstream CMake generates and installs that exact filename. This is a naming/staging contract error, not a reason to recompile the client DLL.
+The user-reported BuildEngine FSM confirms both DLL build variants PASS. The former install contract required `lib/Win64x/{Configuration}/libmariadb.lib` without ensuring that upstream CMake generates and installs that exact filename. This is a naming/staging contract error, not a reason to recompile the client DLL.
 
-The corrected **XML-only** install path first stages and verifies `bin/win64/{Configuration}/libmariadb.dll`, then invokes the already-proven BCC64X import generation workflow from libpq:
+The corrected **XML-only** install path first stages and verifies `bin/Win64x/{Configuration}/libmariadb.dll`, then invokes the already-proven BCC64X import generation workflow from libpq:
 
 ```text
 {Tool:tdump} -def <installed libmariadb.dll> <variant build directory>/libmariadb.def
