@@ -15,10 +15,10 @@ if(NOT CMAKE_BUILD_TYPE MATCHES "^(Debug|Release)$")
    message(FATAL_ERROR "Unsupported XMP configuration: ${CMAKE_BUILD_TYPE}")
 endif()
 find_library(theExpatLibrary NAMES libexpat libexpatd expat expatd
-   PATHS "${XMP_EXPAT_ROOT}/lib/win64/${CMAKE_BUILD_TYPE}"
+   PATHS "${XMP_EXPAT_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}"
    NO_DEFAULT_PATH REQUIRED)
 find_library(theZlibLibrary NAMES libz libzd z zlib
-   PATHS "${XMP_ZLIB_ROOT}/lib/win64/${CMAKE_BUILD_TYPE}"
+   PATHS "${XMP_ZLIB_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}"
    NO_DEFAULT_PATH REQUIRED)
 
 # Source groups follow the pinned Adobe XMPCore/XMPFiles CMake producers.

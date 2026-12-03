@@ -108,21 +108,21 @@ elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
 else()
    message(FATAL_ERROR "Unsupported DNG SDK build configuration: ${CMAKE_BUILD_TYPE}")
 endif()
-set(dng_jpeg "${DNG_JPEG_ROOT}/lib/win64/${CMAKE_BUILD_TYPE}/${_DNG_JPEG_LIBRARY_NAME}")
-set(dng_zlib "${DNG_ZLIB_ROOT}/lib/win64/${CMAKE_BUILD_TYPE}/${_DNG_ZLIB_LIBRARY_NAME}")
+set(dng_jpeg "${DNG_JPEG_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/${_DNG_JPEG_LIBRARY_NAME}")
+set(dng_zlib "${DNG_ZLIB_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/${_DNG_ZLIB_LIBRARY_NAME}")
 foreach(theLibrary IN ITEMS dng_jpeg dng_zlib)
    if(NOT EXISTS "${${theLibrary}}")
       message(FATAL_ERROR "Managed DNG dependency import library missing: ${${theLibrary}}")
    endif()
 endforeach()
 find_library(dng_xmp_core NAMES XMPCore
-   PATHS "${DNG_XMP_ROOT}/lib/win64/${CMAKE_BUILD_TYPE}" NO_DEFAULT_PATH REQUIRED)
+   PATHS "${DNG_XMP_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}" NO_DEFAULT_PATH REQUIRED)
 find_library(dng_xmp_files NAMES XMPFiles
-   PATHS "${DNG_XMP_ROOT}/lib/win64/${CMAKE_BUILD_TYPE}" NO_DEFAULT_PATH REQUIRED)
+   PATHS "${DNG_XMP_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}" NO_DEFAULT_PATH REQUIRED)
 find_library(dng_jxl NAMES jxl libjxl
-   PATHS "${DNG_JXL_ROOT}/lib/win64/${CMAKE_BUILD_TYPE}" NO_DEFAULT_PATH REQUIRED)
+   PATHS "${DNG_JXL_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}" NO_DEFAULT_PATH REQUIRED)
 find_library(dng_jxl_threads NAMES jxl_threads libjxl_threads
-   PATHS "${DNG_JXL_ROOT}/lib/win64/${CMAKE_BUILD_TYPE}" NO_DEFAULT_PATH REQUIRED)
+   PATHS "${DNG_JXL_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}" NO_DEFAULT_PATH REQUIRED)
 target_include_directories(dng_sdk
    PUBLIC
       "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/dng_sdk/source>"
