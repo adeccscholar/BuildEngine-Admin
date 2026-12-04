@@ -112,8 +112,8 @@ between compile dependencies and optional application pipelines.
 ## SQL delivery convention
 
 Every future PostgreSQL database change must be accompanied by exactly two
-named SQL deliverables: `admin/BuildEngine.sql` is the updated comprehensive
-greenfield definition and `admin/Update_1.sql` is the incremental update for
+named SQL deliverables: `admin/server-sql/BuildEngine.sql` is the updated comprehensive
+greenfield definition and `admin/server-sql/Update_1.sql` is the incremental update for
 an earlier installation. Subsequent increments use `Update_2.sql`,
 `Update_3.sql` etc. Both are mirrored in the Server's PostgreSQL directory.
 The obsolete lowercase `buildengine.sql` path is maintained as a byte-identical
