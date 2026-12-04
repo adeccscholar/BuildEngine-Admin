@@ -136,7 +136,22 @@ BEGIN
                      js_previous->'publishedVersions','[]'::jsonb))
                      AS old(value)
                   WHERE old.value->>'library'=cur.value->>'library'
-                     AND old.value->>'version'=cur.value->>'version');
+                     AND old.value->>'version'=cur.value->>'version')
+                  -- A newly edited StackBuilder project is not itself a
+                  -- BuildEngine publication. The library must have been
+                  -- referenced by the previous project observation, and
+                  -- the candidate must not have been previously selected.
+                  AND EXISTS(
+                     SELECT 1 FROM jsonb_array_elements(COALESCE(
+                        js_previous->'monitoredVersions',
+                        js_previous->'closure','[]'::jsonb)) AS old(value)
+                     WHERE old.value->>'library'=cur.value->>'library')
+                  AND NOT EXISTS(
+                     SELECT 1 FROM jsonb_array_elements(COALESCE(
+                        js_previous->'monitoredVersions',
+                        js_previous->'closure','[]'::jsonb)) AS old(value)
+                     WHERE old.value->>'library'=cur.value->>'library'
+                        AND old.value->>'version'=cur.value->>'version');
             END IF;
             IF NOT b_coordinates AND js_new_published='[]'::jsonb THEN
                CONTINUE; -- no actual version or dependency change
