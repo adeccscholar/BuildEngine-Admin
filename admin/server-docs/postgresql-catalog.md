@@ -47,6 +47,27 @@ The optional central server catalog uses PostgreSQL in the local database `Build
 
 **[not verified]** The database-backed HTTP pages and PostgreSQL CVE persistence are implemented in source, but the final server binary has not yet been compiled or exercised against the target Windows/BCC64X/PostgreSQL deployment. The writer catalog import has been exercised by the project operator.
 
+## Aggregated StackBuilder BuildEngine publications (4 December 2026)
+
+The deployed SQL mirror includes
+`admin/server-sql/Update_18.sql`, developed under
+`BuildEngine-Server/internal/postgresql/`. It introduces the
+`stack-versions-available` notification event for a single StackBuilder
+project when multiple versions of directly or transitively referenced
+libraries finish their BuildEngine Publish stage. Only active/non-superseded
+catalog versions with completed Publish evidence are considered.
+The previously selected or resolved versions remain unchanged.
+The report includes the project, library, previously used versions and
+new published alternatives. The first upgraded monitor scan is silent;
+later polls are idempotent and metadata-only changes do not create events.
+When the project selection also changed, one dependency-change event
+contains the new alternatives. Delivery still uses normal recipient digests.
+
+SQL deployment does not execute this migration automatically.
+After verifying Update 17 and stopping writers, apply Update 18 and
+run the rollback-only `Test-Update_18.sql`. Native BCC64X execution
+and live PostgreSQL integration are **[not verified]**.
+
 ## Normalized library metadata
 
 `library.library_id bigint` is the primary identity; `library.library_code` is the unique natural key. General library name, description, supplier, homepage, category, license signal and license notice are stored **once** in `library`, not duplicated into each version.
