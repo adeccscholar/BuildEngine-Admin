@@ -1,6 +1,17 @@
 # SQL migration verification and registry
 
-Run `admin/Check-Migrations.sql` as a read-only query on **each** database
+## Source and deployment directory
+
+The SQL scripts in `admin/server-sql/` are verbatim distribution copies
+of `BuildEngine-Server/internal/postgresql/*.sql`, which is the development
+and authoritative source. BuildEngine's recursive Admin synchronization
+distributes the directory to `<production-root>/admin/server-sql/` without
+executing any SQL. Update the Server repository first, run
+`internal/postgresql/Sync-AdminSqlMirror.ps1` from its checkout, then
+verify parity with `Verify-AdminSqlMirror.ps1` before publishing Admin.
+The independently managed `admin/security/*.sql` files are unaffected.
+
+Run `admin/server-sql/Check-Migrations.sql` as a read-only query on **each** database
 (development and production). Check independently; source-control history
 cannot establish the applied state of a database.
 
@@ -10,7 +21,7 @@ specific migration files executed. Update 12 similarly cannot be proven
 retroactively from source inspection. Do not mark historical versions as applied
 without trusted SQL deployment records.
 
-After manually checking prerequisites, run `admin/Update_13.sql`. It creates
+After manually checking prerequisites, run `admin/server-sql/Update_13.sql`. It creates
 `buildengine.schema_migration` and
 `buildengine.v_schema_migration_status`. Only Update 13 is recorded as
 executed by its own transaction. Earlier migrations are displayed as detected,
@@ -62,7 +73,7 @@ the base schema.
 
 ## Update 15: suppress metadata-only StackBuilder notifications
 
-Apply `admin/Update_15.sql` after the verified Update 13/14 migrations,
+Apply `admin/server-sql/Update_15.sql` after the verified Update 13/14 migrations,
 on **both development and production databases**. This changes the
 installed PostgreSQL function `observe_notification_scope`.
 Previously the complete monitored JSON was hashed and every change to it
@@ -82,7 +93,7 @@ order and unrelated fields. Only a genuine coordinate change creates
 A `stack-published` event is still generated only after an archive is
 successfully created. Update 15 does not modify the archive cache.
 
-Run `admin/Test-Update_15.sql` for read-only assertions: unchanged
+Run `admin/server-sql/Test-Update_15.sql` for read-only assertions: unchanged
 bzip2/libarchive coordinates with updated metadata create no version change,
 while a library upgrade or changed transitive closure is detected.
 
@@ -96,7 +107,7 @@ if clean-up is required; do not delete notification history blindly.
 
 ## Update 16: CVE discovery and crossing the critical boundary
 
-Run `admin/Update_16.sql` after `Update_15.sql` on development and
+Run `admin/server-sql/Update_16.sql` after `Update_15.sql` on development and
 production databases. The migration is atomic and inserts its own recorded
 schema-migration row. The schema status view now includes update 16.
 
