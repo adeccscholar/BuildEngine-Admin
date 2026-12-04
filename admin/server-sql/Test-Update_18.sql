@@ -17,6 +17,9 @@ DECLARE
    str_legacy_scope text;
    str_legacy_subject text;
    js_legacy jsonb;
+   str_added_scope text;
+   str_added_subject text;
+   js_added jsonb;
 BEGIN
    str_subject:='stack:'||str_scope;
    js_base:=jsonb_build_object(
@@ -144,7 +147,33 @@ BEGIN
       RAISE EXCEPTION 'Update_18: first subsequent new version was not observed';
    END IF;
 
-   RAISE NOTICE 'Update_18 regression: baseline, legacy baseline, aggregation, metadata, idempotency, coalescing PASS; all changes roll back';
+   -- Adding a new release/library to a saved StackBuilder definition
+   -- must NOT masquerade as a new BuildEngine publication.
+   str_added_scope:=str_scope||'-added.xml';
+   str_added_subject:='stack:'||str_added_scope;
+   js_added:=js_base||jsonb_build_object(
+      'monitoredVersions',js_base->'closure');
+   i_changed:=buildengine.observe_notification_scope(
+      'stackbuilder',str_added_scope,
+      jsonb_build_array(jsonb_build_object('subject',str_added_subject,
+         'severity','info','state',js_added)));
+   IF i_changed<>0 THEN
+      RAISE EXCEPTION 'Update_18: edit-only setup baseline unexpectedly emitted event';
+   END IF;
+   js_added:=jsonb_set(js_added,'{monitoredVersions}',
+      (js_added->'monitoredVersions')||
+         '[{"library":"libpng","version":"1.6.59"}]'::jsonb);
+   js_added:=jsonb_set(js_added,'{publishedVersions}',
+      '[{"library":"libpng","version":"1.6.60"}]'::jsonb);
+   i_changed:=buildengine.observe_notification_scope(
+      'stackbuilder',str_added_scope,
+      jsonb_build_array(jsonb_build_object('subject',str_added_subject,
+         'severity','info','state',js_added)));
+   IF i_changed<>0 THEN
+      RAISE EXCEPTION 'Update_18: added project library was treated as a BuildEngine publication';
+   END IF;
+
+   RAISE NOTICE 'Update_18 regression: baseline, legacy baseline, aggregation, metadata, idempotency, project edits, coalescing PASS; all changes roll back';
 END;
 $test$;
 
