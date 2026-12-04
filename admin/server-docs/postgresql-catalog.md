@@ -34,7 +34,7 @@ a full current BCC64X/build-server regression test.
 
 ## Scope
 
-The optional central server catalog uses PostgreSQL in the local database `BuildEngine` (default localhost:5432). All tables, value lists, foreign keys and views are defined in **one** file: [BuildEngine-Admin/admin/buildengine.sql](https://github.com/adeccscholar/BuildEngine-Admin/blob/main/admin/buildengine.sql). Superseded `001-buildengine.sql`, `002-security.sql` and `verify-baseline.sql` have been deleted.
+The optional central server catalog uses PostgreSQL in the local database `BuildEngine` (default localhost:5432). All tables, value lists, foreign keys and views are defined in **one** file: [BuildEngine-Admin/admin/server-sql/buildengine.sql](https://github.com/adeccscholar/BuildEngine-Admin/blob/main/admin/server-sql/buildengine.sql). Superseded `001-buildengine.sql`, `002-security.sql` and `verify-baseline.sql` have been deleted.
 
 **[not verified]** The database-backed HTTP pages and PostgreSQL CVE persistence are implemented in source, but the final server binary has not yet been compiled or exercised against the target Windows/BCC64X/PostgreSQL deployment. The writer catalog import has been exercised by the project operator.
 
@@ -273,7 +273,7 @@ test **[not verified]**. No project or XML configuration changes are required.
 
 ## Existing-schema migration (19 November 2026)
 
-The synchronized `admin/buildengine.sql` contains an explicitly delimited
+The synchronized `admin/server-sql/buildengine.sql` contains an explicitly delimited
 `EXISTING-SCHEMA-UPGRADE` section. On each enabled BuildEngine startup, the
 writer applies that idempotent, transaction-scoped section if schema
 `buildengine` already exists. The migration adds all eight columns introduced
@@ -344,4 +344,4 @@ package-specific evidence and last-seen timestamps.
 
 ## PostgreSQL Update_3 (25 November 2026)
 
-Existing installations must apply `admin/Update_3.sql` after `Update_2.sql` as the schema owner (`buildengine_user`). This refreshes five affected PostgreSQL views with explicitly qualified `ON` joins. Fresh databases use the latest `admin/BuildEngine.sql` instead. Both migration and baseline are mirrored into BuildEngine-Server. Merely synchronizing the SQL files does not execute the database upgrade. SQL reader aggregate column aliases and the HTML/JSON HTTP error handling are implemented in BuildEngine-Common, not in the schema migration. Native BCC64X/live PostgreSQL deployment: **[not verified]**.
+Existing installations must apply `admin/server-sql/Update_3.sql` after `Update_2.sql` as the schema owner (`buildengine_user`). This refreshes five affected PostgreSQL views with explicitly qualified `ON` joins. Fresh databases use the latest `admin/server-sql/BuildEngine.sql` instead. The Server repository under `internal/postgresql/` is the authoritative development source; the files under `admin/server-sql/` are identical deployment copies. Merely synchronizing the SQL files does not execute the database upgrade. SQL reader aggregate column aliases and the HTML/JSON HTTP error handling are implemented in BuildEngine-Common, not in the schema migration. Native BCC64X/live PostgreSQL deployment: **[not verified]**.
