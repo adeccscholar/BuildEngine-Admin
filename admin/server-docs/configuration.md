@@ -79,10 +79,9 @@ All of these optional settings are attributes of the existing
 | `databasePasswordEnv` | none | Environment-variable name used only for password mode; no XML password |
 | `databaseSslMode` | `prefer` | libpq SSL policy |
 | `databaseGssEncMode` | `disable` | libpq GSS encryption policy |
-| `databaseSchemaFile` | `admin/buildengine.sql` | Optional override of the synchronized admin SQL baseline; resolved relative to the configured production root |
+| `databaseSchemaFile` | `admin/server-sql/buildengine.sql` | Optional override of the synchronized Server SQL deployment mirror; resolved relative to the configured production root |
 
-The default SQL baseline is synchronized to `admin/buildengine.sql` with the
-BuildEngine-Admin payload. Override `databaseSchemaFile` only if necessary. The
+The default legacy compatibility SQL file is distributed at `admin/server-sql/buildengine.sql` from the Server development repository alongside the canonical greenfield `BuildEngine.sql` and numbered migrations. Override `databaseSchemaFile` only if necessary. The
 **database itself and both PostgreSQL login roles must already exist**;
 the writer creates the `buildengine` schema and schema objects from the
 baseline when missing, then imports the complete source XML. No bootstrap
