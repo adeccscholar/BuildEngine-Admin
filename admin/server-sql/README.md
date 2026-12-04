@@ -17,7 +17,7 @@ server checkout to refresh the distribution copy. Run
 `Verify-AdminSqlMirror.ps1` to require byte-for-byte SHA-256 parity.
 
 The mirror includes the current `BuildEngine.sql` greenfield baseline, the
-legacy lowercase `buildengine.sql` compatibility script, numbered
+legacy `BuildEngine-Legacy.sql` compatibility script, numbered
 `Update_1.sql` through `Update_17.sql`, migration/verification scripts,
 assessment seed SQL, and separate Win64x operational scripts.
 
@@ -26,7 +26,7 @@ synchronization nor the Server applies these SQL scripts to PostgreSQL
 automatically. Verify the target database's recorded migration state before
 running an update, stop affected writer/server processes for schema changes,
 and never apply a greenfield baseline to an existing database. The legacy
-lowercase script is not interchangeable with the uppercase greenfield script.
+compatibility script is not interchangeable with the uppercase greenfield script.
 The separate `Reset-Win64x-ArchiveCache-Notifications.sql` can delete
 notification history; never run it as part of routine sync or deployment.
 
