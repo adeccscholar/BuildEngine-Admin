@@ -121,3 +121,34 @@ entering and leaving critical before enabling automatic notifications.
 
 The base `BuildEngine.sql` contains the same notification observation
 and StackBuilder coordinate-comparison semantics for new databases.
+
+## Update 17: repair missing StackBuilder coordinate comparator (4 December 2026)
+
+The 2026-12-04 notification monitor failure reports a missing PostgreSQL
+function `buildengine.stack_coordinates_changed(jsonb,jsonb)`, called by
+`observe_notification_scope`. `Update_16.sql` expects this function from
+`Update_15.sql` but does not define it. The exact reason the target database
+lacks the function must be established through the read-only migration audit.
+
+`Update_17.sql` repairs this dependency without replacing the Update 16
+observation function or deleting notifications, subscriptions, digests,
+archive caches, and monitoring baselines. It verifies the Update 16
+`criticalTransition` implementation, installs the semantic comparator,
+checks metadata-only versus coordinate changes and records Update 17
+atomically. Run it with the server and database writers stopped, only
+once the Update 16 prerequisite is verified. Do **not** replay Update 15
+after Update 16: it would overwrite the newer CVE transition semantics.
+
+From the Server checkout:
+
+```bat
+psql -h localhost -p 5432 -d BuildEngine -U postgres -v ON_ERROR_STOP=1 -f internal/postgresql/Check-Migrations.sql
+psql -h localhost -p 5432 -d BuildEngine -U postgres -v ON_ERROR_STOP=1 -f internal/postgresql/Update_17.sql
+psql -h localhost -p 5432 -d BuildEngine -U postgres -v ON_ERROR_STOP=1 -f internal/postgresql/Test-Update_15.sql
+```
+
+Verify `buildengine.v_schema_migration_status` and that the monitor
+continues without errors. A successful DDL migration does not establish
+that SMTP, digest preparation, or delivery is operational: verify those
+stages independently. Repeat the checks against development and production
+databases, and do not infer migration execution from the Git history.
