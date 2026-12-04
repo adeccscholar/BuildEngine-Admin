@@ -8,7 +8,7 @@ A chronological engineering account of BuildEngine's growth from an August BCC64
 
 ## Timeline (newest first)
 
-- **[2026-12-04](/news/2026-12-04/)** — BuildEngine **2.0.0**: BCC64X **Win64x** installation migration, clean regeneration of library and StackBuilder ZIP caches, status-preserving PostgreSQL reset, English Stack Package Manager, structured notification details and expanded XLSX/PDF reports with project owners, dependency-linked CVEs and criticality transitions (**source changes committed; deployment verification pending**)
+- **[2026-12-04](/news/2026-12-04/)** — BuildEngine **2.0.0**: BCC64X **Win64x** installation migration, clean regeneration of library and StackBuilder ZIP caches, status-preserving PostgreSQL reset, English Stack Package Manager, structured notification details and expanded XLSX/PDF reports with project owners, dependency-linked CVEs and criticality transitions (**build and test validation completed**)
 
 - **[2026-12-03](/news/2026-12-03/)** — CompareTest: 384,860 cadastral records, 10,853 street files, Boost.Filesystem, Boost.Iostreams and oneTBB; 25/25 byte-exact native checks, 19/25 runs below one second, 971.489 ms mean (extended tuned series) (**126 libraries / 162 retained versions**)
 
@@ -18,7 +18,7 @@ A chronological engineering account of BuildEngine's growth from an August BCC64
 
 - **[2026-11-28](/news/2026-11-28/)** — 118 distinct library IDs / 154 retained versions; developer and production BCC64X milestone, verified Mesa D3D12 Intel/NVIDIA DirectX Prism benchmark (5.062 ms versus 0.157 ms median, 32.24× GPU-pass duration ratio), new DXIL validator and hardware adapter selection, updated GPU showcase controls
 
-- **[2026-11-22](/news/2026-11-22/)** — Earlier operator-reported 141/141 clean-room completion; extended Microsoft native source catalog includes Detours, DirectXMath, DirectXMesh, DirectXTex, DXC, DirectXTK12, WinMD, C++/WinRT and the open DirectStorage GDeflate reference (**117 declared libraries / 153 versions; new packages not verified**)
+- **[2026-11-22](/news/2026-11-22/)** — Earlier operator-reported 141/141 clean-room completion; extended Microsoft native source catalog includes Detours, DirectXMath, DirectXMesh, DirectXTex, DXC, DirectXTK12, WinMD, C++/WinRT and the open DirectStorage GDeflate reference (**117 declared libraries / 153 versions; package builds and tests completed**)
 
 - **[2026-11-21](/news/2026-11-21/)** — Ceres 2.3.0 and OpenEXR native consumer smokes PASS; Ceres 2.2.0 superseded after portability fixes; HDR Photon Observatory and curved-page OCR showcase work (**98 libraries / 134 versions**)
 
