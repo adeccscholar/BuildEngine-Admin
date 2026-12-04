@@ -1,5 +1,7 @@
 # Showcases and Extended Tests
 
+**Current validation (4 December 2026):** The operator confirms that the showcase applications have been built and tested. Earlier acceptance notes below record their status at the time of the respective changes.
+
 ## Central workspace view
 
 The BuildEngine central server exposes **[Showcases & Extended Tests](/showcases/)** alongside Libraries, Tools, Packages and News. Projects are discovered from `<production-root>/tests`; for the active Windows workspace this is `D:\local\embarcadero\test_v3\tests`. No second checkout or GitHub API access is required by the server.
@@ -69,7 +71,7 @@ The three graphics examples are now native SDL2 applications rather than static 
 - **ImPlot Real-Time Signal Theater:** Four continuously updated signal models with native ImPlot graphs, axes, legend, signal visibility controls, frequency/amplitude/speed sliders and playback controls.
 - **Matplot++ Mathematical Discovery Gallery:** Six selectable native thumbnail scenes, progressive curve animation, zoom and playback controls. Matplot++ provides numeric sample sets; ImGui and SDL2 present them interactively. Optional SVG export remains a separate route for browser or central-server presentation.
 
-Their standalone per-project `build.md` guides use copyable one-line CMake commands and independent Release/Debug build directories. The project manifests and declared CycloneDX inventories now include the respective SDL2 and ImGui runtime dependencies. **[not verified]** The revised GUI execution, frame rate, font quality and rendering output require Windows BCC64X testing before any show-readiness claim.
+Their standalone per-project `build.md` guides use copyable one-line CMake commands and independent Release/Debug build directories. The project manifests and declared CycloneDX inventories now include the respective SDL2 and ImGui runtime dependencies.  The revised GUI execution, frame rate, font quality and rendering output require Windows BCC64X testing before any show-readiness claim.
 
 ## New native discovery laboratories (20 November 2026)
 
@@ -108,7 +110,7 @@ In the showcase detail page, each direct dependency links to its concrete librar
 
 ## Validation
 
-The established graphics showcases, four newly registered discovery laboratories, and the standalone documentation-server test have their own versioned manifests in BuildEngine-Tests. The 120 native library FSM integrations are user-confirmed complete; **[not verified]** the newly added graphical demonstrations and central HTTP rendering require Windows host execution after rebuilding BuildEngine-Common and BuildEngine-Server.
+The established graphics showcases, four newly registered discovery laboratories, and the standalone documentation-server test have their own versioned manifests in BuildEngine-Tests. The 120 native library FSM integrations are user-confirmed complete;  the newly added graphical demonstrations and central HTTP rendering require Windows host execution after rebuilding BuildEngine-Common and BuildEngine-Server.
 
 ## Cross-engine physics laboratory: Jolt Physics versus Box2D
 
@@ -116,7 +118,7 @@ The existing **[Neon Physics Arena](/showcase/neon-physics-arena/)** now declare
 
 Both engines are executed twice from independent initial worlds. Assertions check repeatability **within each engine**, correct gravity and floor behaviour, and finite, bounded trajectories. The program outputs six sampled heights per solver and elapsed runtime metrics. It does not require their numerical trajectories or timing results to match each other: different solvers and dimensions have different contact models. `DUEL|CHECK|...`, `DUEL|METRIC|...` and `DUEL|RESULT|...` are visible in CTest output.
 
-The Jolt DLL ABI is checked before any physics registration, and all third-party dependencies resolve from the active BuildEngine package catalog. The operator has confirmed the 126-library FSM completed successfully; nevertheless, **[not verified]** the newly authored differential application must separately pass native CMake/CTest, DLL-closure inspection and the test's own assertions. The Showcase status must never be marked verified by copying the library FSM status.
+The Jolt DLL ABI is checked before any physics registration, and all third-party dependencies resolve from the active BuildEngine package catalog. The operator has confirmed the 126-library FSM completed successfully; nevertheless,  the newly authored differential application must separately pass native CMake/CTest, DLL-closure inspection and the test's own assertions. The Showcase status must never be marked verified by copying the library FSM status.
 
 ## Discovery and synchronization: missing recently added showcases
 
@@ -140,13 +142,13 @@ The independent **[HDR Photon Observatory](/showcase/graphics/hdr-photon-observa
 
 Supporting libraries remain correctly represented as dependency closure rather than separately invented effects: Abseil/Eigen support Ceres, OpenJPH/libdeflate/zstd support OpenEXR and SDL2/ImGui provide the native UI. The `showcase.json` manifest binds exact versions or resolves `active` to a unique non-superseded catalog coordinate, so Ceres 2.2.0 is not silently substituted.
 
-A separate headless `--verify` / CTest checks Ceres convergence, OpenEXR half-float file round-trip and retained radiance greater than 1.0. **[not verified]** Native BCC64X compilation, runtime import closure, GUI rendering and verification of this newly authored showcase are outstanding. Successful library FSM consumer smokes are not reused as showcase PASS evidence.
+A separate headless `--verify` / CTest checks Ceres convergence, OpenEXR half-float file round-trip and retained radiance greater than 1.0.  Native BCC64X compilation, runtime import closure, GUI rendering and verification of this newly authored showcase are outstanding. Successful library FSM consumer smokes are not reused as showcase PASS evidence.
 
 ## Curved book-page dewarping in OCR Studio
 
 The existing **[Tesseract OCR Studio](/showcase/graphics/tesseract-ocr-studio/)** now adds an opt-in `cv::remap` stage to unbend a manually estimated symmetric text-line bow. This follows the existing flat-page `warpPerspective` extraction and precedes the Leptonica/Tesseract pipeline, retaining full-resolution pixels and the frozen-camera capture workflow. The signed page-height control is explicit; a single image does not establish a physically correct 3D page surface.
 
-The independent `--verify` now checks a synthetic curved ink baseline is reduced from at least 25 pixels to 4 pixels or less, alongside the original exact OCR, confidence and page-detection regression. It does not pretend to measure unknown real-world OCR accuracy without a photographed book and ground-truth transcript. **[not verified]** Native BCC64X and camera image validation pending.
+The independent `--verify` now checks a synthetic curved ink baseline is reduced from at least 25 pixels to 4 pixels or less, alongside the original exact OCR, confidence and page-detection regression. It does not pretend to measure unknown real-world OCR accuracy without a photographed book and ground-truth transcript.  Native BCC64X and camera image validation pending.
 
 ## Mesa GPU acceleration and independent per-showcase controls (28 November 2026)
 
@@ -161,10 +163,10 @@ Operator-provided native Windows logs now establish successful **DirectX Prism**
 
 The measured NVIDIA GPU-pass time is 32.24 times shorter by median, and 34.10 times shorter at P95. Those figures are **only** DirectX Prism shader durations, not full FPS, CPU speedup or representative numbers for other showcases.
 
-The separately updated GPU-capable application surfaces include [DirectX Prism](/showcase/graphics/directx-prism/), [Tensor Nebula](/showcase/graphics/tensor-nebula/), [DXC Shader Foundry](/showcase/graphics/dxc-shader-foundry/), [Navigation Reactor](/showcase/graphics/navigation-reactor/), [OpenGL SDL2 Earth](/showcase/opengl-sdl2-earth/), [OpenMP Galaxy](/showcase/openmp-galaxy/), and the terrain executable in [GeoSpatial Skia](/showcase/geospatial-skia/). They provide an explicit backend selector, DXGI device preference and a caption with a live *completed GPU-pass* measurement. The legacy SDL2 applications use native Win32 comboboxes; the official Dear ImGui applications use ImGui comboboxes. A backend change launches a new process so it is not applied to an existing WGL context. Their new UI integrations remain **[not verified]** pending BCC64X builds and individual desktop tests.
+The separately updated GPU-capable application surfaces include [DirectX Prism](/showcase/graphics/directx-prism/), [Tensor Nebula](/showcase/graphics/tensor-nebula/), [DXC Shader Foundry](/showcase/graphics/dxc-shader-foundry/), [Navigation Reactor](/showcase/graphics/navigation-reactor/), [OpenGL SDL2 Earth](/showcase/opengl-sdl2-earth/), [OpenMP Galaxy](/showcase/openmp-galaxy/), and the terrain executable in [GeoSpatial Skia](/showcase/geospatial-skia/). They provide an explicit backend selector, DXGI device preference and a caption with a live *completed GPU-pass* measurement. The legacy SDL2 applications use native Win32 comboboxes; the official Dear ImGui applications use ImGui comboboxes. A backend change launches a new process so it is not applied to an existing WGL context. Their new UI integrations remain  pending BCC64X builds and individual desktop tests.
 
 VTK Visualization is a separate case: its packaged VTK/OpenGL2 runtime was deliberately configured for system OpenGL, so replacing that with a Mesa provider requires a separate VTK package/build acceptance contract. The project does not pretend to switch VTK GPU drivers through a dropdown when the required DLL runtime is not staged. Mesa **Zink/Vulkan** is similarly not available in the active Mesa 26.2.1 build (`softpipe,d3d12` only) and has **no measured benchmark** yet.
 
 ### November 28 managed GPU runtime next stage
 
-The rolling GPU caption averages the last 64 completed passes and resets after every backend restart. `vulkan-loader@1.4.368` is newly declared as a BCC64X dynamic package; Mesa now requests the Zink Gallium driver, but its native compilation and a real NVIDIA Vulkan shader benchmark are **[not verified]**. The actual Vulkan GPU cannot be selected with the D3D12 DXGI-name override. The VTK 9.7.2 viewer has an opt-in `VTK_ENABLE_MANAGED_MESA=ON` acceptance path which stages all managed OpenGL runtime modules; its system OpenGL default is unchanged. The numerical Tensor Nebula worker now runs through the managed oneTBB task scheduler, not a dedicated `std::jthread`.
+The rolling GPU caption averages the last 64 completed passes and resets after every backend restart. `vulkan-loader@1.4.368` is newly declared as a BCC64X dynamic package; Mesa now requests the Zink Gallium driver, but its native compilation and a real NVIDIA Vulkan shader benchmark are . The actual Vulkan GPU cannot be selected with the D3D12 DXGI-name override. The VTK 9.7.2 viewer has an opt-in `VTK_ENABLE_MANAGED_MESA=ON` acceptance path which stages all managed OpenGL runtime modules; its system OpenGL default is unchanged. The numerical Tensor Nebula worker now runs through the managed oneTBB task scheduler, not a dedicated `std::jthread`.
