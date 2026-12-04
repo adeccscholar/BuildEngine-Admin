@@ -11,7 +11,12 @@ SELECT
       to_regprocedure('buildengine.observe_notification_scope(text,text,jsonb)')),''))>0
       AS update_11_previous_closure_detected,
    to_regprocedure('buildengine.prepare_notification_digests(integer)') IS NOT NULL
-      AS digest_function_present;
+      AS digest_function_present,
+   to_regprocedure('buildengine.stack_coordinates_changed(jsonb,jsonb)') IS NOT NULL
+      AS stack_coordinate_comparator_present,
+   position('criticalTransition' IN COALESCE(pg_get_functiondef(
+      to_regprocedure('buildengine.observe_notification_scope(text,text,jsonb)')),''))>0
+      AS update_16_critical_transition_semantics_present;
 SELECT CASE WHEN to_regclass('buildengine.schema_migration') IS NULL
    THEN 'NO_REGISTRY: historical migration execution cannot be proven'
    ELSE 'REGISTRY_AVAILABLE: inspect buildengine.v_schema_migration_status'
