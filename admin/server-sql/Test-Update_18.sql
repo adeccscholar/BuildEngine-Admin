@@ -14,6 +14,9 @@ DECLARE
    js_second jsonb;
    i_changed bigint;
    i_count bigint;
+   str_legacy_scope text;
+   str_legacy_subject text;
+   js_legacy jsonb;
 BEGIN
    str_subject:='stack:'||str_scope;
    js_base:=jsonb_build_object(
@@ -108,7 +111,40 @@ BEGIN
       RAISE EXCEPTION 'Update_18: dependency change must retain new publication';
    END IF;
 
-   RAISE NOTICE 'Update_18 regression: baseline, aggregation, metadata, idempotency, coalescing PASS; all changes roll back';
+   -- Old Update_17 observations have no publishedVersions key. The first
+   -- Update_18 scan must quietly seed that comparison; only the next
+   -- publication may generate a newly-available event.
+   str_legacy_scope:=str_scope||'-legacy.xml';
+   str_legacy_subject:='stack:'||str_legacy_scope;
+   js_legacy:=js_base-'publishedVersions';
+   i_changed:=buildengine.observe_notification_scope(
+      'stackbuilder',str_legacy_scope,
+      jsonb_build_array(jsonb_build_object('subject',str_legacy_subject,
+         'severity','info','state',js_legacy)));
+   IF i_changed<>0 THEN
+      RAISE EXCEPTION 'Update_18: legacy initial baseline emitted event';
+   END IF;
+   js_legacy:=jsonb_set(js_legacy,'{publishedVersions}',
+      '[{"library":"zlib","version":"1.5"}]'::jsonb);
+   i_changed:=buildengine.observe_notification_scope(
+      'stackbuilder',str_legacy_scope,
+      jsonb_build_array(jsonb_build_object('subject',str_legacy_subject,
+         'severity','info','state',js_legacy)));
+   IF i_changed<>0 THEN
+      RAISE EXCEPTION 'Update_18: first post-migration scan replayed old versions';
+   END IF;
+   js_legacy:=jsonb_set(js_legacy,'{publishedVersions}',
+      (js_legacy->'publishedVersions')||
+         '[{"library":"zlib","version":"1.6"}]'::jsonb);
+   i_changed:=buildengine.observe_notification_scope(
+      'stackbuilder',str_legacy_scope,
+      jsonb_build_array(jsonb_build_object('subject',str_legacy_subject,
+         'severity','info','state',js_legacy)));
+   IF i_changed<>1 THEN
+      RAISE EXCEPTION 'Update_18: first subsequent new version was not observed';
+   END IF;
+
+   RAISE NOTICE 'Update_18 regression: baseline, legacy baseline, aggregation, metadata, idempotency, coalescing PASS; all changes roll back';
 END;
 $test$;
 
