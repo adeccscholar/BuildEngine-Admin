@@ -356,7 +356,7 @@ Important routes include:
 
 When BuildEngine has completed publication of new active library versions,
 a StackBuilder project referencing those libraries directly or through its
-dependency closure may receive **one aggregated notification** listing every
+dependency closure in any declared release may receive **one aggregated notification** listing every
 newly available version detected in that observation. The recorded details
 contain the currently used versions, newly published versions, and whether
 the library is selected directly or only transitively.
