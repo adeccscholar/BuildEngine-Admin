@@ -79,9 +79,9 @@ All of these optional settings are attributes of the existing
 | `databasePasswordEnv` | none | Environment-variable name used only for password mode; no XML password |
 | `databaseSslMode` | `prefer` | libpq SSL policy |
 | `databaseGssEncMode` | `disable` | libpq GSS encryption policy |
-| `databaseSchemaFile` | `admin/server-sql/buildengine.sql` | Optional override of the synchronized Server SQL deployment mirror; resolved relative to the configured production root |
+| `databaseSchemaFile` | `admin/server-sql/BuildEngine-Legacy.sql` | Optional override of the synchronized Server SQL deployment mirror; resolved relative to the configured production root |
 
-The default legacy compatibility SQL file is distributed at `admin/server-sql/buildengine.sql` from the Server development repository alongside the canonical greenfield `BuildEngine.sql` and numbered migrations. Override `databaseSchemaFile` only if necessary. BuildEngine-Common maps only the exact old relative paths `admin/buildengine.sql` and `admin/BuildEngine.sql` to their corresponding `admin/server-sql/` locations for backward compatibility; custom paths remain untouched. The
+The default legacy compatibility SQL file is distributed at `admin/server-sql/BuildEngine-Legacy.sql` from the Server development repository alongside the canonical greenfield `BuildEngine.sql` and numbered migrations. Override `databaseSchemaFile` only if necessary. BuildEngine-Common maps the exact old relative paths `admin/buildengine.sql` and `admin/BuildEngine.sql`, as well as `admin/server-sql/buildengine.sql`, to their corresponding `admin/server-sql/` locations for backward compatibility; custom paths remain untouched. The
 **database itself and both PostgreSQL login roles must already exist**;
 the writer creates the `buildengine` schema and schema objects from the
 baseline when missing, then imports the complete source XML. No bootstrap
