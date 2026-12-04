@@ -155,6 +155,7 @@
             <argument value="-RelativePath"/><argument value="mermaid.min.js"/>
             <argument value="-AdditionalSource"/><argument value="{ProductionRoot}\admin\programs\web\mermaid.esm.min.mjs"/>
             <argument value="-AdditionalRelativePath"/><argument value="dist\mermaid.esm.min.mjs"/>
+            <argument value="-LicenseSource"/><argument value="{ProductionRoot}\admin\programs\web\licenses\mermaid-11.17.2-LICENSE.txt"/>
          </extract>
       </managed>
    </tool>
@@ -171,6 +172,8 @@
             <argument value="-RelativePath"/><argument value="highlight.min.js"/>
             <argument value="-AdditionalSource"/><argument value="{ProductionRoot}\admin\programs\web\github.min.css"/>
             <argument value="-AdditionalRelativePath"/><argument value="styles\github.min.css"/>
+            <argument value="-LicenseSource"/><argument value="{ProductionRoot}\admin\programs\web\licenses\highlight-11.12.0-LICENSE.txt"/>
+            <argument value="-NoticeSource"/><argument value="{ProductionRoot}\admin\programs\web\licenses\highlight-11.12.0-NOTICE.txt"/>
          </extract>
       </managed>
    </tool>
@@ -185,6 +188,7 @@
             <argument value="{ProductionRoot}\admin\programs\web\install-web-asset.ps1"/>
             <argument value="-Archive"/><argument value="{Archive}"/><argument value="-ManagedRoot"/><argument value="{ManagedRoot}"/>
             <argument value="-RelativePath"/><argument value="es5\tex-svg.js"/>
+            <argument value="-LicenseSource"/><argument value="{ProductionRoot}\admin\programs\web\licenses\mathjax-3.2.2-LICENSE.txt"/>
          </extract>
       </managed>
    </tool>
