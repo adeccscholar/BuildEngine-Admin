@@ -1196,7 +1196,500 @@ CREATE TABLE IF NOT EXISTS buildengine.notification_monitor_observation (
    scope_kind text NOT NULL,
    scope_key text NOT NULL,
    subject_key text NOT NULL CHECK (length(subject_key) BETWEEN 1 AND 1024),
-   state_sha256 char(64) NOT NULL CHECK (state_sha256 ~ '^[0-9a-f]{64}),
+   state_sha256 char(64) NOT NULL CHECK (state_sha256 ~ '^[0-9a-f]{64}
+   semantic_state jsonb NOT NULL CHECK (jsonb_typeof(semantic_state)='object'),
+   first_seen_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+   last_seen_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+   last_changed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+   PRIMARY KEY(scope_kind,scope_key,subject_key),
+   FOREIGN KEY(scope_kind,scope_key)
+      REFERENCES buildengine.notification_monitor_scope(scope_kind,scope_key)
+);
+
+ALTER TABLE buildengine.notification_subscription
+   ADD COLUMN IF NOT EXISTS created_at timestamptz NOT NULL DEFAULT clock_timestamp();
+
+CREATE INDEX IF NOT EXISTS ix_notification_subscription_created
+   ON buildengine.notification_subscription(recipient_id,created_at)
+   WHERE enabled;
+
+-- One atomic observation batch is essential: a partial/unavailable security
+-- scan must never be treated as a collection of resolved CVEs.
+CREATE OR REPLACE FUNCTION buildengine.stack_coordinates_changed(
+   js_previous jsonb,js_current jsonb)
+RETURNS boolean
+LANGUAGE sql IMMUTABLE STRICT
+SET search_path=pg_catalog,buildengine
+AS $compare$
+   SELECT EXISTS(
+      (SELECT 'selected' AS kind,
+         x.value->>'library' AS library,x.value->>'version' AS version
+       FROM jsonb_array_elements(COALESCE(js_previous->'selectedVersions','[]'::jsonb)) AS x
+       UNION
+       SELECT 'closure',x.value->>'library',x.value->>'version'
+       FROM jsonb_array_elements(COALESCE(js_previous->'closure','[]'::jsonb)) AS x)
+      EXCEPT
+      (SELECT 'selected',x.value->>'library',x.value->>'version'
+       FROM jsonb_array_elements(COALESCE(js_current->'selectedVersions','[]'::jsonb)) AS x
+       UNION
+       SELECT 'closure',x.value->>'library',x.value->>'version'
+       FROM jsonb_array_elements(COALESCE(js_current->'closure','[]'::jsonb)) AS x)
+   ) OR EXISTS(
+      (SELECT 'selected' AS kind,
+         x.value->>'library' AS library,x.value->>'version' AS version
+       FROM jsonb_array_elements(COALESCE(js_current->'selectedVersions','[]'::jsonb)) AS x
+       UNION
+       SELECT 'closure',x.value->>'library',x.value->>'version'
+       FROM jsonb_array_elements(COALESCE(js_current->'closure','[]'::jsonb)) AS x)
+      EXCEPT
+      (SELECT 'selected',x.value->>'library',x.value->>'version'
+       FROM jsonb_array_elements(COALESCE(js_previous->'selectedVersions','[]'::jsonb)) AS x
+       UNION
+       SELECT 'closure',x.value->>'library',x.value->>'version'
+       FROM jsonb_array_elements(COALESCE(js_previous->'closure','[]'::jsonb)) AS x)
+   );
+$compare$;
+
+
+CREATE OR REPLACE FUNCTION buildengine.observe_notification_scope(
+   str_kind text,str_key text,js_items jsonb)
+RETURNS bigint
+LANGUAGE plpgsql SECURITY INVOKER
+SET search_path=pg_catalog,buildengine
+AS $observe$
+DECLARE
+   b_baseline boolean;
+   the_item jsonb;
+   str_subject text;
+   str_hash char(64);
+   str_severity text;
+   str_event_kind text;
+   str_previous char(64);
+   js_previous jsonb;
+   js_new_published jsonb:='[]'::jsonb;
+   b_coordinates boolean:=false;
+   str_event_hash char(64);
+   i_event bigint;
+   i_changes bigint:=0;
+BEGIN
+   IF str_kind NOT IN ('catalog-active','stackbuilder')
+      OR (str_kind='catalog-active' AND str_key<>'all')
+      OR length(str_key) NOT BETWEEN 1 AND 512
+      OR jsonb_typeof(js_items)<>'array'
+      OR jsonb_array_length(js_items)>20000 THEN
+      RAISE EXCEPTION 'Invalid notification monitoring batch';
+   END IF;
+
+   -- Advisory lock serializes independent server processes monitoring
+   -- the same database/scope (including simultaneous service instances).
+   PERFORM pg_advisory_xact_lock(
+      hashtextextended('buildengine-monitor:'||str_kind||':'||str_key,0));
+   SELECT NOT EXISTS(
+      SELECT 1 FROM buildengine.notification_monitor_scope
+       WHERE scope_kind=str_kind AND scope_key=str_key)
+      INTO b_baseline;
+   INSERT INTO buildengine.notification_monitor_scope(scope_kind,scope_key)
+      VALUES(str_kind,str_key)
+      ON CONFLICT(scope_kind,scope_key) DO NOTHING;
+
+   FOR the_item IN SELECT value FROM jsonb_array_elements(js_items) LOOP
+      str_subject:=the_item->>'subject';
+      str_severity:=COALESCE(the_item->>'severity','info');
+      IF length(str_subject) NOT BETWEEN 1 AND 1024
+         OR str_severity NOT IN ('info','low','medium','high','critical')
+         OR jsonb_typeof(the_item->'state')<>'object' THEN
+         RAISE EXCEPTION 'Invalid notification observation';
+      END IF;
+      str_hash:=encode(sha256(convert_to((the_item->'state')::text,'UTF8')),'hex');
+      b_coordinates:=false;
+      js_new_published:='[]'::jsonb;
+      SELECT state_sha256,semantic_state INTO str_previous,js_previous
+      FROM buildengine.notification_monitor_observation
+      WHERE scope_kind=str_kind AND scope_key=str_key AND subject_key=str_subject;
+
+      INSERT INTO buildengine.notification_monitor_observation
+         (scope_kind,scope_key,subject_key,state_sha256,semantic_state)
+      VALUES(str_kind,str_key,str_subject,str_hash,the_item->'state')
+      ON CONFLICT(scope_kind,scope_key,subject_key) DO UPDATE SET
+         last_seen_at=clock_timestamp(),
+         last_changed_at=CASE WHEN
+            buildengine.notification_monitor_observation.state_sha256
+            IS DISTINCT FROM EXCLUDED.state_sha256
+            THEN clock_timestamp()
+            ELSE buildengine.notification_monitor_observation.last_changed_at END,
+         state_sha256=EXCLUDED.state_sha256,
+         semantic_state=EXCLUDED.semantic_state;
+
+      -- The first complete observation is silent. New CVEs are announced,
+      -- while an existing CVE emits an event only when its criticality changes.
+      IF b_baseline OR str_previous IS NOT DISTINCT FROM str_hash THEN
+         CONTINUE;
+      END IF;
+      IF str_subject NOT LIKE 'stack:%' AND str_previous IS NOT NULL AND
+         (COALESCE(js_previous->>'severity','info')='critical') =
+         (str_severity='critical') THEN
+         CONTINUE;
+      END IF;
+      -- A BuildEngine publication may make new versions available without
+      -- changing the saved StackBuilder selection or its resolved closure.
+      -- One StackBuilder batch produces at most ONE aggregated event. Older
+      -- snapshots without publishedVersions initialize silently (no retroactive
+      -- replay when Update_18 is first installed).
+      IF str_subject LIKE 'stack:%' THEN
+         IF js_previous IS NULL THEN
+            b_coordinates:=true; -- preserve an existing new-stack event
+         ELSE
+            b_coordinates:=buildengine.stack_coordinates_changed(
+               js_previous,the_item->'state');
+            IF js_previous ? 'publishedVersions' THEN
+               SELECT COALESCE(jsonb_agg(jsonb_build_object(
+                     'library',cur.value->>'library',
+                     'version',cur.value->>'version')
+                     ORDER BY cur.value->>'library',cur.value->>'version'),
+                  '[]'::jsonb)
+                 INTO js_new_published
+               FROM jsonb_array_elements(COALESCE(
+                  the_item->'state'->'publishedVersions','[]'::jsonb))
+                  AS cur(value)
+               WHERE NOT EXISTS(
+                  SELECT 1 FROM jsonb_array_elements(COALESCE(
+                     js_previous->'publishedVersions','[]'::jsonb))
+                     AS old(value)
+                  WHERE old.value->>'library'=cur.value->>'library'
+                     AND old.value->>'version'=cur.value->>'version');
+            END IF;
+            IF NOT b_coordinates AND js_new_published='[]'::jsonb THEN
+               CONTINUE; -- no actual version or dependency change
+            END IF;
+         END IF;
+      END IF;
+      str_event_kind:=CASE
+         WHEN str_subject LIKE 'stack:%' AND b_coordinates
+            THEN 'dependency-change'
+         WHEN str_subject LIKE 'stack:%' THEN 'stack-versions-available'
+         WHEN str_previous IS NULL THEN 'cve-new'
+         ELSE 'cve-reclassified' END;
+      -- Hash a version-availability event by the stable version delta, not
+      -- the full snapshot with archive/status/check timestamps.
+      str_event_hash:=CASE WHEN str_event_kind='stack-versions-available'
+         THEN encode(sha256(convert_to(jsonb_build_object(
+            'stack',str_subject,'newPublishedVersions',js_new_published
+            )::text,'UTF8')),'hex')
+         ELSE str_hash END;
+      INSERT INTO buildengine.notification_event(
+         event_kind,subject_key,state_sha256,severity,payload)
+      VALUES(str_event_kind,str_subject,str_event_hash,str_severity,
+         CASE WHEN str_subject LIKE 'stack:%' AND js_previous IS NOT NULL
+            THEN (the_item->'state') || jsonb_build_object(
+               'previousSelectedVersions',
+                  COALESCE(js_previous->'selectedVersions','[]'::jsonb),
+               'previousClosure',
+                  COALESCE(js_previous->'closure','[]'::jsonb),
+               'previousAvailableVersions',
+                  COALESCE(js_previous->'availableVersions','[]'::jsonb),
+               'previousPublishedVersions',
+                  COALESCE(js_previous->'publishedVersions','[]'::jsonb),
+               'newPublishedVersions',js_new_published)
+            WHEN str_subject NOT LIKE 'stack:%' AND
+                 js_previous IS NOT NULL THEN
+               (the_item->'state') || jsonb_build_object(
+                  'previousSeverity',COALESCE(js_previous->>'severity','info'),
+                  'previousState',js_previous,
+                  'criticalTransition',CASE
+                     WHEN str_severity='critical' THEN 'entered-critical'
+                     ELSE 'left-critical' END)
+            ELSE the_item->'state' END)
+      ON CONFLICT(event_kind,subject_key,state_sha256) DO UPDATE
+         SET detected_at=buildengine.notification_event.detected_at
+      RETURNING event_id INTO i_event;
+      INSERT INTO buildengine.notification_event_scope(event_id,scope_kind,scope_key)
+         VALUES(i_event,str_kind,str_key)
+         ON CONFLICT DO NOTHING;
+      i_changes:=i_changes+1;
+   END LOOP;
+   UPDATE buildengine.notification_monitor_scope
+      SET last_checked_at=clock_timestamp()
+      WHERE scope_kind=str_kind AND scope_key=str_key;
+   RETURN i_changes;
+END;
+$observe$;
+
+-- Recipients never cause source event replay. Enrollment time is a hard lower
+-- bound, even for the global owner, and one recipient/event is unique.
+CREATE OR REPLACE FUNCTION buildengine.collect_notification_recipients()
+RETURNS bigint
+LANGUAGE sql SECURITY INVOKER
+SET search_path=pg_catalog,buildengine
+AS $collect$
+   WITH inserted AS (
+      INSERT INTO buildengine.notification_recipient_event(recipient_id,event_id)
+      SELECT DISTINCT s.recipient_id,e.event_id
+      FROM buildengine.notification_event AS e
+      JOIN buildengine.notification_event_scope AS x ON x.event_id=e.event_id
+      JOIN buildengine.notification_subscription AS s
+         ON s.scope_kind=x.scope_kind AND s.scope_key=x.scope_key
+      JOIN buildengine.notification_recipient AS r
+         ON r.recipient_id=s.recipient_id
+      WHERE s.enabled AND r.enabled
+         AND e.detected_at>=s.created_at
+      ON CONFLICT(recipient_id,event_id) DO NOTHING
+      RETURNING 1
+   ) SELECT count(*)::bigint FROM inserted;
+$collect$;
+
+REVOKE ALL ON buildengine.notification_monitor_scope,
+   buildengine.notification_monitor_observation FROM PUBLIC;
+GRANT SELECT ON buildengine.notification_monitor_scope,
+   buildengine.notification_monitor_observation TO buildengine_reader;
+REVOKE ALL ON FUNCTION buildengine.observe_notification_scope(text,text,jsonb),
+   buildengine.collect_notification_recipients() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION buildengine.observe_notification_scope(text,text,jsonb),
+   buildengine.collect_notification_recipients() TO buildengine_user;
+
+
+-- Update_10 notification aggregation and delivery functions.
+
+-- Sync a complete recipient set for one source scope. Removed or disabled
+-- contacts stop receiving future digests. Reactivation starts at CURRENT time;
+-- new contacts never inherit old events from an existing scope.
+CREATE OR REPLACE FUNCTION buildengine.sync_notification_subscriptions(
+   str_kind text,str_key text,js_emails jsonb)
+RETURNS bigint
+LANGUAGE plpgsql SECURITY INVOKER
+SET search_path=pg_catalog,buildengine
+AS $sync$
+DECLARE
+   str_address text;
+   i_recipient bigint;
+   i_count bigint:=0;
+BEGIN
+   IF str_kind NOT IN ('catalog-active','stackbuilder')
+      OR (str_kind='catalog-active' AND str_key<>'all')
+      OR length(str_key) NOT BETWEEN 1 AND 512
+      OR jsonb_typeof(js_emails)<>'array'
+      OR jsonb_array_length(js_emails)>200 THEN
+      RAISE EXCEPTION 'Invalid notification subscription scope';
+   END IF;
+   PERFORM pg_advisory_xact_lock(
+      hashtextextended('buildengine-subscription:'||str_kind||':'||str_key,0));
+   FOR str_address IN SELECT DISTINCT lower(btrim(value))
+      FROM jsonb_array_elements_text(js_emails) LOOP
+      IF length(str_address) NOT BETWEEN 3 AND 254
+         OR str_address !~ '^[^[:space:]@]+@[^[:space:]@]+ THEN
+         RAISE EXCEPTION 'Invalid notification recipient address';
+      END IF;
+      INSERT INTO buildengine.notification_recipient(email_address)
+      VALUES(str_address) ON CONFLICT DO NOTHING;
+      SELECT recipient_id INTO i_recipient
+         FROM buildengine.notification_recipient
+         WHERE lower(email_address)=str_address;
+      INSERT INTO buildengine.notification_subscription(
+         recipient_id,scope_kind,scope_key)
+      VALUES(i_recipient,str_kind,str_key)
+      ON CONFLICT(recipient_id,scope_kind,scope_key) DO UPDATE
+         SET enabled=true,
+             created_at=CASE WHEN NOT buildengine.notification_subscription.enabled
+                THEN clock_timestamp()
+                ELSE buildengine.notification_subscription.created_at END;
+      i_count:=i_count+1;
+   END LOOP;
+   UPDATE buildengine.notification_subscription AS s
+      SET enabled=false
+      WHERE s.scope_kind=str_kind AND s.scope_key=str_key AND s.enabled
+        AND NOT EXISTS (
+           SELECT 1 FROM buildengine.notification_recipient AS r
+           WHERE r.recipient_id=s.recipient_id
+              AND lower(r.email_address) IN (
+                 SELECT lower(btrim(value))
+                 FROM jsonb_array_elements_text(js_emails)));
+   RETURN i_count;
+END;
+$sync$;
+
+-- Prepare at most one aggregated report per recipient per 24 hours.
+-- Only event IDs already mapped after subscription activation are included.
+-- Digest assembly, pending selection and recipient-event claims are atomic.
+CREATE OR REPLACE FUNCTION buildengine.prepare_notification_digests(
+   i_aggregation_minutes integer DEFAULT 60)
+RETURNS bigint
+LANGUAGE plpgsql SECURITY INVOKER
+SET search_path=pg_catalog,buildengine
+AS $prepare$
+DECLARE
+   the_recipient record;
+   arr_events bigint[];
+   the_snapshot jsonb;
+   i_digest bigint;
+   the_oldest timestamptz;
+   i_prepared bigint:=0;
+BEGIN
+   IF i_aggregation_minutes NOT BETWEEN 5 AND 1440 THEN
+      RAISE EXCEPTION 'aggregation minutes must be 5..1440';
+   END IF;
+   FOR the_recipient IN
+      SELECT r.recipient_id,r.email_address
+      FROM buildengine.notification_recipient AS r WHERE r.enabled
+      ORDER BY r.recipient_id
+   LOOP
+      PERFORM pg_advisory_xact_lock(
+         hashtextextended('buildengine-digest:'||the_recipient.recipient_id::text,0));
+      IF EXISTS(SELECT 1 FROM buildengine.notification_digest AS d
+         WHERE d.recipient_id=the_recipient.recipient_id
+         AND d.created_at>clock_timestamp()-interval '24 hours'
+         AND d.state IN ('prepared','sending','accepted','failed','uncertain')) THEN
+         CONTINUE;
+      END IF;
+      SELECT array_agg(re.event_id ORDER BY re.event_id),
+             min(re.first_relevant_at)
+         INTO arr_events,the_oldest
+         FROM buildengine.notification_recipient_event AS re
+         WHERE re.recipient_id=the_recipient.recipient_id
+           AND re.digest_id IS NULL;
+      IF arr_events IS NULL OR
+         the_oldest>clock_timestamp()-make_interval(mins=>i_aggregation_minutes)
+         THEN CONTINUE;
+      END IF;
+      SELECT jsonb_agg(jsonb_build_object(
+         'kind',e.event_kind,'subject',e.subject_key,
+         'severity',e.severity,'state',e.payload,
+         'scopes',COALESCE((SELECT jsonb_agg(
+            jsonb_build_object('kind',s.scope_kind,'key',s.scope_key)
+            ORDER BY s.scope_kind,s.scope_key)
+            FROM buildengine.notification_event_scope AS s
+            WHERE s.event_id=e.event_id
+              AND EXISTS(SELECT 1 FROM buildengine.notification_subscription AS sub
+                WHERE sub.recipient_id=the_recipient.recipient_id
+                  AND sub.scope_kind=s.scope_kind
+                  AND sub.scope_key=s.scope_key AND sub.enabled
+                  AND sub.created_at<=e.detected_at)),'[]'::jsonb)
+         ) ORDER BY e.event_id)
+      INTO the_snapshot
+      FROM buildengine.notification_event AS e
+      WHERE e.event_id=ANY(arr_events);
+      INSERT INTO buildengine.notification_digest(
+         recipient_id,digest_key,period_start,period_end,snapshot)
+      VALUES(the_recipient.recipient_id,
+         encode(sha256(convert_to(
+            the_recipient.recipient_id::text||':'||
+            array_to_string(arr_events,','),'UTF8')),'hex'),
+         the_oldest,clock_timestamp(),
+         jsonb_build_object('events',the_snapshot))
+      ON CONFLICT(digest_key) DO NOTHING
+      RETURNING digest_id INTO i_digest;
+      IF i_digest IS NOT NULL THEN
+         UPDATE buildengine.notification_recipient_event AS re
+            SET digest_id=i_digest
+            WHERE re.recipient_id=the_recipient.recipient_id
+              AND re.event_id=ANY(arr_events) AND re.digest_id IS NULL;
+         i_prepared:=i_prepared+1;
+      END IF;
+   END LOOP;
+   RETURN i_prepared;
+END;
+$prepare$;
+
+-- Crash recovery: if the previous SMTP transaction stopped without final
+-- confirmation, it is UNKNOWN whether the relay accepted it.
+-- Do not automatically retry those digests.
+CREATE OR REPLACE FUNCTION buildengine.reconcile_notification_transfers()
+RETURNS bigint
+LANGUAGE plpgsql SECURITY INVOKER
+SET search_path=pg_catalog,buildengine
+AS $recover$
+DECLARE
+   i_changed bigint;
+BEGIN
+   WITH marked AS (
+      UPDATE buildengine.notification_digest
+      SET state='uncertain',updated_at=clock_timestamp()
+      WHERE state='sending' AND
+         sending_at<clock_timestamp()-interval '3 minutes'
+      RETURNING digest_id
+   ), attempts AS (
+      UPDATE buildengine.notification_delivery_attempt AS a
+      SET state='uncertain',finished_at=clock_timestamp(),
+         diagnostic_code='unknown-after-restart'
+      WHERE a.state='sending' AND a.digest_id IN
+         (SELECT digest_id FROM marked)
+      RETURNING 1
+   ) SELECT count(*)::bigint INTO i_changed FROM marked;
+   RETURN i_changed;
+END;
+$recover$;
+
+-- Atomic assignment of one digest to exactly one SMTP worker.
+CREATE OR REPLACE FUNCTION buildengine.claim_notification_digest()
+RETURNS TABLE(digest_id bigint,email_address text,snapshot_text text)
+LANGUAGE plpgsql SECURITY INVOKER
+SET search_path=pg_catalog,buildengine
+AS $claim$
+DECLARE
+   i_claim bigint;
+BEGIN
+   SELECT d.digest_id INTO i_claim
+   FROM buildengine.notification_digest AS d
+   WHERE d.state='prepared'
+   ORDER BY d.created_at,d.digest_id
+   LIMIT 1 FOR UPDATE OF d SKIP LOCKED;
+   IF i_claim IS NULL THEN RETURN; END IF;
+   UPDATE buildengine.notification_digest AS d
+      SET state='sending',sending_at=clock_timestamp(),
+          updated_at=clock_timestamp()
+      WHERE d.digest_id=i_claim;
+   INSERT INTO buildengine.notification_delivery_attempt(
+      digest_id,attempt_no,state)
+   VALUES(i_claim,1,'sending');
+   RETURN QUERY SELECT d.digest_id,r.email_address,d.snapshot::text
+      FROM buildengine.notification_digest AS d
+      JOIN buildengine.notification_recipient AS r
+      ON r.recipient_id=d.recipient_id
+      WHERE d.digest_id=i_claim;
+END;
+$claim$;
+
+CREATE OR REPLACE FUNCTION buildengine.finish_notification_digest(
+   i_digest bigint,str_result text,str_diagnostic text DEFAULT NULL)
+RETURNS boolean
+LANGUAGE plpgsql SECURITY INVOKER
+SET search_path=pg_catalog,buildengine
+AS $finish$
+DECLARE
+   b_updated boolean;
+BEGIN
+   IF str_result NOT IN ('accepted','failed','uncertain') THEN
+      RAISE EXCEPTION 'Invalid SMTP completion state';
+   END IF;
+   UPDATE buildengine.notification_digest
+      SET state=str_result,accepted_at=CASE WHEN str_result='accepted'
+         THEN clock_timestamp() ELSE NULL END,
+         updated_at=clock_timestamp()
+      WHERE digest_id=i_digest AND state='sending';
+   b_updated:=FOUND;
+   IF NOT b_updated THEN RETURN false; END IF;
+   UPDATE buildengine.notification_delivery_attempt
+      SET state=str_result,finished_at=clock_timestamp(),
+          diagnostic_code=left(str_diagnostic,120)
+      WHERE digest_id=i_digest AND state='sending';
+   RETURN true;
+END;
+$finish$;
+
+REVOKE ALL ON FUNCTION
+   buildengine.sync_notification_subscriptions(text,text,jsonb),
+   buildengine.prepare_notification_digests(integer),
+   buildengine.reconcile_notification_transfers(),
+   buildengine.claim_notification_digest(),
+   buildengine.finish_notification_digest(bigint,text,text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION
+   buildengine.sync_notification_subscriptions(text,text,jsonb),
+   buildengine.prepare_notification_digests(integer),
+   buildengine.reconcile_notification_transfers(),
+   buildengine.claim_notification_digest(),
+   buildengine.finish_notification_digest(bigint,text,text)
+   TO buildengine_user;
+
+COMMIT;
+),
    semantic_state jsonb NOT NULL CHECK (jsonb_typeof(semantic_state)='object'),
    first_seen_at timestamptz NOT NULL DEFAULT clock_timestamp(),
    last_seen_at timestamptz NOT NULL DEFAULT clock_timestamp(),
