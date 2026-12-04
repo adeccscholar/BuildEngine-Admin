@@ -354,6 +354,14 @@ Important routes include:
 
 ## PostgreSQL-backed server state
 
+SQL schemas and migration files are developed in
+`BuildEngine-Server/internal/postgresql/` and distributed through the
+synchronized `admin/server-sql/` directory on the production server.
+This ensures that the executable and deployment have access to the matching
+script versions. **Synchronizing files does not execute migrations**;
+install outstanding updates only after inspecting the connected database's
+migration ledger on `/migrations`.
+
 BuildEngine Server uses a PostgreSQL database named **BuildEngine** to persist
 selected cache data, security findings and assessments. Persisted information is
 used to restore server state at startup and to retain the history of changes
