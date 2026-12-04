@@ -3,7 +3,9 @@ param(
    [Parameter(Mandatory = $true)][string]$ManagedRoot,
    [Parameter(Mandatory = $true)][string]$RelativePath,
    [string]$AdditionalSource = '',
-   [string]$AdditionalRelativePath = ''
+   [string]$AdditionalRelativePath = '',
+   [string]$LicenseSource = '',
+   [string]$NoticeSource = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -39,4 +41,14 @@ if (-not [string]::IsNullOrWhiteSpace($AdditionalSource) -or
       throw 'AdditionalSource and AdditionalRelativePath must be supplied together'
    }
    Copy-Asset $AdditionalSource $AdditionalRelativePath
+}
+
+
+# Keep the exact upstream license and notice with each deployed browser asset.
+# The additional files never replace or modify the pinned JavaScript bytes.
+if (-not [string]::IsNullOrWhiteSpace($LicenseSource)) {
+   Copy-Asset $LicenseSource 'LICENSE.txt'
+}
+if (-not [string]::IsNullOrWhiteSpace($NoticeSource)) {
+   Copy-Asset $NoticeSource 'NOTICE.txt'
 }
