@@ -344,6 +344,52 @@ contract; native BCC64X builds and Windows console/service termination
 tests during compression are still required. File-size/mtime-based
 cache fingerprints are not cryptographic source integrity proofs.
 
+## Exact-version transitive add-ons and dependency origins (4 December 2026)
+
+A StackBuilder release has an explicit package list supplied by the
+project owner. The BuildEngine Server resolves the complete dependency graph
+against versioned catalog entries, without changing that owner-managed XML.
+
+| Package class | Displayed | Required by | Archive entry |
+| --- | --- | --- | --- |
+| Explicitly selected | Main selection | Not applicable | Exactly once as the selected package |
+| Additional transitive package | Addon (transitive) | Comma-separated direct parents and their exact versions | Exactly once in the resolved package closure |
+| Explicitly selected and transitively required, same version | Main selection only | Not duplicated | Exactly one copy of the explicitly selected version |
+| Same library required in different versions, regardless of origin | **Version conflict** | Diagnostic identifies the incompatible coordinates and requiring parent | **Archive rejected** |
+
+An illustrative resolved package is:
+
+```xml
+<package name="openssl" version="3.5.9"
+         release="buildengine-transitive"
+         requiredBy="curl@8.23.0, libpqxx@8.0.2"/>
+```
+
+`requiredBy` contains the **immediate requiring libraries**, not the
+whole chain of ancestors. Values are unique, sorted and separated by
+comma plus space, for reproducible inspection. If two direct parents
+independently require the same transitive coordinate, both are retained.
+
+**Version conflicts are errors, never upgrade suggestions.** Conflicts
+are checked before the server saves an edited project release, before it
+generates an archive fingerprint, when materializing the resolved
+selection and again at the packaging and installer boundaries. Older
+catalog entries can still be displayed as voluntary successor proposals;
+they do not authorize a silent replacement.
+
+The server's StackBuilder detail table and the Windows Stack Package
+Manager expose a `Required by` column. Server library and package pages
+list only **additional** transitive dependencies under that category,
+with the same provenance column. The metadata is preserved in
+`thirdparty.lock.xml` and in event-based report snapshots when recorded;
+both XLSX and PDF StackBuilder reports display the recorded origins.
+The original editable project selection remains free of generated addons.
+
+The server archive cache identity includes the resolved dependency origins,
+so changing an immediate parent edge invalidates an outdated lock even
+when the complete library/version set has not otherwise changed. The new
+provenance-aware lock format is generated once and reused while unchanged.
+
 ## Requirements and ownership
 
 StackBuilder uses the installed libraries in `<installRoot>/packages`, not the original source or build workspace. It does not download upstream releases, choose the newest version, automatically resolve transitive dependencies, start the BuildEngine FSM, or re-run smoke tests.
