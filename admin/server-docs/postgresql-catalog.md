@@ -34,6 +34,15 @@ a full current BCC64X/build-server regression test.
 
 ## Scope
 
+**Current SQL source and distribution:** The greenfield baseline and
+numbered migrations are maintained in
+`BuildEngine-Server/internal/postgresql/` and deployed as unchanged copies
+under `admin/server-sql/`. The uppercase `BuildEngine.sql` is the current
+greenfield baseline; the lowercase `buildengine.sql` described in the
+historical implementation sections below remains a compatibility file.
+Admin repository synchronization distributes both, but does not execute
+PostgreSQL migrations. Inspect the migration ledger before upgrading a database.
+
 The optional central server catalog uses PostgreSQL in the local database `BuildEngine` (default localhost:5432). All tables, value lists, foreign keys and views are defined in **one** file: [BuildEngine-Admin/admin/server-sql/buildengine.sql](https://github.com/adeccscholar/BuildEngine-Admin/blob/main/admin/server-sql/buildengine.sql). Superseded `001-buildengine.sql`, `002-security.sql` and `verify-baseline.sql` have been deleted.
 
 **[not verified]** The database-backed HTTP pages and PostgreSQL CVE persistence are implemented in source, but the final server binary has not yet been compiled or exercised against the target Windows/BCC64X/PostgreSQL deployment. The writer catalog import has been exercised by the project operator.
