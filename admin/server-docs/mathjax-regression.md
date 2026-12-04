@@ -5,22 +5,22 @@ before cmark-gfm and the local MathJax browser runtime.
 
 ## Inline expressions
 
-The phase `\(\tau\)` is a display parameter, not calibrated time.
+The phase \(\tau\) is a display parameter, not calibrated time.
 
-For a sampled field, `\(f_s(x,y,z;\tau)=\sin(x+\tau)+x_1^2\)`.
+For a sampled field, \(f_s(x,y,z;\tau)=\sin(x+\tau)+x_1^2\).
 
-The dollar-delimited equivalent is `$x_1^2+\tau$`.
+The dollar-delimited equivalent is $x_1^2+\tau$.
 
 ## Display expressions
 
-`\[
+\[
 \Delta=\frac{3}{N-1},\qquad \mathbf{x}_{ijk}=
 (-1.5+i\Delta,-1.5+j\Delta,-1.5+k\Delta)
-\]`
+\]
 
-`$$
+$$
 S_c(\tau)=\{\mathbf{x}:f_s(\mathbf{x};\tau)=c\}.
-$$`
+$$
 
 ## Literal code, not math
 
