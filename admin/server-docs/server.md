@@ -2,6 +2,75 @@
 
 [TOC|Content]
 
+## Navigation modes, legal footer and TeX rendering (4 December 2026)
+
+The native server HTML shell provides three display modes for every page
+rendered by BuildEngine-Common:
+
+| Mode | Navigation behavior | Content behavior |
+| --- | --- | --- |
+| **Full** | Both menu rows remain visible; the Menu button can still collapse them | Standard dashboard/table width |
+| **Compact** | Menu is collapsed behind the persistent hamburger button | Standard dashboard/table width |
+| **Reading** | Menu is collapsed; a narrow toolbar preserves access to navigation | Narrower reading column; duplicate documentation hero is hidden |
+
+Markdown documentation and news default to **Reading**, while dashboards and
+data tables default to **Compact**. A layout selection is stored in the
+browser's origin-local storage under `buildengine.ui.layout.v1`, not in
+PostgreSQL and not in any server-side profile. If browser storage or
+JavaScript is disabled, the complete navigation remains visible. The menu
+uses a semantic button with `aria-expanded` and `aria-controls`, supports
+Enter, Space and Escape, and returns keyboard focus when a menu closes.
+A skip-to-content link is available to keyboard users. No tracking
+requests or external CDNs are introduced.
+
+All native HTML-rendered pages, the initial status fallback, browser error
+pages, and direct static HTML documentation share one legal footer from
+`SecurityHtmlRenderer::SharedFooter()`. The footer links resolve to the
+first-party About This Site, Legal Notice and Privacy Policy pages. JSON
+APIs and binary downloads are not HTML pages and remain unchanged.
+
+### Markdown and MathJax regression contract
+
+MathJax remains the existing locally managed **3.2.2** installation
+served via `/js/mathjax/es5/tex-svg.js`. No new third-party JavaScript
+library is required for the navigation or formula fix.
+
+The MarkdownRenderer protects TeX expressions *before* passing Markdown
+to cmark-gfm, so Markdown parsing cannot consume TeX backslashes, subscripts
+or escaped delimiters. After Markdown conversion, the original expressions
+are restored as HTML-escaped math text for the locally served MathJax runtime.
+The supported notation is:
+
+| Source notation | Meaning |
+| --- | --- |
+| `\(x^2 + \tau\)` | Inline math |
+| `$x^2 + \tau$` | Inline math |
+| `\[x^2 + \tau\]` | Display math |
+| A standalone block delimited by `$$` | Multiline display math |
+
+Fenced and inline code examples remain literal. Bare `\tau` outside
+a supported mathematical delimiter is ordinary text and is **not**
+automatically interpreted as a mathematical formula.
+
+### Deployment acceptance checklist
+
+- Confirm navigation modes on `/server/`, `/libraries/`, `/security/`,
+  `/notifications/`, `/stackbuilder/`, `/news/` and `/manual/server.md`
+- Confirm menu keyboard interaction, focus restoration, saved mode after
+  reload and full navigation without JavaScript
+- Confirm all browser HTML pages and generated HTML documents expose the
+  shared About This Site, Legal Notice and Privacy Policy links
+- Confirm inline and multiline TeX (`\tau`, subscript, superscript, aligned
+  equations), as well as unchanged literal formula examples in code blocks
+- Confirm `/js/mathjax/es5/tex-svg.js` responds locally and that no public
+  CDN requests are emitted while browsing
+- Confirm responsive navigation, browser zoom, and reduced-motion behavior
+
+**Verification status:** the source changes have been committed; an actual
+Windows BCC64X build, deployed asset check, W3C validation and browser-based
+accessibility regression are still **[not verified]**.
+
+
 ## Server diagnostic log rotation (29 November 2026)
 
 Both the server executable (`StartupLog()`, including scheduled CVE scans)
