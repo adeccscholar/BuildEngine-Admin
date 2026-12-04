@@ -25,6 +25,10 @@ That BZip2/private-libarchive transition is **not verified** until the rebuilt B
 Git and Bash now share one pinned official PortableGit payload. The bootstrap resolves `cmd\\git.exe` from that managed root, while the logical `bash` tool resolves `usr\\bin\\bash.exe` from the same root. This removes the separate MinGit payload and avoids reconstructing MSYS virtual links from the raw TAR archive while preserving distinct logical tool IDs.
 
 
+The [Server SQL distribution mirror](admin/server-sql/README.md) lives under
+`admin/server-sql/`; the scripts are authored in `BuildEngine-Server` and
+recursively distributed with Admin, not executed automatically.
+
 ## Role in the overall project
 
 ```text
