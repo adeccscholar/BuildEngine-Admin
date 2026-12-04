@@ -8,6 +8,8 @@ A chronological engineering account of BuildEngine's growth from an August BCC64
 
 ## Timeline (newest first)
 
+- **[2026-12-04](/news/2026-12-04/)** — BuildEngine **2.0.0**: BCC64X **Win64x** installation migration, clean regeneration of library and StackBuilder ZIP caches, status-preserving PostgreSQL reset, English Stack Package Manager, structured notification details and expanded XLSX/PDF reports with project owners, dependency-linked CVEs and criticality transitions (**source changes committed; deployment verification pending**)
+
 - **[2026-12-03](/news/2026-12-03/)** — CompareTest: 384,860 cadastral records, 10,853 street files, Boost.Filesystem, Boost.Iostreams and oneTBB; 25/25 byte-exact native checks, 19/25 runs below one second, 971.489 ms mean (extended tuned series) (**126 libraries / 162 retained versions**)
 
 - **[2026-11-30](/news/2026-11-30/)** — VTK 9.7.2 externalization into 21 managed dependencies, new standalone Token integration, Scientific Theater with selectable CPU strategies and measured 4.74× StreamTracer / 2.29× filter pipeline speedup across matched interactive frames (**127 libraries / 163 retained versions**)
