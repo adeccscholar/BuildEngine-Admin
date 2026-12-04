@@ -1049,7 +1049,7 @@ CREATE TABLE buildengine.notification_event (
    event_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
    event_kind text NOT NULL CHECK (event_kind IN
       ('cve-new','cve-reclassified','cve-resolved','library-version',
-       'dependency-change','stack-release')),
+       'dependency-change','stack-release','stack-versions-available')),
    subject_key text NOT NULL CHECK (length(subject_key) BETWEEN 1 AND 1024),
    state_sha256 char(64) NOT NULL CHECK (state_sha256 ~ '^[0-9a-f]{64}$'),
    severity text NOT NULL DEFAULT 'info'
@@ -1266,6 +1266,9 @@ DECLARE
    str_event_kind text;
    str_previous char(64);
    js_previous jsonb;
+   js_new_published jsonb:='[]'::jsonb;
+   b_coordinates boolean:=false;
+   str_event_hash char(64);
    i_event bigint;
    i_changes bigint:=0;
 BEGIN
@@ -1298,6 +1301,8 @@ BEGIN
          RAISE EXCEPTION 'Invalid notification observation';
       END IF;
       str_hash:=encode(sha256(convert_to((the_item->'state')::text,'UTF8')),'hex');
+      b_coordinates:=false;
+      js_new_published:='[]'::jsonb;
       SELECT state_sha256,semantic_state INTO str_previous,js_previous
       FROM buildengine.notification_monitor_observation
       WHERE scope_kind=str_kind AND scope_key=str_key AND subject_key=str_subject;
@@ -1325,24 +1330,55 @@ BEGIN
          (str_severity='critical') THEN
          CONTINUE;
       END IF;
-      -- Stack monitoring stores the complete observed state (including
-      -- archive progress, contract timestamps and available versions).
-      -- Such metadata must never be treated as a library version change.
-      -- Only the actual selected and resolved library coordinates are
-      -- semantically relevant for the dependency-change event.
-      IF str_subject LIKE 'stack:%'
-         AND js_previous IS NOT NULL
-         AND NOT buildengine.stack_coordinates_changed(
-            js_previous,the_item->'state') THEN
-         CONTINUE;
+      -- A BuildEngine publication may make new versions available without
+      -- changing the saved StackBuilder selection or its resolved closure.
+      -- One StackBuilder batch produces at most ONE aggregated event. Older
+      -- snapshots without publishedVersions initialize silently (no retroactive
+      -- replay when Update_18 is first installed).
+      IF str_subject LIKE 'stack:%' THEN
+         IF js_previous IS NULL THEN
+            b_coordinates:=true; -- preserve an existing new-stack event
+         ELSE
+            b_coordinates:=buildengine.stack_coordinates_changed(
+               js_previous,the_item->'state');
+            IF js_previous ? 'publishedVersions' THEN
+               SELECT COALESCE(jsonb_agg(jsonb_build_object(
+                     'library',cur.value->>'library',
+                     'version',cur.value->>'version')
+                     ORDER BY cur.value->>'library',cur.value->>'version'),
+                  '[]'::jsonb)
+                 INTO js_new_published
+               FROM jsonb_array_elements(COALESCE(
+                  the_item->'state'->'publishedVersions','[]'::jsonb))
+                  AS cur(value)
+               WHERE NOT EXISTS(
+                  SELECT 1 FROM jsonb_array_elements(COALESCE(
+                     js_previous->'publishedVersions','[]'::jsonb))
+                     AS old(value)
+                  WHERE old.value->>'library'=cur.value->>'library'
+                     AND old.value->>'version'=cur.value->>'version');
+            END IF;
+            IF NOT b_coordinates AND js_new_published='[]'::jsonb THEN
+               CONTINUE; -- no actual version or dependency change
+            END IF;
+         END IF;
       END IF;
       str_event_kind:=CASE
-         WHEN str_subject LIKE 'stack:%' THEN 'dependency-change'
+         WHEN str_subject LIKE 'stack:%' AND b_coordinates
+            THEN 'dependency-change'
+         WHEN str_subject LIKE 'stack:%' THEN 'stack-versions-available'
          WHEN str_previous IS NULL THEN 'cve-new'
          ELSE 'cve-reclassified' END;
+      -- Hash a version-availability event by the stable version delta, not
+      -- the full snapshot with archive/status/check timestamps.
+      str_event_hash:=CASE WHEN str_event_kind='stack-versions-available'
+         THEN encode(sha256(convert_to(jsonb_build_object(
+            'stack',str_subject,'newPublishedVersions',js_new_published
+            )::text,'UTF8')),'hex')
+         ELSE str_hash END;
       INSERT INTO buildengine.notification_event(
          event_kind,subject_key,state_sha256,severity,payload)
-      VALUES(str_event_kind,str_subject,str_hash,str_severity,
+      VALUES(str_event_kind,str_subject,str_event_hash,str_severity,
          CASE WHEN str_subject LIKE 'stack:%' AND js_previous IS NOT NULL
             THEN (the_item->'state') || jsonb_build_object(
                'previousSelectedVersions',
@@ -1350,7 +1386,10 @@ BEGIN
                'previousClosure',
                   COALESCE(js_previous->'closure','[]'::jsonb),
                'previousAvailableVersions',
-                  COALESCE(js_previous->'availableVersions','[]'::jsonb))
+                  COALESCE(js_previous->'availableVersions','[]'::jsonb),
+               'previousPublishedVersions',
+                  COALESCE(js_previous->'publishedVersions','[]'::jsonb),
+               'newPublishedVersions',js_new_published)
             WHEN str_subject NOT LIKE 'stack:%' AND
                  js_previous IS NOT NULL THEN
                (the_item->'state') || jsonb_build_object(
