@@ -54,7 +54,7 @@ The deployed SQL mirror includes
 `BuildEngine-Server/internal/postgresql/`. It introduces the
 `stack-versions-available` notification event for a single StackBuilder
 project when multiple versions of directly or transitively referenced
-libraries finish their BuildEngine Publish stage. Only active/non-superseded
+libraries in any declared release finish their BuildEngine Publish stage. Only active/non-superseded
 catalog versions with completed Publish evidence are considered.
 The previously selected or resolved versions remain unchanged.
 The report includes the project, library, previously used versions and
