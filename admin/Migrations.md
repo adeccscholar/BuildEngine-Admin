@@ -163,3 +163,40 @@ continues without errors. A successful DDL migration does not establish
 that SMTP, digest preparation, or delivery is operational: verify those
 stages independently. Repeat the checks against development and production
 databases, and do not infer migration execution from the Git history.
+
+
+## Update 18: consolidated StackBuilder notifications for new published versions
+
+The authoritative SQL is maintained in
+`BuildEngine-Server/internal/postgresql/Update_18.sql`, with a byte-identical
+deployment copy under `admin/server-sql/Update_18.sql`.
+
+The migration requires the verified and recorded Update 17 comparator and
+preserves the Update 16 critical-CVE semantics. It introduces
+`stack-versions-available`: one notification event per StackBuilder
+project and polling observation when **new BuildEngine-published alternative
+versions** become available for its directly or transitively referenced
+libraries. The source of a published version is the completed Publish
+state mirrored from the BuildEngine FSM, not the mere existence of a
+catalog entry or a ZIP cache timestamp. Multiple new versions produce
+a single event with `newPublishedVersions`. Concurrent selected/closure
+changes remain a single `dependency-change` event carrying these alternatives.
+
+The first scan after adding the `publishedVersions` field silently
+initializes the comparison state; old publications are not replayed.
+No database history, delivery state, recipients or StackBuilder XML
+selection is modified by the migration.
+
+From the Admin repository root, after stopping writers and verifying
+that Update 17 has been applied:
+
+```bat
+psql -h localhost -p 5432 -d BuildEngine -U postgres -v ON_ERROR_STOP=1 -f admin/server-sql/Check-Migrations.sql
+psql -h localhost -p 5432 -d BuildEngine -U postgres -v ON_ERROR_STOP=1 -f admin/server-sql/Update_18.sql
+psql -h localhost -p 5432 -d BuildEngine -U postgres -v ON_ERROR_STOP=1 -f admin/server-sql/Test-Update_18.sql
+```
+
+The test is transaction-scoped and rolls back all synthetic observations.
+Live database execution and BCC64X integration are **[not verified]**.
+See the canonical Server migration guide for complete prerequisites.
+
