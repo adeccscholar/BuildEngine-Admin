@@ -5,6 +5,11 @@
 
 This directory contains the administration contracts that BuildEngine synchronizes and uses at runtime for tool provisioning, library builds, packaging, publishing, and small consumer smokes.
 
+The `server-sql/` subdirectory is a deployment mirror of the authoritative
+PostgreSQL scripts in `BuildEngine-Server/internal/postgresql/`. It is
+synchronized recursively with the Admin repository but never executes SQL.
+See [server-sql/README.md](server-sql/README.md) for copy and audit rules.
+
 The normative library definition resides exclusively in:
 
 ```text
