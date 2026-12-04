@@ -176,7 +176,8 @@ preserves the Update 16 critical-CVE semantics. It introduces
 `stack-versions-available`: one notification event per StackBuilder
 project and polling observation when **new BuildEngine-published alternative
 versions** become available for its directly or transitively referenced
-libraries. The source of a published version is the completed Publish
+libraries across all declared project releases. The source of a published
+version is the completed Publish
 state mirrored from the BuildEngine FSM, not the mere existence of a
 catalog entry or a ZIP cache timestamp. Multiple new versions produce
 a single event with `newPublishedVersions`. Concurrent selected/closure
