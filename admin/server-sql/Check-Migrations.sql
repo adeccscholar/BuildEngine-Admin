@@ -16,7 +16,10 @@ SELECT
       AS stack_coordinate_comparator_present,
    position('criticalTransition' IN COALESCE(pg_get_functiondef(
       to_regprocedure('buildengine.observe_notification_scope(text,text,jsonb)')),''))>0
-      AS update_16_critical_transition_semantics_present;
+      AS update_16_critical_transition_semantics_present,
+   position('stack-versions-available' IN COALESCE(pg_get_functiondef(
+      to_regprocedure('buildengine.observe_notification_scope(text,text,jsonb)')),''))>0
+      AS update_18_published_version_notification_semantics_present;
 SELECT CASE WHEN to_regclass('buildengine.schema_migration') IS NULL
    THEN 'NO_REGISTRY: historical migration execution cannot be proven'
    ELSE 'REGISTRY_AVAILABLE: inspect buildengine.v_schema_migration_status'
