@@ -136,7 +136,7 @@ Example of removing all local assessments for one library/version/CVE:
 The Server's configurable hourly XML watcher remains the only runtime
 integration point. The PostgreSQL function performs all operations as one
 transaction. For existing deployments after Update_1.sql, apply
-`admin/Update_2.sql`. `admin/BuildEngine.sql` always contains the complete
+`admin/server-sql/Update_2.sql`. `admin/server-sql/BuildEngine.sql` always contains the complete
 greenfield definition. `Update_1.sql` is preserved unchanged.
 
 **Operational caveat:** Replace resets the stored assessments for the specified CVE/version and
