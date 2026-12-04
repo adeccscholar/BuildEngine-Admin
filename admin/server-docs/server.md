@@ -352,6 +352,23 @@ Important routes include:
 | `/manual/*.md` | Synchronized project/server documentation |
 | `/index.html` | Generated central documentation index |
 
+## StackBuilder version availability notifications (Update 18)
+
+When BuildEngine has completed publication of new active library versions,
+a StackBuilder project referencing those libraries directly or through its
+dependency closure may receive **one aggregated notification** listing every
+newly available version detected in that observation. The recorded details
+contain the currently used versions, newly published versions, and whether
+the library is selected directly or only transitively.
+
+Catalog additions without completed Publish evidence, unchanged archives and
+metadata-only changes are not version availability triggers. A first
+post-migration scan silently initializes the publication baseline.
+Notifications do not automatically change the StackBuilder XML.
+The notification page, consolidated email, PDF and Excel reports show the
+same recorded alternatives. This feature requires SQL Update 18; the Server
+never executes migrations automatically when distributing SQL files.
+
 ## PostgreSQL-backed server state
 
 SQL schemas and migration files are developed in
