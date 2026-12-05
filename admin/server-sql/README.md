@@ -18,7 +18,7 @@ server checkout to refresh the distribution copy. Run
 
 The mirror includes the current `BuildEngine.sql` greenfield baseline, the
 legacy `BuildEngine-Legacy.sql` compatibility script, numbered
-`Update_1.sql` through `Update_18.sql`, migration/verification scripts,
+`Update_1.sql` through `Update_19.sql`, migration/verification scripts,
 assessment seed SQL, the rollback-only `Test-Update_18.sql` regression,
 and separate Win64x operational scripts.
 
