@@ -18,7 +18,7 @@ server checkout to refresh the distribution copy. Run
 
 The mirror includes the current `BuildEngine.sql` greenfield baseline, the
 legacy `BuildEngine-Legacy.sql` compatibility script, numbered
-`Update_1.sql` through `Update_19.sql`, migration/verification scripts,
+`Update_1.sql` through `Update_20.sql`, migration/verification scripts,
 assessment seed SQL, the rollback-only `Test-Update_18.sql` regression,
 and separate Win64x operational scripts.
 
@@ -38,3 +38,12 @@ For deployment procedures and migration ordering, consult
 Only this Server SQL mirror is relocated. The independent SQL files under
 `admin/security/` are separate BuildEngine-Admin security-schema assets and
 are **not** copies of the Server PostgreSQL schema.
+
+The deployment mirror now includes **Update_20.sql** (persisted UTC CVE-provider
+schedule), rollback-only **Test-Update_20.sql** and read-only
+**Diagnose-Update_18.sql**. Apply only migrations that have not already been
+recorded in `buildengine.schema_migration`, in ascending order, with affected
+server/writer processes stopped. The latest CVE slot is tracked by PostgreSQL
+and does not require re-fetching provider APIs on an ordinary service restart.
+The source is still `BuildEngine-Server/internal/postgresql` and this folder
+remains a byte-identical deployment mirror, not an independent SQL source.
