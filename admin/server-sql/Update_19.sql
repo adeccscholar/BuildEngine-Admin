@@ -22,6 +22,39 @@ ALTER TABLE buildengine.archive_cache
    ADD CONSTRAINT ck_archive_cache_kind CHECK(
       cache_kind IN ('library','library-only','stack'));
 
+-- Update_18 could preserve legacy notification kinds under NOT VALID.
+-- These three StackBuilder kinds are known historical BuildEngine events,
+-- not corrupt data. Recognize them rather than leaving the constraint invalid.
+DO $check$
+DECLARE
+   strUnknown text;
+BEGIN
+   SELECT string_agg(DISTINCT event_kind,', ' ORDER BY event_kind)
+      INTO strUnknown
+   FROM buildengine.notification_event
+   WHERE event_kind NOT IN (
+      'cve-new','cve-reclassified','cve-resolved','library-version',
+      'dependency-change','stack-release','stack-versions-available',
+      'stack-definition','stack-failed','stack-published');
+   IF strUnknown IS NOT NULL THEN
+      RAISE EXCEPTION
+         'Update_19: unknown historical notification event kinds: %',
+         strUnknown;
+   END IF;
+END;
+$check$;
+
+ALTER TABLE buildengine.notification_event
+   DROP CONSTRAINT IF EXISTS notification_event_event_kind_check;
+ALTER TABLE buildengine.notification_event
+   ADD CONSTRAINT notification_event_event_kind_check
+   CHECK (event_kind IN (
+      'cve-new','cve-reclassified','cve-resolved','library-version',
+      'dependency-change','stack-release','stack-versions-available',
+      'stack-definition','stack-failed','stack-published'));
+-- The constraint is immediately validated against all historical rows.
+-- No notification record is changed, deleted or reset.
+
 CREATE INDEX IF NOT EXISTS idx_archive_cache_library_only_ready
    ON buildengine.archive_cache(cache_key)
    WHERE cache_kind='library-only' AND state='ready';
