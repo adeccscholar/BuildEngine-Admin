@@ -5,7 +5,8 @@ SET LOCAL ROLE buildengine_user;
 
 DO $check$
 BEGIN
-   IF NOT EXISTS(SELECT 1 FROM buildengine.schema_migration WHERE migration_no=19) THEN
+   IF NOT EXISTS(SELECT 1 FROM buildengine.schema_migration AS migration
+      WHERE migration.migration_no=19) THEN
       RAISE EXCEPTION 'Update_20 requires recorded Update_19';
    END IF;
 END;
