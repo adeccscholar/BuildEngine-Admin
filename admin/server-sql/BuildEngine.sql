@@ -1049,7 +1049,8 @@ CREATE TABLE buildengine.notification_event (
    event_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
    event_kind text NOT NULL CHECK (event_kind IN
       ('cve-new','cve-reclassified','cve-resolved','library-version',
-       'dependency-change','stack-release','stack-versions-available')),
+       'dependency-change','stack-release','stack-versions-available',
+       'stack-definition','stack-failed','stack-published')),
    subject_key text NOT NULL CHECK (length(subject_key) BETWEEN 1 AND 1024),
    state_sha256 char(64) NOT NULL CHECK (state_sha256 ~ '^[0-9a-f]{64}$'),
    severity text NOT NULL DEFAULT 'info'
