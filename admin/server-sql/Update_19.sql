@@ -6,8 +6,8 @@ SET LOCAL ROLE buildengine_user;
 
 DO $check$
 BEGIN
-   IF NOT EXISTS (SELECT 1 FROM buildengine.schema_migration
-                  WHERE migration_no=18) THEN
+   IF NOT EXISTS (SELECT 1 FROM buildengine.schema_migration AS migration
+                  WHERE migration.migration_no=18) THEN
       RAISE EXCEPTION 'Update_19 requires recorded Update_18';
    END IF;
    IF to_regclass('buildengine.archive_cache') IS NULL THEN
@@ -29,10 +29,10 @@ DO $check$
 DECLARE
    strUnknown text;
 BEGIN
-   SELECT string_agg(DISTINCT event_kind,', ' ORDER BY event_kind)
+   SELECT string_agg(DISTINCT event.event_kind,', ' ORDER BY event.event_kind)
       INTO strUnknown
-   FROM buildengine.notification_event
-   WHERE event_kind NOT IN (
+   FROM buildengine.notification_event AS event
+   WHERE event.event_kind NOT IN (
       'cve-new','cve-reclassified','cve-resolved','library-version',
       'dependency-change','stack-release','stack-versions-available',
       'stack-definition','stack-failed','stack-published');
