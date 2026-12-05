@@ -21,15 +21,43 @@ BEGIN
 END;
 $check$;
 
--- PostgreSQL's unnamed column CHECK is stable for the Update_8/greenfield
--- baseline and prior migrations: notification_event_event_kind_check.
+-- Preserve all recorded event history. Previous deployments may contain
+-- additional historical event kinds that do not fit the updated vocabulary.
+-- Installing a validated CHECK directly raises 23514 for those existing rows.
+-- A NOT VALID constraint protects all future writes without rewriting history.
+-- If no historical violations exist, validate it immediately.
 ALTER TABLE buildengine.notification_event
-   DROP CONSTRAINT notification_event_event_kind_check;
+   DROP CONSTRAINT IF EXISTS notification_event_event_kind_check;
 ALTER TABLE buildengine.notification_event
    ADD CONSTRAINT notification_event_event_kind_check
    CHECK (event_kind IN (
       'cve-new','cve-reclassified','cve-resolved','library-version',
-      'dependency-change','stack-release','stack-versions-available'));
+      'dependency-change','stack-release','stack-versions-available'))
+   NOT VALID;
+
+DO $check$
+DECLARE
+   iUnexpected bigint;
+   strKinds text;
+BEGIN
+   SELECT count(*),string_agg(DISTINCT event_kind,', ' ORDER BY event_kind)
+      INTO iUnexpected,strKinds
+   FROM buildengine.notification_event
+   WHERE event_kind NOT IN (
+      'cve-new','cve-reclassified','cve-resolved','library-version',
+      'dependency-change','stack-release','stack-versions-available');
+   IF iUnexpected=0 THEN
+      ALTER TABLE buildengine.notification_event
+         VALIDATE CONSTRAINT notification_event_event_kind_check;
+   ELSE
+      RAISE WARNING 'Update_18: % historical notification events have '
+         'unrecognized kinds (%). Preserved unchanged; new writes validated. '
+         'Inspect SELECT event_kind,count(*) FROM buildengine.notification_event '
+         'GROUP BY event_kind ORDER BY event_kind',
+         iUnexpected,strKinds;
+   END IF;
+END;
+$check$;
 
 CREATE OR REPLACE FUNCTION buildengine.observe_notification_scope(
    str_kind text,str_key text,js_items jsonb)
