@@ -11,9 +11,9 @@ Related documents:
 - [Documentation contract](documentation.md)
 - [BuildEngine configuration](configuration.md)
 
-## Active tool declaration snapshot (21 October 2026)
+## Active tool declaration snapshot (9 December 2026)
 
-The XML currently declares **27 tool IDs**. A pin in this list is
+The XML currently declares **32 tool IDs**. A pin in this list is
 a provisioning/selection contract, **not** proof of readiness on any
 particular machine. The current machine state and tool logs carry that
 evidence. See [Tool Overview](tools.md) for roles and the
@@ -26,6 +26,7 @@ evidence. See [Tool Overview](tools.md) for roles and the
 | `cmake` | `4.1.1` | `always` |
 | `gn` | `07d3c6f4dc290fae5ca6152ebcb37d6815c411ab` | `when-used` |
 | `ninja` | `1.13.2` | `always` |
+| `nuget` | `6.14.0` | `when-used` |
 | `perl` | `5.42.2.1` | `always` |
 | `python` | `3.14.7` | `always` |
 | `fonttools` | `4.65.0` | `when-used` |
@@ -39,6 +40,7 @@ evidence. See [Tool Overview](tools.md) for roles and the
 | `web-mathjax` | `3.2.2` | `always` |
 | `bcc64x` | `20.1.7` | `always` |
 | `embarcadero-make` | `5.43` | `always` |
+| `jom` | `1.1.7` | `when-used` |
 | `llvm-ar` | `20.1.7` | `always` |
 | `llvm-ranlib` | `20.1.7` | `always` |
 | `ld-lld` | `20.1.7` | `always` |
@@ -46,7 +48,10 @@ evidence. See [Tool Overview](tools.md) for roles and the
 | `bcc64x-ucrt-compat` | `20.1.7-compat1` | `always` |
 | `tdump` | `RADStudio-13` | `always` |
 | `llvm-cov` | `20.1.7` | `always` |
+| `llvm-readobj` | `20.1.7` | `always` |
+| `llvm-ml` | `20.1.7` | `when-used` |
 | `windows-rc` | `Windows-SDK` | `always` |
+| `windows-midlrt` | `Windows-SDK` | `when-used` |
 | `nasm` | `3.02` | `always` |
 
 For the PDFium/Skia GN branch, the `gn` tool is pinned by its exact
@@ -54,6 +59,8 @@ revision, while the generator uses managed Ninja 1.13.2 and the
 BCC64X 20.1.7 toolchain. Browser documentation uses managed Mermaid,
 highlight.js and MathJax assets. Doxygen 1.18.0 and Graphviz 15.1.1
 are independent documentation-tool requirements.
+
+`llvm-readobj` 20.1.7 is required during normal tool preparation. It uses the same pinned upstream archive and SHA-256 as `llvm-cov`, but has its own managed root `llvm-readobj\20.1.7` to avoid replacing the existing coverage-tool installation during native extraction. The selected payload includes the executable, accompanying DLLs and LLVM license; the executable is required by the extraction contract and checked with `--version`. It is a read-only PE/COFF analysis host tool and does not change the BCC64X compiler/linker path.
 
 ## Basic structure
 

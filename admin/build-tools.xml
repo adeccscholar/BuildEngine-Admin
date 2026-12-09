@@ -234,6 +234,16 @@
       <probe contains="LLVM version 20.1.7"><argument value="--version"/></probe>
    </tool>
 
+   <!-- Native PE/COFF inspection tool; reuse the pinned LLVM download.
+        Separate managed root prevents replacing the llvm-cov installation. -->
+   <tool id="llvm-readobj" version="20.1.7" required="always">
+      <managed root="llvm-readobj\20.1.7" executable="bin\llvm-readobj.exe">
+         <download url="https://github.com/llvm/llvm-project/releases/download/llvmorg-20.1.7/clang%2Bllvm-20.1.7-x86_64-pc-windows-msvc.tar.xz" archive="clang+llvm-20.1.7-x86_64-pc-windows-msvc.tar.xz" sha256="34a66bb4891584b32d32bbe5f129e345899b255593dab2c359b730b92e304b3e"/>
+         <nativeExtract format="libarchive" root="clang+llvm-20.1.7-x86_64-pc-windows-msvc"><include path="bin/llvm-readobj.exe"/><include path="bin/*.dll"/><include path="LICENSE.TXT"/><require path="bin/llvm-readobj.exe"/></nativeExtract>
+      </managed>
+      <probe contains="LLVM version 20.1.7"><argument value="--version"/></probe>
+   </tool>
+
    <!-- Standalone MASM-compatible LLVM tool. No Visual Studio installation.
         Use only with ASM_MASM; C/C++ always use RAD Studio BCC64X. -->
    <tool id="llvm-ml" version="20.1.7" required="when-used">
