@@ -1168,7 +1168,7 @@
       </smoke>
    </library>
    <library id="zstd" version="1.6.0" category="compression" timestamp="2026-12-10T14:19:00Z">
-      <metadata description="High-performance lossless compression library implementing the Zstandard format." licenseSignal="green" name="Zstandard" supplier="Meta Platforms and contributors" homepage="https://github.com/meta/zstd"/>
+      <metadata description="High-performance lossless compression library implementing the Zstandard format." licenseSignal="green" name="Zstandard" supplier="Meta Platforms and contributors" homepage="https://github.com/facebook/zstd"/>
       <source>
          <!-- Official upstream source release asset with published SHA-256.
               The historical build/cmake entry point remains supported. -->
