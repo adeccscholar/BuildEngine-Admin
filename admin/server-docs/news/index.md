@@ -8,6 +8,8 @@ A chronological engineering account of BuildEngine's growth from an August BCC64
 
 ## Timeline (newest first)
 
+- **[2026-12-10 — Security maintenance and transitive dependency rebuild](/manual/news-2026-12-10-security-and-dependencies.md)** — 16 registered successor versions, 28 additional affected library coordinates, 28 individually quantified upstream CVE fixes, and separately 52 PostgreSQL release-series security fixes (**126 libraries / 178 retained versions**)
+
 - **[2026-12-10](/news/2026-12-10/)** — Thirteen new versioned integrations, version-specific patches and libpqxx rebuilt configuration (**126 libraries / 175 retained versions**)
 
 - **[2026-12-09](/news/2026-12-09/)** — Structural projection acceptance suite and LLVM readobj provisioning
@@ -98,7 +100,8 @@ Each news item reports **distinct libraries** (unique logical library IDs) and *
 | 28 Nov | 118 | 154 |
 | 30 Nov, XML catalog | 127 | 163 |
 | 03 Dec, XML catalog | 126 | 162 |
-| 10 Dec, XML catalog | 126 | 175 |
+| 10 Dec, first two phases | 126 | 175 |
+| 10 Dec, partial graphics phase and dependency consolidation | 126 | 178 |
 
 The first schema-3 version had just one pugiXML entry earlier on 24 August; the end-of-day schema-4 count was two. The feasibility study examined approximately twenty libraries before the initial Admin library catalog was established.
 
