@@ -8,7 +8,7 @@ A chronological engineering account of BuildEngine's growth from an August BCC64
 
 ## Timeline (newest first)
 
-- **[2026-12-10 — Security maintenance and transitive dependency rebuild](/manual/news-2026-12-10-security-and-dependencies.md)** — 16 registered successor versions, 28 additional affected library coordinates, 28 individually quantified upstream CVE fixes, and separately 52 PostgreSQL release-series security fixes (**126 libraries / 178 retained versions**)
+- **[2026-12-10 — Security maintenance and transitive dependency rebuild](/manual/news-2026-12-10-security-and-dependencies.md)** — 16 successor versions, 28 additional affected libraries (34.9% of the catalog in total), release cadence, 28 individually quantified CVE fixes, nine additional Tesseract security advisories, PostgreSQL release-series security context and dependency graphs (**126 libraries / 178 retained versions**)
 
 - **[2026-12-10](/news/2026-12-10/)** — Thirteen new versioned integrations, version-specific patches and libpqxx rebuilt configuration (**126 libraries / 175 retained versions**)
 
