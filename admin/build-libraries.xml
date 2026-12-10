@@ -17372,7 +17372,7 @@
          <argument value="-DMARIADB_LIBRARY:FILEPATH={ConsumerRoot}\lib\libmariadb.lib"/>
       </smoke>
    </library>
-   <library id="vulkan-loader" version="1.4.368" category="graphics" timestamp="2026-11-28T17:07:29Z">
+   <library id="vulkan-loader" version="1.4.368" supersededBy="1.4.370" category="graphics" timestamp="2026-11-28T17:07:29Z">
       <dependency library="vulkan-headers" version="1.4.368"/>
       <metadata artifactType="shared" name="Khronos Vulkan Loader" supplier="Khronos Group"
          homepage="https://github.com/KhronosGroup/Vulkan-Loader"
@@ -17463,12 +17463,123 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-<library id="vulkan-headers" version="1.4.368" category="graphics" timestamp="2026-11-15T16:58:00Z">
+
+   <library id="vulkan-loader" version="1.4.370" category="graphics" timestamp="2026-12-10T19:17:00Z">
+      <dependency library="vulkan-headers" version="1.4.370"/>
+      <metadata artifactType="shared" name="Khronos Vulkan Loader" supplier="Khronos Group"
+         homepage="https://github.com/KhronosGroup/Vulkan-Loader"
+         description="Native Vulkan loader DLL with installed BCC64X import library and explicit managed Vulkan-Headers dependency."
+         licenseSignal="green">
+         <license name="Apache License 2.0 with upstream exceptions" file="LICENSE.txt"/>
+      </metadata>
+      <security>
+         <repository url="https://github.com/KhronosGroup/Vulkan-Loader.git" ref="v1.4.370"/>
+      </security>
+      <source>
+         <download url="https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/v1.4.370.tar.gz"
+            archive="vulkan-loader-1.4.370.tar.gz"/>
+         <extract format="libarchive" root="Vulkan-Loader-1.4.370">
+            <require path="CMakeLists.txt"/>
+            <require path="loader\CMakeLists.txt"/>
+            <require path="loader\vulkan-1.def"/>
+            <require path="LICENSE.txt"/>
+         </extract>
+         <!-- Exact pinned Windows ABI naming: BCC64X does not advertise MINGW. -->
+         <copy source="{BuildFileDir}\patches\vulkan-loader\1.4.370\bcc64x-windows-loader-name.patch"
+            target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-windows-loader-name.patch"
+            overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="loader-abi-name-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-windows-loader-name.patch"/>
+         </execute>
+         <execute name="loader-abi-name-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-windows-loader-name.patch"/>
+         </execute>
+         <execute name="loader-abi-name-verify" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--reverse"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-windows-loader-name.patch"/>
+         </execute>
+         <copy source="{BuildFileDir}\cmake\vulkan\1.4.370\VulkanHeadersConfig.cmake"
+            target="{Workspace}\.buildengine\vulkan\VulkanHeadersConfig.cmake"
+            overwrite="true" preserveCurrentArtifact="true"/>
+         <copy source="{BuildFileDir}\cmake\vulkan\1.4.370\VulkanHeadersConfigVersion.cmake"
+            target="{Workspace}\.buildengine\vulkan\VulkanHeadersConfigVersion.cmake"
+            overwrite="true" preserveCurrentArtifact="true"/>
+      </source>
+      <build testsAffectBuild="false">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="CB_WINDOWS_RC" value="{Tool:bcc64x-windres}"/>
+         <argument value="-G"/><argument value="Ninja"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_RC_COMPILER:FILEPATH={Tool:bcc64x-windres}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_BUILD_TYPE:STRING={Configuration}"/>
+         <argument value="-DVULKAN_HEADERS_INSTALL_DIR:PATH={DependencyRoot:vulkan-headers}"/>
+         <argument value="-DVulkanHeaders_DIR:PATH={Workspace}\.buildengine\vulkan"/>
+         <argument value="-DBUILD_TESTS:BOOL=OFF"/>
+         <argument value="-DUSE_MASM:BOOL=OFF"/>
+         <argument value="-DUSE_GAS:BOOL=OFF"/>
+         <argument value="-DLOADER_CODEGEN:BOOL=OFF"/>
+         <argument value="-DUPDATE_DEPS:BOOL=OFF"/>
+         <argument value="-DCMAKE_FIND_USE_PACKAGE_REGISTRY:BOOL=OFF"/>
+         <argument value="-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY:BOOL=OFF"/>
+         <argument value="-DCMAKE_FIND_PACKAGE_NO_PACKAGE_REGISTRY:BOOL=ON"/>
+         <argument value="-DCMAKE_FIND_PACKAGE_NO_SYSTEM_PACKAGE_REGISTRY:BOOL=ON"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"/>
+         <variant name="Debug"/>
+         <install>
+            <perVariant>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\vulkan-1.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}" kind="directory"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\vulkan-1.lib"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\LICENSE.txt"
+                  target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE.txt" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE.txt"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" names="vulkan-1.dll"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
+      </publish>
+   </library>
+<library id="vulkan-headers" version="1.4.368" supersededBy="1.4.370" category="graphics" timestamp="2026-11-15T16:58:00Z">
       <metadata name="vulkan-headers" supplier="Khronos Group" homepage="https://github.com/KhronosGroup/Vulkan-Headers" description="Vulkan C and C++ API headers; no runtime DLL" licenseSignal="yellow"/>
       <security><repository url="https://github.com/KhronosGroup/Vulkan-Headers.git" ref="v1.4.368"/></security>
       <source>
          <download url="https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v1.4.368.tar.gz" archive="vulkan-headers-1.4.368.tar.gz"/>
          <extract format="libarchive" root="Vulkan-Headers-1.4.368">
+            <require path="include\vulkan\vulkan.h"/>
+         </extract>
+      </source>
+      <install>
+         <copy source="{Workspace}\include\vulkan" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\vulkan" recursive="true" overwrite="true"/>
+         <copy source="{Workspace}\include\vk_video" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\vk_video" recursive="true" overwrite="true"/>
+         <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\vulkan\vulkan.h"/>
+      </install>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+      </publish>
+   </library>
+
+   <library id="vulkan-headers" version="1.4.370" category="graphics" timestamp="2026-12-10T19:17:00Z">
+      <metadata name="vulkan-headers" supplier="Khronos Group" homepage="https://github.com/KhronosGroup/Vulkan-Headers" description="Vulkan C and C++ API headers; no runtime DLL" licenseSignal="yellow"/>
+      <security><repository url="https://github.com/KhronosGroup/Vulkan-Headers.git" ref="v1.4.370"/></security>
+      <source>
+         <download url="https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v1.4.370.tar.gz" archive="vulkan-headers-1.4.370.tar.gz"/>
+         <extract format="libarchive" root="Vulkan-Headers-1.4.370">
             <require path="include\vulkan\vulkan.h"/>
          </extract>
       </source>
@@ -18119,7 +18230,7 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-   <library id="sdl3" version="3.4.20" category="graphics" timestamp="2026-11-17T03:40:00Z">
+   <library id="sdl3" version="3.4.20" supersededBy="3.4.22" category="graphics" timestamp="2026-11-17T03:40:00Z">
       <metadata name="SDL3" supplier="SDL project" homepage="https://www.libsdl.org/" description="SDL3 multimedia framework for windows, controller input, audio, GPU, and rendering." licenseSignal="green">
          <license name="zlib License" spdx="Zlib" file="licenses\sdl3\LICENSE.txt"/>
       </metadata>
@@ -18138,6 +18249,91 @@
             before parallel Debug and Release configurations start.
          -->
          <copy source="{BuildFileDir}\patches\sdl3\3.4.20\bcc64x-gameinput-bool.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-gameinput-bool.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="gameinput-patch-check" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-gameinput-bool.patch"/>
+         </execute>
+         <execute name="gameinput-patch-apply" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-gameinput-bool.patch"/>
+         </execute>
+      </source>
+      <build testsAffectBuild="false">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="CB_WINDOWS_RC" value="{Tool:windows-rc}"/>
+         <argument value="-G"/>
+         <argument value="Ninja"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DSDL3_UPSTREAM_SOURCE_DIR:PATH={Workspace}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DSDL_SHARED:BOOL=ON"/>
+         <argument value="-DSDL_STATIC:BOOL=OFF"/>
+         <argument value="-DSDL_TESTS:BOOL=OFF"/>
+         <argument value="-DSDL_TEST_LIBRARY:BOOL=OFF"/>
+         <argument value="-DSDL_EXAMPLES:BOOL=OFF"/>
+         <argument value="-DSDL_INSTALL:BOOL=ON"/>
+         <argument value="-DSDL_INSTALL_DOCS:BOOL=OFF"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{BuildFileDir}\cmake\adapters\sdl3" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><variable name="BinaryName" value="SDL3"/><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/></variant>
+         <variant name="Debug"><variable name="BinaryName" value="SDL3d"/><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/></variant>
+         <install>
+            <perVariant>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\{BinaryName}.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\{BinaryName}.lib"/>
+            </perVariant>
+            <common>
+               <copy source="{BuildFileDir}\cmake\sdl3-package\SDL3Config.cmake" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\cmake\SDL3\SDL3Config.cmake" overwrite="true"/>
+               <copy source="{Workspace}\LICENSE.txt" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\sdl3\LICENSE.txt" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\SDL3\SDL.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\cmake\SDL3\SDL3Config.cmake"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll"/>
+         <cmake source="lib\cmake" target="lib\cmake"/>
+      </publish>
+      <smoke id="consumer" source="smokes\sdl3\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="sdl3-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+      </smoke>
+   </library>
+
+   <library id="sdl3" version="3.4.22" category="graphics" timestamp="2026-12-10T19:17:00Z">
+      <metadata name="SDL3" supplier="SDL project" homepage="https://www.libsdl.org/" description="SDL3 multimedia framework for windows, controller input, audio, GPU, and rendering." licenseSignal="green">
+         <license name="zlib License" spdx="Zlib" file="licenses\sdl3\LICENSE.txt"/>
+      </metadata>
+      <security><repository url="https://github.com/libsdl-org/SDL.git" ref="release-3.4.22"/></security>
+      <source>
+         <download url="https://github.com/libsdl-org/SDL/archive/refs/tags/release-{LibraryVersion}.zip" archive="SDL3-{LibraryVersion}.zip"/>
+         <extract format="zip" root="SDL-release-{LibraryVersion}">
+            <require path="CMakeLists.txt"/>
+            <require path="include\SDL3\SDL.h"/>
+            <require path="LICENSE.txt"/>
+         </extract>
+         <!--
+            Pinned upstream GameInput passes bool* where the Windows SDK
+            requires BOOL*. This mismatch is a buffer-width issue, not just
+            an implicit-conversion error. Apply once in the SDL3 source phase,
+            before parallel Debug and Release configurations start.
+         -->
+         <copy source="{BuildFileDir}\patches\sdl3\3.4.22\bcc64x-gameinput-bool.patch"
                target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-gameinput-bool.patch"
                overwrite="true" preserveCurrentArtifact="true"/>
          <execute name="gameinput-patch-check" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false">
