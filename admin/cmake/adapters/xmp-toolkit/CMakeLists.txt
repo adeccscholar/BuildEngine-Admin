@@ -14,12 +14,18 @@ endforeach()
 if(NOT CMAKE_BUILD_TYPE MATCHES "^(Debug|Release)$")
    message(FATAL_ERROR "Unsupported XMP configuration: ${CMAKE_BUILD_TYPE}")
 endif()
-find_library(theExpatLibrary NAMES libexpat libexpatd expat expatd
-   PATHS "${XMP_EXPAT_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}"
-   NO_DEFAULT_PATH REQUIRED)
-find_library(theZlibLibrary NAMES libz libzd z zlib
-   PATHS "${XMP_ZLIB_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}"
-   NO_DEFAULT_PATH REQUIRED)
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+   set(thePostfix "d")
+else()
+   set(thePostfix "")
+endif()
+set(theExpatLibrary "${XMP_EXPAT_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/libexpat${thePostfix}.lib")
+set(theZlibLibrary "${XMP_ZLIB_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/libz${thePostfix}.lib")
+foreach(theLibrary IN ITEMS theExpatLibrary theZlibLibrary)
+   if(NOT EXISTS "${${theLibrary}}")
+      message(FATAL_ERROR "Managed XMP dependency import library missing: ${${theLibrary}}")
+   endif()
+endforeach()
 
 # Source groups follow the pinned Adobe XMPCore/XMPFiles CMake producers.
 # Use only their Windows implementation units; no Darwin/Linux/Android units,

@@ -1,0 +1,13 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -586,5 +586,9 @@
+     set(_EXPAT_OUTPUT_NAME libexpat)
+     set_property(TARGET expat PROPERTY OUTPUT_NAME ${_EXPAT_OUTPUT_NAME})
++    # BCC64X already supplies a library prefix; the Windows basename above
++    # is complete for both the DLL and its COFF import library.
++    set_target_properties(expat PROPERTIES PREFIX "" IMPORT_PREFIX ""
++        IMPORT_SUFFIX ".lib")
+ else()
+     set(_EXPAT_OUTPUT_NAME expat)
+ endif()

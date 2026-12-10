@@ -10449,7 +10449,7 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-   <library id="xmp-toolkit" version="7.0.0" category="data" timestamp="2026-12-10T20:18:01Z">
+   <library id="xmp-toolkit" version="7.0.0" category="data" timestamp="2026-12-10T20:25:00Z">
       <dependency library="expat" version="2.11.0"/>
       <dependency library="zlib" version="1.4"/>
       <metadata name="Adobe XMP Toolkit" supplier="Adobe Inc." homepage="https://www.adobe.com/devnet/xmp.html" description="Adobe XMP Core 7.0 and XMP Files 7.0, preserved in the DNG SDK 1.7.1 Build 2802 source distribution; BCC64X dynamic producer with managed Expat and zlib." licenseSignal="yellow">
@@ -10600,7 +10600,7 @@
          <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release;{DependencyRoot:expat}\bin\Win64x\Release;{DependencyRoot:zlib}\bin\Win64x\Release;{ENV:PATH}"/>
       </smoke>
    </library>
-   <library id="dng-sdk" version="1.7.1.2802" category="graphics" timestamp="2026-12-10T20:18:01Z">
+   <library id="dng-sdk" version="1.7.1.2802" category="graphics" timestamp="2026-12-10T20:25:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="libjpeg-turbo" version="3.2.1"/>
       <dependency library="libjxl" version="0.13.0"/>
@@ -10719,7 +10719,7 @@
          <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release;{DependencyRoot:libjpeg-turbo}\bin\Win64x\Release;{DependencyRoot:libjxl}\bin\Win64x\Release;{DependencyRoot:zlib}\bin\Win64x\Release;{DependencyRoot:xmp-toolkit}\bin\Win64x\Release;{DependencyRoot:expat}\bin\Win64x\Release;{ENV:PATH}"/>
       </smoke>
    </library>
-   <library id="skia" version="153" category="graphics" timestamp="2026-12-10T19:58:23Z">
+   <library id="skia" version="153" category="graphics" timestamp="2026-12-10T20:25:00Z">
       <dependency library="opengl" version="26.2.1"/>
       <dependency library="zlib" version="1.4"/>
       <dependency library="brotli" version="1.2.1"/>
@@ -11864,7 +11864,7 @@
             <variable name="FreeTypeLibraryName" value="libfreetype"/>
              <variable name="IcuCommonImport" value="libicuuc"/>
              <variable name="IcuI18nImport" value="libicuin"/>
-             <variable name="ExpatLibraryName" value="liblibexpat"/>
+             <variable name="ExpatLibraryName" value="libexpat"/>
             <variable name="SpirvCrossCxxImport" value="libspirv-cross-cxx"/>
             <variable name="PiexLibraryName" value="libpiex"/>
             
@@ -11882,7 +11882,7 @@
             <variable name="FreeTypeLibraryName" value="libfreetyped"/>
              <variable name="IcuCommonImport" value="libicuucd"/>
              <variable name="IcuI18nImport" value="libicuind"/>
-             <variable name="ExpatLibraryName" value="liblibexpatd"/>
+             <variable name="ExpatLibraryName" value="libexpatd"/>
             <variable name="SpirvCrossCxxImport" value="libspirv-cross-cxxd"/>
             <variable name="PiexLibraryName" value="libpiexd"/>
             
@@ -12760,7 +12760,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="expat" version="2.11.0" category="data" timestamp="2026-12-10T14:19:00Z">
+   <library id="expat" version="2.11.0" category="data" timestamp="2026-12-10T20:25:00Z">
       <metadata name="Expat" supplier="Expat Project" homepage="https://libexpat.github.io/" description="Streaming XML parser used as a native dependency by TECkit SFconv and other XML-consuming components." licenseSignal="green">
          <license name="MIT" spdx="MIT" file="COPYING"/>
       </metadata>
@@ -12807,6 +12807,25 @@
             <argument value="--whitespace=nowarn"/>
             <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\native-windows-tests.patch"/>
          </execute>
+         <copy source="{BuildFileDir}\patches\expat\2.11.0\bcc64x-canonical-names.patch" target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-canonical-names.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="canonical-names-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-canonical-names.patch"/>
+         </execute>
+         <execute name="canonical-names-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--no-index"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-canonical-names.patch"/>
+         </execute>
+         <execute name="canonical-names-verify" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--reverse"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-canonical-names.patch"/>
+         </execute>
       </source>
       <build testsAffectBuild="true">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
@@ -12836,14 +12855,14 @@
                 executable="{Tool:cmake}"
                 build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
          <variant name="Release">
-            <variable name="ExpatImportLibraryName" value="liblibexpat"/>
+            <variable name="ExpatImportLibraryName" value="libexpat"/>
             <argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/>
             <argument value="-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
             <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release"/>
             <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release"/>
          </variant>
          <variant name="Debug">
-            <variable name="ExpatImportLibraryName" value="liblibexpatd"/>
+            <variable name="ExpatImportLibraryName" value="libexpatd"/>
             <argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/>
             <argument value="-DCMAKE_C_FLAGS_DEBUG:STRING=-O0"/>
             <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug"/>
@@ -12857,6 +12876,14 @@
                   <environment name="CTEST_PARALLEL_LEVEL" value="{TestJobs}"/>
                   <argument value="--output-on-failure"/>
                </execute>
+               <execute name="clean-installed-bin" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+                  <argument value="-E"/><argument value="rm"/><argument value="-rf"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}"/>
+               </execute>
+               <execute name="clean-installed-lib" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+                  <argument value="-E"/><argument value="rm"/><argument value="-rf"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}"/>
+               </execute>
                <cmake mode="install"
                       executable="{Tool:cmake}"
                       build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
@@ -12864,6 +12891,7 @@
                <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\xmlwf.exe"/>
                <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}" kind="directory"/>
                <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\{ExpatImportLibraryName}.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\{ExpatImportLibraryName}.dll"/>
                <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\expat-{LibraryVersion}\expat-config.cmake"/>
             </perVariant>
             <common>
@@ -12878,7 +12906,7 @@
       </build>
       <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
          <tree source="include" target="include" optional="false"/>
-         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib;.a" optional="false"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/>
          <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe" optional="false"/>
          <tree source="lib\Win64x\{Configuration}\pkgconfig" target="lib\pkgconfig" optional="true"/>
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="false"/>
@@ -12892,7 +12920,7 @@
       </smoke>
    </library>
 
-   <library id="teckit" version="2.5.13" category="text" timestamp="2026-12-10T19:58:23Z">
+   <library id="teckit" version="2.5.13" category="text" timestamp="2026-12-10T20:25:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="expat" version="2.11.0"/>
       <metadata name="TECkit" supplier="SIL Global" homepage="https://software.sil.org/teckit/" description="Text encoding conversion toolkit with runtime engine, mapping compiler, and Unicode conversion utilities." licenseSignal="yellow"/>
@@ -16320,7 +16348,7 @@
         No implicit DEPS synchronization; only BuildEngine-controlled source inputs.
         PDFium BCC64X and external-Skia adapters remain required before it can pass.
         Never mark this package ready merely because its source was downloaded. -->
-   <library id="pdfium" version="2025.11.19" category="documentation" timestamp="2026-12-10T19:58:23Z">
+   <library id="pdfium" version="2025.11.19" category="documentation" timestamp="2026-12-10T20:25:00Z">
       <dependency library="abseil" version="20260817.0"/>
        <dependency library="fast_float" version="8.3.3"/>
       <dependency library="skia" version="153"/>

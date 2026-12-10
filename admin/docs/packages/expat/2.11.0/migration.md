@@ -70,3 +70,8 @@ Patch contexts were checked against the new tagged source, with sequential appli
 ## Native validation
 
 Run the normal version-specific BuildEngine lifecycle and inspect source, build, tests, validation, install, metadata, publish, documentation and ready evidence. Verify the dynamic DLL/import-library naming, dependency closure and consumer smokes; do not infer success from the source review.
+
+
+## Canonical Windows artifact names
+
+Expat 2.11.0 uses libexpat.dll/libexpat.lib (Release) and libexpatd.dll/libexpatd.lib (Debug). The version-specific patch retains the upstream output basename and removes redundant CMake prefixes. Native exports are regenerated; previous variant installation directories are cleaned before install. XMP binds exact import paths, Skia uses the corrected names, and the complete active reverse closure is invalidated. Historical Expat contracts are unchanged. Native build and PE import validation remain pending.
