@@ -1951,7 +1951,7 @@
       </smoke>
    </library>
 
-   <library id="libzip" version="1.12.1" category="archive" timestamp="2026-12-10T19:58:23Z">
+   <library id="libzip" version="1.12.1" category="archive" timestamp="2026-12-10T20:18:01Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="xz" version="5.8.5"/>
       <dependency library="zstd" version="1.6.0"/>
@@ -1975,6 +1975,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
          <environment name="CB_LLVM_AR" value="{Tool:llvm-ar}"/>
          <environment name="CB_LLVM_RANLIB" value="{Tool:llvm-ranlib}"/>
+         <argument value="--fresh"/>
          <argument value="-G"/>
          <argument value="Ninja"/>
          <argument value="-Wno-dev"/>
@@ -9731,7 +9732,7 @@
       <environment name="CB_BDS" value="{BDS}"/>
    </smoke>
 </library>
-   <library id="freetype" version="2.15.0" category="text" timestamp="2026-12-10T19:58:23Z">
+   <library id="freetype" version="2.15.0" category="text" timestamp="2026-12-10T20:18:01Z">
    <dependency library="zlib" version="1.4"/>
    <dependency library="bzip2" version="1.0.8"/>
    <dependency library="brotli" version="1.2.1"/>
@@ -9759,6 +9760,7 @@
       <!-- The BCC64X toolchain derives the SDK rc.exe and its include roots from this managed tool. -->
       <environment name="CB_WINDOWS_RC" value="{Tool:windows-rc}"/>
 
+      <argument value="--fresh"/>
       <argument value="-G"/>
       <argument value="Ninja"/>
       <argument value="-Wno-dev"/>
@@ -9790,6 +9792,11 @@
          value="-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:zlib};{DependencyRoot:bzip2};{DependencyRoot:brotli};{DependencyRoot:libpng};{DependencyRoot:harfbuzz}"/>
 
       <!-- Bind the exact variant's import libraries, not host/system search results. -->
+      <argument value="-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include"/>
+      <argument value="-DZLIB_LIBRARY_RELEASE:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Release\libz.lib"/>
+      <argument value="-DZLIB_LIBRARY_DEBUG:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Debug\libzd.lib"/>
+      <argument value="-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\{Configuration}\libz{DebugPostfix}.lib"/>
+      <require path="{DependencyRoot:zlib}\lib\Win64x\{Configuration}\libz{DebugPostfix}.lib"/>
       <argument value="-DHarfBuzz_LIBRARY:FILEPATH={DependencyRoot:harfbuzz}\lib\Win64x\{Configuration}\libharfbuzz{DebugPostfix}.lib"/>
       <argument value="-DHarfBuzz_INCLUDE_DIR:PATH={DependencyRoot:harfbuzz}\include\harfbuzz"/>
       <argument value="-DBZIP2_LIBRARY_RELEASE:FILEPATH={DependencyRoot:bzip2}\lib\Win64x\Release\libbzip2.lib"/>
@@ -10442,7 +10449,7 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-   <library id="xmp-toolkit" version="7.0.0" category="data" timestamp="2026-12-10T19:58:23Z">
+   <library id="xmp-toolkit" version="7.0.0" category="data" timestamp="2026-12-10T20:18:01Z">
       <dependency library="expat" version="2.11.0"/>
       <dependency library="zlib" version="1.4"/>
       <metadata name="Adobe XMP Toolkit" supplier="Adobe Inc." homepage="https://www.adobe.com/devnet/xmp.html" description="Adobe XMP Core 7.0 and XMP Files 7.0, preserved in the DNG SDK 1.7.1 Build 2802 source distribution; BCC64X dynamic producer with managed Expat and zlib." licenseSignal="yellow">
@@ -10549,6 +10556,7 @@
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
          <environment name="CB_WINDOWS_RC" value="{Tool:windows-rc}"/>
+         <argument value="--fresh"/>
          <argument value="-G"/><argument value="Ninja"/>
          <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
          <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
@@ -10592,7 +10600,7 @@
          <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release;{DependencyRoot:expat}\bin\Win64x\Release;{DependencyRoot:zlib}\bin\Win64x\Release;{ENV:PATH}"/>
       </smoke>
    </library>
-   <library id="dng-sdk" version="1.7.1.2802" category="graphics" timestamp="2026-12-10T19:58:23Z">
+   <library id="dng-sdk" version="1.7.1.2802" category="graphics" timestamp="2026-12-10T20:18:01Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="libjpeg-turbo" version="3.2.1"/>
       <dependency library="libjxl" version="0.13.0"/>
@@ -10667,6 +10675,7 @@
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
          <environment name="CB_WINDOWS_RC" value="{Tool:windows-rc}"/>
+         <argument value="--fresh"/>
          <argument value="-G"/><argument value="Ninja"/>
          <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
          <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
@@ -14580,7 +14589,7 @@
          <argument value="-DPoDoFo_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\podofo"/>
       </smoke>
    </library>
-   <library id="podofo" version="1.1.2" category="documentation" timestamp="2026-12-10T19:58:23Z">
+   <library id="podofo" version="1.1.2" category="documentation" timestamp="2026-12-10T20:18:01Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="openssl" version="3.5.10"/>
       <dependency library="freetype" version="2.15.0"/>
@@ -14783,6 +14792,7 @@
          <environment name="CB_WINDOWS_RC" value="{Tool:windows-rc}"/>
          <environment name="CB_LLVM_AR" value="{Tool:llvm-ar}"/>
          <environment name="CB_LLVM_RANLIB" value="{Tool:llvm-ranlib}"/>
+         <argument value="--fresh"/>
          <argument value="-G"/>
          <argument value="Ninja"/>
          <argument value="-Wno-dev"/>
@@ -15454,7 +15464,7 @@
    </library>
 
 
-   <library id="openxlsx" version="0.5.1" category="data" timestamp="2026-12-10T19:58:23Z">
+   <library id="openxlsx" version="0.5.1" category="data" timestamp="2026-12-10T20:18:01Z">
       <dependency library="pugixml" version="1.16"/>
       <dependency library="libzip" version="1.12.1"/>
       <dependency library="boost" version="1.92.0"/>
@@ -15510,6 +15520,7 @@
       <build testsAffectBuild="false">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="--fresh"/>
          <argument value="-G"/><argument value="Ninja"/><argument value="-Wno-dev"/>
          <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
          <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
@@ -18463,7 +18474,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="imgui" version="1.93.0" category="graphics" timestamp="2026-12-10T19:58:23Z">
+   <library id="imgui" version="1.93.0" category="graphics" timestamp="2026-12-10T20:18:01Z">
       <dependency library="sdl2" version="2.32.10"/>
       <dependency library="glew" version="2.3.1"/>
       <dependency library="opengl" version="26.2.1"/>
@@ -18485,6 +18496,7 @@
       <build testsAffectBuild="false">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="--fresh"/>
          <argument value="-G"/><argument value="Ninja"/>
          <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
          <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
@@ -18522,7 +18534,7 @@
          <argument value="-DIMGUI_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="implot" version="1.1" category="graphics" timestamp="2026-12-10T19:58:23Z">
+   <library id="implot" version="1.1" category="graphics" timestamp="2026-12-10T20:18:01Z">
       <extension type="package" library="imgui" version="1.93.0"/>
       <metadata name="ImPlot" supplier="Evan Pezent and contributors" homepage="https://github.com/epezent/implot" description="Immediate-mode plotting extension for Dear ImGui, with native 2D graphs, histograms, heatmaps and interactive axes." artifactType="shared" licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\implot\LICENSE"/>
@@ -18540,6 +18552,7 @@
       <build testsAffectBuild="false">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="--fresh"/>
          <argument value="-G"/><argument value="Ninja"/>
          <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
          <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
@@ -19844,7 +19857,7 @@
          <argument value="-DZLIB_PACKAGE_ROOT:PATH={DependencyRoot:zlib}"/>
       </smoke>
    </library>
-   <library id="cgal" version="6.2.1" category="math" timestamp="2026-12-10T19:58:23Z">
+   <library id="cgal" version="6.2.1" category="math" timestamp="2026-12-10T20:18:01Z">
       <dependency library="boost" version="1.92.0"/>
       <metadata name="CGAL" supplier="CGAL contributors" homepage="https://github.com/CGAL/cgal" description="CGAL geometry kernel evaluation only; GPL algorithms require separate commercial or GPL terms." licenseSignal="yellow" artifactType="interface">
          <license name="LGPL-3.0-or-later and GPL-3.0-or-later by source file" file="licenses\cgal\LICENSE"/>
@@ -19863,6 +19876,7 @@
       <build testsAffectBuild="false">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="--fresh"/>
          <argument value="-G"/><argument value="Ninja"/>
          <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
          <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
@@ -20443,7 +20457,7 @@
          <argument value="-Ddirectxmesh_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\directxmesh"/>
       </smoke>
    </library>
-   <library id="directxtex" version="2.1.1" category="image" timestamp="2026-12-10T19:58:23Z">
+   <library id="directxtex" version="2.1.1" category="image" timestamp="2026-12-10T20:18:01Z">
       <dependency library="directxmath" version="3.21"/>
       <dependency library="directx-headers" version="1.619.1"/>
       <dependency library="openexr" version="3.5.4"/>
@@ -20516,6 +20530,7 @@
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
          <environment name="CB_WINDOWS_RC" value="{Tool:windows-rc}"/>
+         <argument value="--fresh"/>
          <argument value="-G"/><argument value="Ninja"/>
          <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
          <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
