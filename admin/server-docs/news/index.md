@@ -8,6 +8,16 @@ A chronological engineering account of BuildEngine's growth from an August BCC64
 
 ## Timeline (newest first)
 
+- **[2026-12-10](/news/2026-12-10/)** — Thirteen new versioned integrations, version-specific patches and libpqxx rebuilt configuration (**126 libraries / 175 retained versions**)
+
+- **[2026-12-09](/news/2026-12-09/)** — Structural projection acceptance suite and LLVM readobj provisioning
+
+- **[2026-12-07](/news/2026-12-07/)** — BCC64X-specific PE dependency scanning and standalone generator acceptance project
+
+- **[2026-12-06](/news/2026-12-06/)** — Version-exact REST dependency history, GitHub release comparison and checksum-ready StackBuilder archives
+
+- **[2026-12-05](/news/2026-12-05/)** — Online package selection, SHA-256 verified downloads, PostgreSQL archive metadata and persistent UTC CVE scheduling
+
 - **[2026-12-04](/news/2026-12-04/)** — BuildEngine **2.0.0**: BCC64X **Win64x** installation migration, clean regeneration of library and StackBuilder ZIP caches, status-preserving PostgreSQL reset, English Stack Package Manager, structured notification details and expanded XLSX/PDF reports with project owners, dependency-linked CVEs and criticality transitions (**build and test validation completed**)
 
 - **[2026-12-03](/news/2026-12-03/)** — CompareTest: 384,860 cadastral records, 10,853 street files, Boost.Filesystem, Boost.Iostreams and oneTBB; 25/25 byte-exact native checks, 19/25 runs below one second, 971.489 ms mean (extended tuned series) (**126 libraries / 162 retained versions**)
@@ -87,7 +97,8 @@ Each news item reports **distinct libraries** (unique logical library IDs) and *
 | 22 Nov, after NVIDIA GDeflate source correction | 117 | 153 |
 | 28 Nov | 118 | 154 |
 | 30 Nov, XML catalog | 127 | 163 |
-| 03 Dec, current XML catalog | 126 | 162 |
+| 03 Dec, XML catalog | 126 | 162 |
+| 10 Dec, XML catalog | 126 | 175 |
 
 The first schema-3 version had just one pugiXML entry earlier on 24 August; the end-of-day schema-4 count was two. The feasibility study examined approximately twenty libraries before the initial Admin library catalog was established.
 
