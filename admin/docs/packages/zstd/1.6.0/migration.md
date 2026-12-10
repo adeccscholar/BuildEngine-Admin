@@ -4,7 +4,7 @@
 
 **Contract identity:** `zstd@1.6.0` · **Category:** compression · **Target:** RAD Studio 13 / native BCC64X / Win64x.
 
-**Status (10 December 2026):** source-level integration review; native build, archive extraction, upstream test, installation, ABI and consumer smoke results **[not verified]**. No PASS evidence is claimed. This coordinate is added alongside `zstd@1.5.7`, whose declaration and dependencies remain unchanged.
+**Status (10 December 2026):** the native BuildEngine run recorded in `BuildLog_20261210_152823_682` completed source acquisition, extraction, Release/Debug compilation and both upstream validation runs. CMake installation completed for both configurations, but the subsequent contract check failed on the outdated per-configuration export filename. The corrected installation contract, publication, consumer smoke, ABI and final readiness remain **[not verified]**. This coordinate is added alongside `zstd@1.5.7`, whose declaration and dependencies remain unchanged.
 
 ## Source and reproducibility
 
@@ -13,7 +13,7 @@
 - SHA-256: `2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8`
 - [Previous integration guide](/package/zstd/1.5.7/migration)
 
-The declared archive extraction root and the following source gates are checked by BuildEngine. Source file positions were inspected in the tagged upstream repository; archive bytes were not downloaded in the review environment.
+The declared archive extraction root and the following source gates are checked by BuildEngine. Source file positions were inspected in the tagged upstream repository; the native run subsequently completed archive acquisition and extraction.
 
 - `LICENSE`
 - `COPYING`
@@ -87,6 +87,20 @@ No version-specific source patches are required by the declared integration prof
 - `-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0`
 - `-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug`
 - `-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug`
+
+## CMake package export layout in 1.6.0
+
+Upstream [ZstdPackage.cmake](https://github.com/meta/zstd/blob/v1.6.0/build/cmake/CMakeModules/ZstdPackage.cmake) installs distinct export sets for the shared library, static library (if enabled) and interface target. [lib/CMakeLists.txt](https://github.com/meta/zstd/blob/v1.6.0/build/cmake/lib/CMakeLists.txt) declares `libzstd` as an interface target and `libzstd_shared` as the native shared target. The interface export does not own configuration-specific binary artifacts.
+
+The production profile therefore requires the following package files under `lib/Win64x/{Configuration}/cmake/zstd`:
+
+- `zstdConfig.cmake`
+- `zstdConfigVersion.cmake`
+- `zstdTargets.cmake`
+- `zstdTargets_shared.cmake`
+- `zstdTargets_shared-release.cmake` or `zstdTargets_shared-debug.cmake`, according to the build configuration.
+
+The previous `zstdTargets-{CMakeExportConfiguration}.cmake` requirement belonged to the old export layout. It is replaced by the two shared-export requirements, not removed without replacement. The package configuration includes the available shared/static exports and then the interface export. The consumer smoke still uses `zstd::libzstd_shared` and remains unchanged.
 
 ## Native validation
 

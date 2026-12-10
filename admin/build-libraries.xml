@@ -1167,7 +1167,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
-   <library id="zstd" version="1.6.0" category="compression" timestamp="2026-12-10T14:19:00Z">
+   <library id="zstd" version="1.6.0" category="compression" timestamp="2026-12-10T16:24:00Z">
       <metadata description="High-performance lossless compression library implementing the Zstandard format." licenseSignal="green" name="Zstandard" supplier="Meta Platforms and contributors" homepage="https://github.com/facebook/zstd"/>
       <source>
          <!-- Official upstream source release asset with published SHA-256.
@@ -1288,7 +1288,8 @@
                <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\zstd\zstdConfig.cmake"/>
                <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\zstd\zstdConfigVersion.cmake"/>
                <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\zstd\zstdTargets.cmake"/>
-               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\zstd\zstdTargets-{CMakeExportConfiguration}.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\zstd\zstdTargets_shared.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\zstd\zstdTargets_shared-{CMakeExportConfiguration}.cmake"/>
                <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\libzstd.pc"/>
             </perVariant>
             <common>
