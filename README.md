@@ -52,7 +52,7 @@ This separation is binding.
 
 `admin/build-libraries.xml` is the **single normative library and dependency contract**.
 
-**Current declared catalog (10 December 2026):** XML schema 17 contains **170 versioned library records across 126 logical library IDs**, including 134 records without `supersededBy`. Eight new versions are registered in parallel with their predecessors; no existing coordinates or dependency declarations were changed. These totals describe the declared integration contract, not completed native builds. Always use the XML for effective coordinates and dependency relationships.
+**Current declared catalog (10 December 2026):** XML schema 17 contains **175 versioned library records across 126 logical library IDs**, including 139 records without `supersededBy`. Thirteen new versions were registered in parallel with their predecessors across the two update phases. The explicitly requested libpqxx 8.0.2 rebuild now uses libpq 18.7; all other existing XML coordinates remain unchanged by phase 2. These totals describe the declared integration contract, not completed native builds. Always use the XML for effective coordinates and dependency relationships.
 
 The catalog covers database clients, XML, PDF and document processing, text shaping and Unicode, test frameworks, graphics, image and video processing, compression, networking, middleware, OCR, numerical computing, and native parallelism. [Complete library catalog](admin/server-docs/libraries.md) · [Migration guides](admin/docs/packages/README.md).
 

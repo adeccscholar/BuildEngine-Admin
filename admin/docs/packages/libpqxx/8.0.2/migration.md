@@ -1,3 +1,35 @@
+## Updated BuildEngine contract (10 December 2026)
+
+**Declared rebuild against libpq 18.7; native results [not verified].**
+
+The latest released upstream version remains libpqxx 8.0.2. Upstream 8.1.0 is not a released tag at the time of this review. This explicitly requested rebuild changes the existing `libpqxx@8.0.2` extension coordinate from libpq 18.6 to libpq 18.7 and advances only its contract timestamp. No invented upstream version or separate product is introduced. The prior pinned source, BCC64X patch, C++23 DLL build and smoke settings are preserved.
+
+### Complete transitive dependencies
+
+```mermaid
+flowchart LR
+   N0["libpqxx@8.0.2"]
+   N1["libpq@18.7"]
+   N2["openssl@3.5.10"]
+   N3["zlib@1.4"]
+   N4["brotli@1.2.1"]
+   N5["zstd@1.6.0"]
+   N2 --> N3
+   N2 --> N4
+   N2 --> N5
+   N1 --> N2
+   N1 --> N3
+   N0 -. extends .-> N1
+```
+
+**Direct extension:** `libpq@18.7`.
+
+The catalog has no other library declaration depending on `libpqxx@8.0.2`. External StackBuilder files or archived lock files were not inspected and can still pin the earlier libpq/OpenSSL stack. Such a stack must be reconciled explicitly, not silently rewritten; the schema cannot represent two differently built packages with the identical upstream coordinate.
+
+---
+
+## Historical integration notes (previous libpq 18.6 contract)
+
 ## Updated BuildEngine contract (10 November 2026)
 
 **Declared configuration; no new test PASS.**

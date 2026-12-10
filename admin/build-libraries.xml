@@ -5918,6 +5918,20 @@
       <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include"/><files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib"/><files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll"/><cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake"/></publish>
       <smoke id="consumer" source="smokes\sqlite\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="sqlite-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/></smoke>
    </library>
+   <library id="sqlite" version="3.55.0" category="database" timestamp="2026-12-10T19:06:00Z">
+      <metadata name="SQLite" supplier="SQLite Consortium" homepage="https://www.sqlite.org/" description="Embedded relational database engine providing a self-contained SQL database in a single library." licenseSignal="green"><license name="Public Domain" spdx="blessing"/></metadata>
+      <security>
+         <repository url="https://github.com/sqlite/sqlite.git" ref="version-{LibraryVersion}"/>
+      </security>
+      <source><download url="https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz" archive="sqlite-autoconf-3550000.tar.gz" sha256="1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8"/><extract format="libarchive" root="sqlite-autoconf-3550000"><require path="sqlite3.c"/><require path="sqlite3.h"/><require path="sqlite3ext.h"/></extract></source>
+      <build testsAffectBuild="false"><argument value="-G"/><argument value="Ninja"/><argument value="--fresh"/><argument value="-DSQLITE_SOURCE_DIR:PATH={Workspace}"/><argument value="-DBCC64X_EXECUTABLE:FILEPATH={Tool:bcc64x}"/><argument value="-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/><argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib\Win64x\{Configuration}"/><argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin\Win64x\{Configuration}"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{BuildFileDir}\cmake\sqlite" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/><cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><variable name="BaseName" value="sqlite3"/><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/></variant><variant name="Debug"><variable name="BaseName" value="sqlite3d"/><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/></variant>
+         <install><perVariant><cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/><copy source="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin\Win64x\{Configuration}" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}" recursive="true" overwrite="true"/><copy source="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\Win64x\{Configuration}" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}" recursive="true" overwrite="true"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\{BaseName}.dll"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\{BaseName}.lib"/></perVariant><common><copy source="{Workspace}\sqlite3.h" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\sqlite3.h" overwrite="true"/><copy source="{Workspace}\sqlite3ext.h" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\sqlite3ext.h" overwrite="true"/></common></install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include"/><files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib"/><files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll"/><cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake"/></publish>
+      <smoke id="consumer" source="smokes\sqlite\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="sqlite-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/></smoke>
+   </library>
 
 <library id="libpq" version="18.6" category="database" timestamp="2026-11-07T17:24:00Z">
       <dependency library="openssl" version="3.5.9"/>
@@ -6300,8 +6314,8 @@
       </smoke>
    </library>
 
-   <library id="libpqxx" version="8.0.2" category="database" timestamp="2026-11-07T17:24:00Z">
-      <extension type="package" library="libpq" version="18.6"/>
+   <library id="libpqxx" version="8.0.2" category="database" timestamp="2026-12-10T19:06:00Z">
+      <extension type="package" library="libpq" version="18.7"/>
       <metadata name="libpqxx" supplier="libpqxx project" homepage="https://pqxx.org/development/libpqxx/" description="Modern C++ client API for PostgreSQL built on the official libpq C client library." licenseSignal="green">
          <license name="BSD-3-Clause" file="COPYING"/>
       </metadata>
@@ -6766,6 +6780,54 @@
       <source>
          <download url="https://github.com/tesseract-ocr/tesseract/archive/7e548e6eff172f38f97664afe7f7ce40db36c8d6.zip" archive="tesseract-7e548e6eff172f38f97664afe7f7ce40db36c8d6.zip"/>
          <extract format="zip" root="tesseract-7e548e6eff172f38f97664afe7f7ce40db36c8d6"><require path="CMakeLists.txt"/><require path="include\tesseract\baseapi.h"/><require path="LICENSE"/></extract><copy source="{BuildFileDir}\patches\tesseract\5.5.4\bcc64x-runtime-install.patch" target="{Workspace}\.buildengine\patches\bcc64x-runtime-install.patch" overwrite="true" preserveCurrentArtifact="true"/><execute name="runtime-patch-check" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\bcc64x-runtime-install.patch"/></execute><execute name="runtime-patch-apply" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\bcc64x-runtime-install.patch"/></execute>
+      <download url="https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata" archive="tessdata-fast-eng-87416418657359cb625c412a48b6e1d6d41c29bd.traineddata" sha256="7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"/>
+         <copy source="{CurrentArtifact}" target="{Workspace}\tessdata\eng.traineddata" overwrite="true" preserveCurrentArtifact="true"/>
+         <download url="https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/deu.traineddata" archive="tessdata-fast-deu-87416418657359cb625c412a48b6e1d6d41c29bd.traineddata"/>
+         <copy source="{CurrentArtifact}" target="{Workspace}\tessdata\deu.traineddata" overwrite="true" preserveCurrentArtifact="true"/>
+         <require path="{Workspace}\tessdata\deu.traineddata"/>
+      </source>
+      <build testsAffectBuild="false">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/><argument value="-Wno-dev"/><argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/><argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/><argument value="-DBUILD_TRAINING_TOOLS:BOOL=OFF"/><argument value="-DBUILD_TESTS:BOOL=OFF"/>
+         <argument value="-DOPENMP_BUILD:BOOL=OFF"/><argument value="-DENABLE_NATIVE:BOOL=OFF"/><argument value="-DENABLE_PRECOMPILED_HEADERS:BOOL=OFF"/><argument value="-DENABLE_CCACHE:BOOL=OFF"/>
+         <argument value="-DDISABLE_TIFF:BOOL=ON"/><argument value="-DDISABLE_ARCHIVE:BOOL=ON"/><argument value="-DDISABLE_CURL:BOOL=ON"/>
+         <argument value="-DLeptonica_DIR:PATH={DependencyRoot:leptonica}\lib\Win64x\{Configuration}\cmake\leptonica"/>
+         <argument value="-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:leptonica}"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/><argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/><argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/><argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/><argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug"/></variant>
+         <install>
+            <perVariant><cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\tesseract\TesseractConfig.cmake"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}" kind="directory"/>
+            </perVariant>
+            <common><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\tesseract\baseapi.h"/><copy source="{Workspace}\LICENSE" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE" overwrite="true"/><copy source="{Workspace}\tessdata\eng.traineddata" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\tessdata\eng.traineddata" overwrite="true"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\tessdata\eng.traineddata"/><copy source="{Workspace}\tessdata\deu.traineddata" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\tessdata\deu.traineddata" overwrite="true"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\tessdata\deu.traineddata"/></common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include"/><files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib"/><files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe"/><cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake"/></publish>
+      <smoke id="consumer" scope="package" source="smokes\tesseract\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="tesseract-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><environment name="PATH" value="{ENV:PATH}"/>
+         <argument value="-DLeptonica_DIR:PATH={DependencyRoot:leptonica}\lib\Win64x\Release\cmake\leptonica"/>
+         <argument value="-DTesseract_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\tesseract"/>
+      </smoke>
+   <smoke id="ocr" scope="package" source="smokes\tesseract\ocr" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="tesseract-ocr-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><environment name="PATH" value="{ENV:PATH}"/>
+         <argument value="-DLeptonica_DIR:PATH={DependencyRoot:leptonica}\lib\Win64x\Release\cmake\leptonica"/>
+         <argument value="-DTesseract_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\tesseract"/>
+         <argument value="-DOCR_TESSDATA_DIRECTORY:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\tessdata"/>
+      </smoke>
+   </library>
+   <library id="tesseract" version="5.5.5" category="text" timestamp="2026-12-10T19:06:00Z">
+      <dependency library="leptonica" version="1.87.0"/>
+      <metadata name="Tesseract OCR" supplier="Tesseract OCR Project" homepage="https://github.com/tesseract-ocr/tesseract" description="Dynamically linked C++ OCR engine; language traineddata is provisioned and licensed separately." licenseSignal="yellow"><license name="Apache License 2.0" spdx="Apache-2.0" file="LICENSE"/></metadata>
+      <security><repository url="https://github.com/tesseract-ocr/tesseract.git" ref="5.5.5" commit="4292f6890aa86ef64eba32090358f40f69dd6d28"/></security>
+      <source>
+         <download url="https://github.com/tesseract-ocr/tesseract/archive/4292f6890aa86ef64eba32090358f40f69dd6d28.zip" archive="tesseract-4292f6890aa86ef64eba32090358f40f69dd6d28.zip"/>
+         <extract format="zip" root="tesseract-4292f6890aa86ef64eba32090358f40f69dd6d28"><require path="CMakeLists.txt"/><require path="include\tesseract\baseapi.h"/><require path="LICENSE"/></extract><copy source="{BuildFileDir}\patches\tesseract\5.5.5\bcc64x-runtime-install.patch" target="{Workspace}\.buildengine\patches\bcc64x-runtime-install.patch" overwrite="true" preserveCurrentArtifact="true"/><execute name="runtime-patch-check" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\bcc64x-runtime-install.patch"/></execute><execute name="runtime-patch-apply" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\bcc64x-runtime-install.patch"/></execute>
       <download url="https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata" archive="tessdata-fast-eng-87416418657359cb625c412a48b6e1d6d41c29bd.traineddata" sha256="7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"/>
          <copy source="{CurrentArtifact}" target="{Workspace}\tessdata\eng.traineddata" overwrite="true" preserveCurrentArtifact="true"/>
          <download url="https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/deu.traineddata" archive="tessdata-fast-deu-87416418657359cb625c412a48b6e1d6d41c29bd.traineddata"/>
@@ -9096,6 +9158,305 @@
                   source="{Workspace}\src\hb-subset-depend.h"
                   target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\harfbuzz\hb-subset-depend.h"
                   overwrite="true"/>
+
+               <copy
+                  source="{Workspace}\COPYING"
+                  target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING"
+                  overwrite="true"/>
+
+               <require
+                  path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\harfbuzz"
+                  kind="directory"/>
+
+               <require
+                  path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\harfbuzz\hb.h"/>
+
+               <require
+                  path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\harfbuzz\hb-subset.h"/>
+
+               <require
+                  path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\harfbuzz\hb-subset-serialize.h"/>
+
+               <require
+                  path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\harfbuzz\hb-subset-depend.h"/>
+
+               <require
+                  path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING"/>
+            </common>
+         </install>
+
+      </build>
+
+      <publish
+         root="Win64x"
+         configuration="Release"
+         consumer="{BuildFileDir}\cmake\consumer">
+
+         <tree
+            source="include"
+            target="include"
+            optional="true"/>
+
+         <files
+            source="lib\Win64x\{Configuration}"
+            target="lib"
+            extensions=".lib"
+            optional="true"/>
+
+         <files
+            source="bin\Win64x\{Configuration}"
+            target="bin"
+            extensions=".dll;.exe;.pdb"
+            optional="true"/>
+
+         <tree
+            source="lib\Win64x\{Configuration}\pkgconfig"
+            target="lib\pkgconfig"
+            optional="true"/>
+
+         <cmake
+            source="lib\Win64x\{Configuration}\cmake"
+            target="lib\cmake"
+            optional="true"/>
+      </publish>
+
+      <smoke
+         id="consumer"
+         source="smokes\harfbuzz\consumer"
+         configuration="Release"
+         cmake="{Tool:cmake}"
+         ninja="{Tool:ninja}"
+         toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"
+         executable="harfbuzz-consumer.exe">
+
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+      </smoke>
+
+      <smoke scope="package"
+         id="consumer"
+         source="smokes\harfbuzz\consumer"
+         configuration="Debug"
+         cmake="{Tool:cmake}"
+         ninja="{Tool:ninja}"
+         toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"
+         executable="harfbuzz-consumer.exe">
+
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-Dharfbuzz_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\harfbuzz"/>
+      </smoke>
+   </library>
+   <library id="harfbuzz" version="15.2.0" category="text" timestamp="2026-12-10T19:06:00Z">
+
+      <metadata
+         name="HarfBuzz"
+         supplier="HarfBuzz Project"
+         homepage="https://harfbuzz.github.io/" description="Text shaping engine that converts Unicode text into positioned glyph sequences for complex scripts." licenseSignal="yellow">
+         <license
+            name="Old MIT"
+            spdx="MIT"
+            file="COPYING"/>
+      </metadata>
+
+      <security>
+         <repository
+            url="https://github.com/harfbuzz/harfbuzz.git"
+            ref="15.2.0" commit="ed51d202cfd0c29372d3ee056eb0dc715688a410"/>
+      </security>
+
+      <source>
+         <download
+            url="https://github.com/harfbuzz/harfbuzz/releases/download/{LibraryVersion}/harfbuzz-{LibraryVersion}.tar.xz"
+            archive="harfbuzz-{LibraryVersion}.tar.xz"
+            sha256="e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb"/>
+
+         <extract
+            format="libarchive"
+            root="harfbuzz-{LibraryVersion}">
+            <require path="CMakeLists.txt"/>
+            <require path="meson.build"/>
+            <require path="src\hb.h"/>
+            <require path="src\hb-subset.h"/>
+            <require path="src\hb-subset-serialize.h"/>
+            <require path="src\hb-subset-depend.h"/>
+            <require path="src\harfbuzz-config.cmake.in"/>
+            <require path="COPYING"/>
+         </extract>
+
+         <!-- Verified source contexts against HarfBuzz 15.2.0 CMakeLists.txt. -->
+         <copy source="{BuildFileDir}\patches\harfbuzz\15.2.0\bcc64x-canonical-dll-names.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-canonical-dll-names.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="dll-names-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--check"/><argument value="--no-index"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-canonical-dll-names.patch"/>
+         </execute>
+         <execute name="dll-names-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--no-index"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-canonical-dll-names.patch"/>
+         </execute>
+         <execute name="dll-names-verify" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--reverse"/><argument value="--check"/><argument value="--no-index"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-canonical-dll-names.patch"/>
+         </execute>
+      </source>
+
+      <build>
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+
+         <argument value="-G"/>
+         <argument value="Ninja"/>
+         <argument value="-Wno-dev"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+
+         <!--
+            Explicit dependency policy:
+            HarfBuzz is the producer below FreeType and therefore must not
+            discover FreeType or optional platform frameworks automatically.
+         -->
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+
+         <argument value="-DHB_HAVE_FREETYPE:BOOL=OFF"/>
+         <argument value="-DHB_HAVE_CAIRO:BOOL=OFF"/>
+         <argument value="-DHB_HAVE_GRAPHITE2:BOOL=OFF"/>
+         <argument value="-DHB_HAVE_GLIB:BOOL=OFF"/>
+         <argument value="-DHB_HAVE_ICU:BOOL=OFF"/>
+         <argument value="-DHB_HAVE_GOBJECT:BOOL=OFF"/>
+         <argument value="-DHB_HAVE_INTROSPECTION:BOOL=OFF"/>
+
+         <argument value="-DHB_HAVE_UNISCRIBE:BOOL=OFF"/>
+         <argument value="-DHB_HAVE_GDI:BOOL=OFF"/>
+         <argument value="-DHB_HAVE_DIRECTWRITE:BOOL=OFF"/>
+
+         <!-- Core shaping + subset required by Skia. -->
+         <argument value="-DHB_BUILD_SUBSET:BOOL=ON"/>
+
+         <!--
+            Keep the first package contract narrow and deterministic.
+            Raster/vector/GPU are independent newer HarfBuzz modules and are
+            not required by Skia's shaping/subsetting dependency.
+         -->
+         <argument value="-DHB_BUILD_RASTER:BOOL=OFF"/>
+         <argument value="-DHB_BUILD_VECTOR:BOOL=OFF"/>
+         <argument value="-DHB_BUILD_GPU:BOOL=OFF"/>
+         <argument value="-DHB_BUILD_GPU_DEMO:STRING=OFF"/>
+
+         <!-- Utilities require additional optional dependencies. -->
+         <argument value="-DHB_BUILD_UTILS:BOOL=OFF"/>
+
+         <cmake
+            mode="configure"
+            executable="{Tool:cmake}"
+            source="{Workspace}"
+            build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+
+         <cmake
+            mode="build"
+            executable="{Tool:cmake}"
+            build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+
+         <variant name="Release">
+            <variable name="CMakeExportConfiguration" value="release"/>
+            <variable name="DebugPostfix" value=""/>
+
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/>
+            <argument value="-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
+            <argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
+
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release"/>
+         </variant>
+
+         <variant name="Debug">
+            <variable name="CMakeExportConfiguration" value="debug"/>
+            <variable name="DebugPostfix" value="d"/>
+
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/>
+            <argument value="-DCMAKE_C_FLAGS_DEBUG:STRING=-O0"/>
+            <argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/>
+
+            <argument value="-DCMAKE_DEBUG_POSTFIX:STRING=d"/>
+
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug"/>
+         </variant>
+
+         <install>
+            <perVariant>
+               <!-- Do not retain DLLs/import libraries from an earlier naming contract. -->
+               <execute name="clean-installed-bin" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+                  <argument value="-E"/><argument value="rm"/><argument value="-rf"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}"/>
+               </execute>
+               <execute name="clean-installed-lib" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+                  <argument value="-E"/><argument value="rm"/><argument value="-rf"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}"/>
+               </execute>
+               <cmake
+                  mode="install"
+                  executable="{Tool:cmake}"
+                  build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+
+               <!--
+                  HarfBuzz' CMake export contains Threads::Threads in the
+                  public link interface when CMake detects pthread support.
+
+                  The upstream generated package file does not call
+                  find_dependency(Threads), so preserve the generated export
+                  as harfbuzzTargets.cmake and install a small package wrapper
+                  as harfbuzzConfig.cmake.
+               -->
+               <copy
+                  source="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\harfbuzz\harfbuzzConfig.cmake"
+                  target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\harfbuzz\harfbuzzTargets.cmake"
+                  overwrite="true"/>
+
+               <copy
+                  source="{BuildFileDir}\cmake\harfbuzz\harfbuzzConfig.cmake"
+                  target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\harfbuzz\harfbuzzConfig.cmake"
+                  overwrite="true"/>
+
+               <require
+                  path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}"
+                  kind="directory"/>
+
+               <require
+                  path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}"
+                  kind="directory"/>
+
+               <require
+                  path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\harfbuzz"
+                  kind="directory"/>
+
+               <require
+                  path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\harfbuzz\harfbuzzConfig.cmake"/>
+
+               <require
+                  path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\harfbuzz\harfbuzzTargets.cmake"/>
+
+               <require
+                  path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\harfbuzz\harfbuzzConfig-{CMakeExportConfiguration}.cmake"/>
+
+               <require
+                  path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig"
+                  kind="directory"/>
+
+               <!-- Check the actual producer ABI filenames, not only directories. -->
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libharfbuzz{DebugPostfix}.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libharfbuzz{DebugPostfix}.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libharfbuzz-subset{DebugPostfix}.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libharfbuzz-subset{DebugPostfix}.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\harfbuzz.pc"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\harfbuzz-subset.pc"/>
+            </perVariant>
+
+            <common>
+               <!-- HarfBuzz 15.2.0 includes hb-subset-depend.h in subset_project_headers; the installed-header requirement below remains mandatory. -->
 
                <copy
                   source="{Workspace}\COPYING"
@@ -14796,6 +15157,179 @@
          </execute>
          <!-- Embarcadero Clang must not select MinGW's gnu_printf attribute. -->
          <copy source="{BuildFileDir}\patches\poppler\26.11.0\bcc64x-clang-printf-attribute.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-clang-printf-attribute.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="clang-format-attribute-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-clang-printf-attribute.patch"/>
+         </execute>
+         <execute name="clang-format-attribute-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-clang-printf-attribute.patch"/>
+         </execute>
+         <execute name="clang-format-attribute-patch-verify" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--reverse"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-clang-printf-attribute.patch"/>
+         </execute>
+      </source>
+      <build testsAffectBuild="false">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="CB_LLVM_AR" value="{Tool:llvm-ar}"/>
+         <environment name="CB_LLVM_RANLIB" value="{Tool:llvm-ranlib}"/>
+         <!--
+            Poppler's Win32 backend includes the Microsoft-style Windows SDK headers.
+            BCC64X identifies the target with _WIN64/__MINGW64__, while winnt.h
+            requires the SDK architecture selector _AMD64_ on x64.
+            Keep this bridge local to Poppler; the proven generic BCC64X toolchain
+            remains unchanged.
+         -->
+         <environment name="CXXFLAGS" value="-D_AMD64_ -DNOMINMAX"/>
+         <argument value="-G"/>
+         <argument value="Ninja"/>
+         <argument value="-Wno-dev"/>
+         <argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin"/>
+         <argument value="-DBUILDENGINE_HARFBUZZ_CONFIG_DIR:PATH={DependencyRoot:harfbuzz}\lib\Win64x\{Configuration}\cmake\harfbuzz"/>
+         <argument value="-DBUILDENGINE_HARFBUZZ_INCLUDE_DIR:PATH={DependencyRoot:harfbuzz}\include"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DFONT_CONFIGURATION:STRING=win32"/>
+         <argument value="-DENABLE_CPP:BOOL=ON"/>
+         <argument value="-DENABLE_UNSTABLE_API_ABI_HEADERS:BOOL=ON"/>
+         <argument value="-DENABLE_UTILS:BOOL=OFF"/>
+         <argument value="-DENABLE_GLIB:BOOL=OFF"/>
+         <argument value="-DENABLE_QT5:BOOL=OFF"/>
+         <argument value="-DENABLE_QT6:BOOL=OFF"/>
+         <argument value="-DENABLE_BOOST:BOOL=OFF"/>
+         <argument value="-DENABLE_BROTLI:BOOL=OFF"/>
+         <argument value="-DENABLE_LIBOPENJPEG:BOOL=OFF"/>
+         <argument value="-DENABLE_LCMS:BOOL=OFF"/>
+         <argument value="-DENABLE_LIBCURL:BOOL=OFF"/>
+         <argument value="-DENABLE_NSS3:BOOL=OFF"/>
+         <argument value="-DENABLE_GPGME:BOOL=OFF"/>
+         <argument value="-DENABLE_LIBJPEG:BOOL=ON"/>
+         <argument value="-DENABLE_LIBTIFF:BOOL=ON"/>
+         <argument value="-DBUILD_GTK_TESTS:BOOL=OFF"/>
+         <argument value="-DBUILD_QT5_TESTS:BOOL=OFF"/>
+         <argument value="-DBUILD_QT6_TESTS:BOOL=OFF"/>
+         <argument value="-DBUILD_CPP_TESTS:BOOL=OFF"/>
+         <argument value="-DBUILD_MANUAL_TESTS:BOOL=OFF"/>
+         <argument value="-DRUN_GPERF_IF_PRESENT:BOOL=OFF"/>
+         <argument value="-DENABLE_RELOCATABLE:BOOL=ON"/>
+         <!--
+            Upstream release tarballs do not contain poppler/test-data.
+            Test integration stays explicit and will be added when that separate
+            upstream data repository becomes a pinned BuildEngine participant.
+         -->
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release">
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/>
+            <argument value="-DIconv_INCLUDE_DIR:PATH={DependencyRoot:win-iconv}\include"/>
+            <argument value="-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\Win64x\Release\libiconv.lib"/>
+            <argument value="-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
+            <argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
+         </variant>
+         <variant name="Debug">
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/>
+            <argument value="-DIconv_INCLUDE_DIR:PATH={DependencyRoot:win-iconv}\include"/>
+            <argument value="-DIconv_LIBRARY:FILEPATH={DependencyRoot:win-iconv}\lib\Win64x\Debug\libiconv.lib"/>
+            <argument value="-DCMAKE_C_FLAGS_DEBUG:STRING=-O0"/>
+            <argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/>
+         </variant>
+         <install>
+            <perVariant>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <copy source="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin"
+                     target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}"
+                     recursive="true" overwrite="true"/>
+               <copy source="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib"
+                     target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}"
+                     recursive="true" overwrite="true"/>
+            </perVariant>
+            <common>
+               <copy source="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\include"
+                     target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include"
+                     recursive="true" overwrite="true"/>
+               <copy source="{Workspace}\COPYING"
+                     target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING"
+                     overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="true"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="true"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" optional="true"/>
+      </publish>
+   </library>
+   <library id="poppler" version="26.12.0" category="documentation" timestamp="2026-12-10T19:06:00Z">
+      <dependency library="zlib" version="1.4"/>
+      <dependency library="freetype" version="2.15.0"/>
+      <dependency library="harfbuzz" version="15.1.0"/>
+      <dependency library="libjpeg-turbo" version="3.2.1"/>
+      <dependency library="libpng" version="1.6.59"/>
+      <dependency library="libtiff" version="4.7.2"/>
+      <dependency library="win-iconv" version="0.0.8"/>
+      <metadata name="Poppler" supplier="Poppler project" homepage="https://poppler.freedesktop.org/" description="PDF rendering and parsing library derived from Xpdf and used by document-processing toolchains." licenseSignal="red"/>
+      <security>
+         <repository url="https://gitlab.freedesktop.org/poppler/poppler.git" ref="poppler-{LibraryVersion}"/>
+      </security>
+      <source>
+         <download url="https://poppler.freedesktop.org/poppler-{LibraryVersion}.tar.xz"
+                   archive="poppler-{LibraryVersion}.tar.xz"
+                   sha256="1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024"/>
+         <extract format="libarchive" root="poppler-{LibraryVersion}">
+            <require path="CMakeLists.txt"/>
+            <require path="COPYING"/>
+            <require path="COPYING3"/>
+            <require path="poppler\PDFDoc.h"/>
+            <require path="poppler\GlobalParams.h"/>
+            <require path="splash\Splash.h"/>
+         </extract>
+         <!-- Prefer the exact installed HarfBuzz CMake targets to pkg-config. -->
+         <copy source="{BuildFileDir}\patches\poppler\26.12.0\bcc64x-harfbuzz-cmake-config.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-harfbuzz-cmake-config.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="harfbuzz-config-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-harfbuzz-cmake-config.patch"/>
+         </execute>
+         <execute name="harfbuzz-config-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-harfbuzz-cmake-config.patch"/>
+         </execute>
+         <execute name="harfbuzz-config-patch-verify" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--reverse"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-harfbuzz-cmake-config.patch"/>
+         </execute>
+         <!-- Embarcadero Clang must not select MinGW's gnu_printf attribute. -->
+         <copy source="{BuildFileDir}\patches\poppler\26.12.0\bcc64x-clang-printf-attribute.patch"
                target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-clang-printf-attribute.patch"
                overwrite="true" preserveCurrentArtifact="true"/>
          <execute name="clang-format-attribute-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
@@ -20878,6 +21412,55 @@
          <execute name="bcc64x-tests-patch-check" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-bcc64x-tests.patch"/></execute>
          <execute name="bcc64x-tests-patch-apply" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-bcc64x-tests.patch"/></execute>
          <execute name="bcc64x-tests-patch-verify" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--reverse"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-bcc64x-tests.patch"/></execute>
+      </source>
+      <build testsAffectBuild="true">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/><argument value="-Wno-dev"/><argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DCMAKE_CXX_FLAGS:STRING=-fexec-charset=UTF-8"/>
+         <argument value="-DGTest_DIR:PATH={DependencyRoot:googletest}\lib\Win64x\{Configuration}\cmake\GTest"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DFMT_TEST:BOOL={TestsEnabled}"/>
+         <argument value="-DFMT_DOC:BOOL=OFF"/>
+         <argument value="-DFMT_INSTALL:BOOL=ON"/>
+         <argument value="-DFMT_MODULE:BOOL=OFF"/>
+         <argument value="-DFMT_FUZZ:BOOL=OFF"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/><argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/><argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/><argument value="-DCMAKE_DEBUG_POSTFIX:STRING=d"/></variant>
+         <install><perVariant><execute name="upstream-tests" test="true" executable="{ToolDir:cmake}\ctest.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false"><environment name="CTEST_PARALLEL_LEVEL" value="{TestJobs}"/><argument value="--output-on-failure"/></execute><cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}" kind="directory"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}" kind="directory"/></perVariant><common><copy source="{Workspace}\LICENSE" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE" overwrite="true"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\fmt\format.h"/></common></install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer"><tree source="include" target="include" optional="false"/><files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/><files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" optional="false"/><cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="false"/></publish>
+      <smoke id="consumer" scope="package" source="smokes\fmt\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="fmt-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+      <smoke id="consumer" scope="package" source="smokes\fmt\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="fmt-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
+   </library>
+   <library id="fmt" version="12.2.0" category="data" timestamp="2026-12-10T19:06:00Z">
+      <dependency library="googletest" version="1.18.0"/>
+      <metadata name="fmt" supplier="fmtlib contributors" homepage="https://github.com/fmtlib/fmt" description="Format string processing library as shared DLL." licenseSignal="green"><license name="MIT" spdx="MIT" file="LICENSE"/></metadata>
+      <security><repository url="https://github.com/fmtlib/fmt.git" ref="12.2.0" commit="1be298e1bd68957e4cd352e1f676f00e07dcfb57"/></security>
+      <source>
+         <download url="https://github.com/fmtlib/fmt/releases/download/{LibraryVersion}/fmt-{LibraryVersion}.zip" archive="fmt-{LibraryVersion}.zip" sha256="a2f4a8d51178f954e4c339007f77edd76ba0cb2e36f87a48e5a5403d9be5878f"/>
+         <extract format="zip" root="fmt-{LibraryVersion}"><require path="CMakeLists.txt"/><require path="include\fmt\format.h"/><require path="LICENSE"/></extract>
+         <copy source="{BuildFileDir}\patches\fmt\12.2.0\managed-googletest.patch" target="{Workspace}\.buildengine\patches\fmt-managed-googletest.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="managed-googletest-patch-check" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-managed-googletest.patch"/></execute>
+         <execute name="managed-googletest-patch-apply" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-managed-googletest.patch"/></execute>
+         <execute name="managed-googletest-patch-verify" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--reverse"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-managed-googletest.patch"/></execute>
+         <copy source="{BuildFileDir}\patches\fmt\12.2.0\bcc64x-unicode-locale-fenv-tests.patch" target="{Workspace}\.buildengine\patches\fmt-bcc64x-tests.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="bcc64x-tests-patch-check" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-bcc64x-tests.patch"/></execute>
+         <execute name="bcc64x-tests-patch-apply" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-bcc64x-tests.patch"/></execute>
+         <execute name="bcc64x-tests-patch-verify" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--reverse"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-bcc64x-tests.patch"/></execute>
+         <!-- Upstream 12.2.0 introduces a static C wrapper; keep it private to the upstream test build. -->
+         <copy source="{BuildFileDir}\patches\fmt\12.2.0\bcc64x-shared-product-only.patch" target="{Workspace}\.buildengine\patches\fmt-shared-product-only.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="shared-product-patch-check" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-shared-product-only.patch"/></execute>
+         <execute name="shared-product-patch-apply" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-shared-product-only.patch"/></execute>
+         <execute name="shared-product-patch-verify" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false"><argument value="apply"/><argument value="--reverse"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/><argument value="{Workspace}\.buildengine\patches\fmt-shared-product-only.patch"/></execute>
       </source>
       <build testsAffectBuild="true">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/>

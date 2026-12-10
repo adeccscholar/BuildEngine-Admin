@@ -1,0 +1,12 @@
+diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
+--- a/test/CMakeLists.txt
++++ b/test/CMakeLists.txt
+@@ -1,4 +1,7 @@
+-add_subdirectory(gtest)
++# BuildEngine: use the already packaged GTest; never build fmt's bundled copy.
++find_package(GTest CONFIG REQUIRED)
++add_library(gtest INTERFACE)
++target_link_libraries(gtest INTERFACE GTest::gmock GTest::gtest)
+ 
+ set(TEST_MAIN_SRC test-main.cc gtest-extra.cc gtest-extra.h util.cc)
+ add_library(test-main STATIC ${TEST_MAIN_SRC})

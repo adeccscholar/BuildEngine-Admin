@@ -1,0 +1,41 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -417,15 +417,19 @@
+ target_compile_features(fmt-header-only INTERFACE cxx_std_11)
+ setup_target(fmt-header-only INTERFACE)
+ 
+-add_library(fmt-c STATIC src/fmt-c.cc)
+-target_compile_features(fmt-c INTERFACE c_std_11)
+-if (MSVC)
+-  target_compile_options(fmt-c PUBLIC /Zc:preprocessor)
+-endif ()
+-target_link_libraries(fmt-c PUBLIC fmt::fmt)
+-add_library(fmt::fmt-c ALIAS fmt-c)
+-
+-set_target_properties(fmt-c PROPERTIES PUBLIC_HEADER include/fmt/fmt-c.h)
++# BuildEngine: retain the new static C wrapper solely for upstream C tests.
++# The distributed package remains the shared C++ fmt library.
++if (FMT_TEST)
++  add_library(fmt-c STATIC src/fmt-c.cc)
++  target_compile_features(fmt-c INTERFACE c_std_11)
++  if (MSVC)
++    target_compile_options(fmt-c PUBLIC /Zc:preprocessor)
++  endif ()
++  target_link_libraries(fmt-c PUBLIC fmt::fmt)
++  add_library(fmt::fmt-c ALIAS fmt-c)
++
++  set_target_properties(fmt-c PROPERTIES PUBLIC_HEADER include/fmt/fmt-c.h)
++endif ()
+ 
+ # Install targets.
+ if (FMT_INSTALL)
+@@ -472,7 +476,7 @@
+     ${PROJECT_SOURCE_DIR}/support/cmake/fmt-config.cmake.in ${project_config}
+     INSTALL_DESTINATION ${FMT_CMAKE_DIR})
+ 
+-  set(INSTALL_TARGETS fmt fmt-header-only fmt-c)
++  set(INSTALL_TARGETS fmt fmt-header-only)
+ 
+   if (FMT_MODULE)
+     list(APPEND INSTALL_TARGETS fmt-module)

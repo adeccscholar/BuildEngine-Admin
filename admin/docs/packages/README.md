@@ -2,13 +2,13 @@
 
 [TOC|Content]
 
-This catalog contains **160 version-specific migration guides** from the public BuildEngine Administration repository. The complete library catalog and configuration are determined by the current `admin/build-libraries.xml`; a documentation page may describe a superseded version or a configuration that has not yet passed native BCC64X builds.
+This catalog contains **165 version-specific migration guides** from the public BuildEngine Administration repository. The complete library catalog and configuration are determined by the current `admin/build-libraries.xml`; a documentation page may describe a superseded version or a configuration that has not yet passed native BCC64X builds.
 
 Each versioned guide documents the intended native C++Builder 13/BCC64X build profile, upstream integration, chosen dependencies, CMake or other build settings, patch decisions, installation artifacts, runtime boundaries and consumer evidence. **The contract describes what should happen, not proof that it happened successfully.**
 
-The current XML contains 170 version records; ten previously registered coordinates have no version-specific guide in this index. The eight registrations of 10 December 2026 each have a new guide. No historical guides were changed.
+The current XML contains 175 version records; ten previously registered coordinates have no version-specific guide in this index. All thirteen new registrations of 10 December 2026 have version-specific guides; the libpqxx 8.0.2 guide records its explicitly requested rebuild against libpq 18.7 and preserves historical notes.
 
-## Versioned package guides: 160 documented coordinates
+## Versioned package guides: 165 documented coordinates
 
 ### archive
 
@@ -51,6 +51,7 @@ The current XML contains 170 version records; ten previously registered coordina
 - [expat 2.9.0](/package/expat/2.9.0/migration)
 - [fast_float 8.2.3](/package/fast_float/8.2.3/migration)
 - [fast_float 8.3.3](/package/fast_float/8.3.3/migration)
+- [fmt 12.2.0](/package/fmt/12.2.0/migration)
 - [libxml2 2.15.3](/package/libxml2/2.15.3/migration)
 - [libxml2 2.15.4](/package/libxml2/2.15.4/migration)
 - [nlohmann-json 3.12.0](/package/nlohmann-json/3.12.0/migration)
@@ -66,6 +67,7 @@ The current XML contains 170 version records; ten previously registered coordina
 - [mariadb-connector-c 3.4.11](/package/mariadb-connector-c/3.4.11/migration)
 - [sqlite 3.53.4](/package/sqlite/3.53.4/migration)
 - [sqlite 3.54.1](/package/sqlite/3.54.1/migration)
+- [sqlite 3.55.0](/package/sqlite/3.55.0/migration)
 ### documentation
 
 - [cmark-gfm 0.29.0.gfm.13](/package/cmark-gfm/0.29.0.gfm.13/migration)
@@ -74,6 +76,7 @@ The current XML contains 170 version records; ten previously registered coordina
 - [podofo 1.1.2](/package/podofo/1.1.2/migration)
 - [poppler 26.09.0](/package/poppler/26.09.0/migration)
 - [poppler 26.11.0](/package/poppler/26.11.0/migration)
+- [poppler 26.12.0](/package/poppler/26.12.0/migration)
 - [qpdf 12.4.1](/package/qpdf/12.4.1/migration)
 - [qpdf 12.4.2](/package/qpdf/12.4.2/migration)
 - [qpdf 12.4.3](/package/qpdf/12.4.3/migration)
@@ -196,6 +199,7 @@ The current XML contains 170 version records; ten previously registered coordina
 - [graphite2 1.3.15](/package/graphite2/1.3.15/migration)
 - [harfbuzz 14.4.0](/package/harfbuzz/14.4.0/migration)
 - [harfbuzz 15.1.0](/package/harfbuzz/15.1.0/migration)
+- [harfbuzz 15.2.0](/package/harfbuzz/15.2.0/migration)
 - [icu 78.3](/package/icu/78.3/migration)
 - [icu 79.1](/package/icu/79.1/migration)
 - [simdutf 9.3.0](/package/simdutf/9.3.0/migration)
@@ -203,6 +207,7 @@ The current XML contains 170 version records; ten previously registered coordina
 - [teckit 2.5.13](/package/teckit/2.5.13/migration)
 - [tesseract 5.5.3](/package/tesseract/5.5.3/migration)
 - [tesseract 5.5.4](/package/tesseract/5.5.4/migration)
+- [tesseract 5.5.5](/package/tesseract/5.5.5/migration)
 - [win-iconv 0.0.8](/package/win-iconv/0.0.8/migration)
 
 ## Legacy, non-versioned notes

@@ -2,7 +2,7 @@
 
 [TOC|Content]
 
-**Current library catalog (10 December 2026): 126 distinct library IDs and 170 versioned integrations, including 36 retained superseded versions.** Source: `admin/build-libraries.xml` (schema 17). The version totals cover all retained historical versions; a successor is not counted as a new distinct library.
+**Current library catalog (10 December 2026): 126 distinct library IDs and 175 versioned integrations, including 36 retained superseded versions.** Source: `admin/build-libraries.xml` (schema 17). The version totals cover all retained historical versions; a successor is not counted as a new distinct library.
 
 The catalog begins with **2 packages on 24 August**, grows to **44 on 25 September**, and reaches **81 distinct library IDs across 116 version records on 17 November**. The original August compiler feasibility study preceded the first two-entry library catalog. Details appear in the [project story](/manual/story.md) and [dated news](/news/).
 
@@ -17,7 +17,11 @@ The catalog lists upstream versions built and managed with C++Builder 13 / BCC64
 
 ## Parallel version registrations (10 December 2026)
 
-Eight additional version coordinates are declared without superseding or modifying any existing version or its dependencies. The source contracts and patch contexts have been reviewed; native BCC64X builds and consumer validation are **[not verified]**. Current declarations contain 134 non-superseded version records across 126 logical IDs.
+Eight additional version coordinates are declared without superseding or modifying any existing version or its dependencies. The source contracts and patch contexts have been reviewed; native BCC64X builds and consumer validation are **[not verified]**. At the end of phase 1, the declarations contained 134 non-superseded version records across 126 logical IDs.
+
+## Phase 2 registrations and PostgreSQL C++ rebuild (10 December 2026)
+
+SQLite 3.55.0, fmt 12.2.0, Poppler 26.12.0, HarfBuzz 15.2.0 and Tesseract 5.5.5 are added as independent version coordinates. The existing libpqxx 8.0.2 is explicitly scheduled for rebuild against libpq 18.7; no other existing XML declaration is changed. Poppler continues using HarfBuzz 15.1.0 because the existing FreeType 2.15.0 dependency pins it. Current declarations: 175 total version records, 139 non-superseded, 126 logical IDs. Native builds and consumer validation are **[not verified]**.
 
 ## Native C/C++ UI and plotting additions (18 November 2026)
 
@@ -95,7 +99,7 @@ The 152 versioned `<library>` entries represent **116 unique library IDs**, excl
 | --- | --- | --- | --- | --- | --- |
 | `abseil` | `20260817.0` | Google Abseil C++ utilities and containers | — | yellow | [Migration](/package/abseil/20260817.0/migration) |
 
-### data (12 versions)
+### data (14 versions)
 
 | Library | Version | Purpose (XML metadata) | Direct dependencies / extension | License signal | Integration guide |
 | --- | --- | --- | --- | --- | --- |
@@ -112,19 +116,21 @@ The 152 versioned `<library>` entries represent **116 unique library IDs**, excl
 | `openxlsx` | `0.5.1` | C++ library for reading and writing Office Open XML XLSX workbooks. | pugixml@1.16, libzip@1.12.1, boost@1.92.0 | green | [Migration](/package/openxlsx/0.5.1/migration) |
 | `fast_float` | `8.2.3` (superseded by `8.3.3`) | High-performance C++ floating-point parser | — | yellow | [Migration](/package/fast_float/8.2.3/migration) |
 | `fast_float` | `8.3.3` | High-performance C++ floating-point parser | — | yellow | [Migration](/package/fast_float/8.3.3/migration) |
+| `fmt` | `12.2.0` | Format string processing library as shared DLL. | googletest@1.18.0 | green | [Migration](/package/fmt/12.2.0/migration) |
 
-### database (5 versions)
+### database (7 versions)
 
 | Library | Version | Purpose (XML metadata) | Direct dependencies / extension | License signal | Integration guide |
 | --- | --- | --- | --- | --- | --- |
 | `sqlite` | `3.53.4` (superseded by `3.54.1`) | Embedded relational database engine providing a self-contained SQL database in a single library. | — | green | [Migration](/package/sqlite/3.53.4/migration) |
 | `sqlite` | `3.54.1` | Embedded relational database engine providing a self-contained SQL database in a single library. | — | green | [Migration](/package/sqlite/3.54.1/migration) |
+| `sqlite` | `3.55.0` | Embedded relational database engine providing a self-contained SQL database in a single library. | — | green | [Migration](/package/sqlite/3.55.0/migration) |
 | `libpq` | `18.6` | Official PostgreSQL C client library and wire-protocol access API. | openssl@3.5.9, zlib@1.4 | green | [Migration](/package/libpq/18.6/migration) |
 | `libpq` | `18.7` | Official PostgreSQL C client library and wire-protocol access API. | openssl@3.5.10, zlib@1.4 | green | [Migration](/package/libpq/18.7/migration) |
-| `libpqxx` | `8.0.2` | Modern C++ client API for PostgreSQL built on the official libpq C client library. | libpq@18.6 (extension) | green | [Migration](/package/libpqxx/8.0.2/migration) |
+| `libpqxx` | `8.0.2` | Modern C++ client API for PostgreSQL built on the official libpq C client library. | libpq@18.7 (extension) | green | [Migration](/package/libpqxx/8.0.2/migration) |
 | `mariadb-connector-c` | `3.4.11` | MariaDB native C client as a BCC64X-built shared DLL. | zlib@1.4, zstd@1.5.7 | green | [Migration](/package/mariadb-connector-c/3.4.11/migration) |
 
-### documentation (8 versions)
+### documentation (10 versions)
 
 | Library | Version | Purpose (XML metadata) | Direct dependencies / extension | License signal | Integration guide |
 | --- | --- | --- | --- | --- | --- |
@@ -136,6 +142,7 @@ The 152 versioned `<library>` entries represent **116 unique library IDs**, excl
 | `podofo` | `1.1.2` | C++ PDF parsing, creation and modification library with forms, annotations, signing and incremental-update support. | zlib@1.4, openssl@3.5.9, freetype@2.15.0, libxml2@2.15.4, libjpeg-turbo@3.2.1, libpng@1.6.59, libtiff@4.7.2 | yellow | [Migration](/package/podofo/1.1.2/migration) |
 | `poppler` | `26.09.0` (superseded by `26.11.0`) | PDF rendering and parsing library derived from Xpdf and used by document-processing toolchains. | zlib@1.4, freetype@2.15.0, libjpeg-turbo@3.2.0, libpng@1.6.59, libtiff@4.7.2, win-iconv@0.0.8 | red | [Migration](/package/poppler/26.09.0/migration) |
 | `poppler` | `26.11.0` | PDF rendering and parsing library derived from Xpdf and used by document-processing toolchains. | zlib@1.4, freetype@2.15.0, harfbuzz@15.1.0, libjpeg-turbo@3.2.1, libpng@1.6.59, libtiff@4.7.2, win-iconv@0.0.8 | red | [Migration](/package/poppler/26.11.0/migration) |
+| `poppler` | `26.12.0` | PDF rendering and parsing library derived from Xpdf and used by document-processing toolchains. | zlib@1.4, freetype@2.15.0, harfbuzz@15.1.0, libjpeg-turbo@3.2.1, libpng@1.6.59, libtiff@4.7.2, win-iconv@0.0.8 | red | [Migration](/package/poppler/26.12.0/migration) |
 | `pdfium` | `2025.11.19` | Pinned PDFium GN/BCC64X integration; validation pending | abseil@20260817.0, fast_float@8.3.3, skia@153, zlib@1.4, libjpeg-turbo@3.2.1, libpng@1.6.59, freetype@2.15.0, icu@79.1, lcms2@2.20, openjpeg@2.5.4 | yellow | [Migration](/package/pdfium/2025.11.19/migration) |
 
 ### foundation (7 versions)
@@ -277,14 +284,16 @@ The 152 versioned `<library>` entries represent **116 unique library IDs**, excl
 | `catch2` | `3.16.1` | Modern C++ testing framework for unit tests, assertions, and test discovery. | — | green | [Migration](/package/catch2/3.16.1/migration) |
 | `doctest` | `2.4.12` | Independent MIT-licensed C++ unit test framework for xtl, xsimd and xtensor upstream suites. | — | green | [Migration](/package/doctest/2.4.12/migration) |
 
-### text (13 versions)
+### text (15 versions)
 
 | Library | Version | Purpose (XML metadata) | Direct dependencies / extension | License signal | Integration guide |
 | --- | --- | --- | --- | --- | --- |
 | `tesseract` | `5.5.3` (superseded by `5.5.4`) | Dynamically linked C++ OCR engine; language traineddata is provisioned and licensed separately. | leptonica@1.87.0 | yellow | [Migration](/package/tesseract/5.5.3/migration) |
 | `tesseract` | `5.5.4` | Dynamically linked C++ OCR engine; language traineddata is provisioned and licensed separately. | leptonica@1.87.0 | yellow | [Migration](/package/tesseract/5.5.4/migration) |
+| `tesseract` | `5.5.5` | Dynamically linked C++ OCR engine; language traineddata is provisioned and licensed separately. | leptonica@1.87.0 | yellow | [Migration](/package/tesseract/5.5.5/migration) |
 | `harfbuzz` | `14.4.0` (superseded by `15.1.0`) | Text shaping engine that converts Unicode text into positioned glyph sequences for complex scripts. | — | yellow | [Migration](/package/harfbuzz/14.4.0/migration) |
 | `harfbuzz` | `15.1.0` | Text shaping engine that converts Unicode text into positioned glyph sequences for complex scripts. | — | yellow | [Migration](/package/harfbuzz/15.1.0/migration) |
+| `harfbuzz` | `15.2.0` | Text shaping engine that converts Unicode text into positioned glyph sequences for complex scripts. | — | yellow | [Migration](/package/harfbuzz/15.2.0/migration) |
 | `freetype` | `2.14.3` (superseded by `2.15.0`) | Font rendering library for loading, rasterizing, and querying scalable and bitmap font formats. | zlib@1.4, bzip2@1.0.8, brotli@1.2.1, libpng@1.6.59, harfbuzz@14.4.0 | yellow | [Migration](/package/freetype/2.14.3/migration) |
 | `freetype` | `2.15.0` | Font rendering library for loading, rasterizing, and querying scalable and bitmap font formats. | zlib@1.4, bzip2@1.0.8, brotli@1.2.1, libpng@1.6.59, harfbuzz@15.1.0 | yellow | [Migration](/package/freetype/2.15.0/migration) |
 | `graphite2` | `1.3.15` | Smart-font rendering engine for Graphite fonts and complex text shaping. | — | yellow | [Migration](/package/graphite2/1.3.15/migration) |
