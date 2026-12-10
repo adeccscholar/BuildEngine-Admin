@@ -532,6 +532,112 @@
          <argument value="-Dlibdeflate_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\libdeflate"/>
       </smoke>
    </library>
+   <library id="libdeflate" version="1.27" category="compression" timestamp="2026-12-10T14:19:00Z">
+      <dependency library="zlib" version="1.4"/>
+      <metadata name="libdeflate" supplier="Eric Biggers and contributors" homepage="https://github.com/ebiggers/libdeflate"
+                description="Fast native DEFLATE, zlib and gzip compression/decompression; distinct from zlib streaming interfaces." licenseSignal="green">
+         <license name="MIT License" spdx="MIT" file="COPYING"/>
+      </metadata>
+      <security><repository url="https://github.com/ebiggers/libdeflate.git" commit="d168ceba9e89e6db03f463dfb0b05e1cf5dd2cf3"/></security>
+      <source>
+         <download url="https://github.com/ebiggers/libdeflate/releases/download/v{LibraryVersion}/libdeflate-{LibraryVersion}.tar.gz" archive="libdeflate-{LibraryVersion}.tar.gz" sha256="fd87458fadf2cbac51d66762c81f41ed7c7a2bb42047f3c4e6cb74675bae9c72"/>
+         <extract format="libarchive" root="libdeflate-{LibraryVersion}">
+            <require path="CMakeLists.txt"/>
+            <require path="libdeflate.h"/>
+            <require path="COPYING"/>
+         </extract>
+         <!-- Upstream Windows test programs use wmain; BCC64X uses console main. -->
+         <copy source="{BuildFileDir}\patches\libdeflate\1.27\bcc64x-wmain-bridge.c"
+               target="{Workspace}\programs\bcc64x-wmain-bridge.c" overwrite="true" preserveCurrentArtifact="true"/>
+         <copy source="{BuildFileDir}\patches\libdeflate\1.27\bcc64x-wmain-tests.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-wmain-tests.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="wmain-tests-patch-check" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false">
+            <argument value="apply"/><argument value="--check"/><argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-wmain-tests.patch"/>
+         </execute>
+         <execute name="wmain-tests-patch-apply" executable="{Tool:git}" workingDirectory="{Workspace}" showOutput="false">
+            <argument value="apply"/><argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-wmain-tests.patch"/>
+         </execute>
+      </source>
+      <build testsAffectBuild="true">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/><argument value="-Wno-dev"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <!-- Upstream libdeflate test_util.c uses find_package(ZLIB REQUIRED). -->
+         <argument value="-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include"/>
+         <argument value="-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibImportLibrary}"/>
+         <argument value="-DLIBDEFLATE_BUILD_STATIC_LIB:BOOL=OFF"/>
+         <argument value="-DLIBDEFLATE_BUILD_SHARED_LIB:BOOL=ON"/>
+         <argument value="-DLIBDEFLATE_COMPRESSION_SUPPORT:BOOL=ON"/>
+         <argument value="-DLIBDEFLATE_DECOMPRESSION_SUPPORT:BOOL=ON"/>
+         <argument value="-DLIBDEFLATE_ZLIB_SUPPORT:BOOL=ON"/>
+         <argument value="-DLIBDEFLATE_GZIP_SUPPORT:BOOL=ON"/>
+         <argument value="-DLIBDEFLATE_BUILD_GZIP:BOOL=OFF"/>
+         <argument value="-DLIBDEFLATE_BUILD_TESTS:BOOL=ON"/>
+         <argument value="-DLIBDEFLATE_USE_SHARED_LIB:BOOL=ON"/>
+         <argument value="-DLIBDEFLATE_INSTALL:BOOL=ON"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release">
+            <variable name="SharedName" value="libdeflate"/>
+            <variable name="ZlibImportLibrary" value="libz.lib"/>
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/>
+            <argument value="-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
+            <argument value="-DCMAKE_DEBUG_POSTFIX:STRING="/>
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release"/>
+         </variant>
+         <variant name="Debug">
+            <variable name="SharedName" value="libdeflated"/>
+            <variable name="ZlibImportLibrary" value="libzd.lib"/>
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/>
+            <argument value="-DCMAKE_C_FLAGS_DEBUG:STRING=-O0"/>
+            <argument value="-DCMAKE_DEBUG_POSTFIX:STRING=d"/>
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug"/>
+         </variant>
+         <install>
+            <perVariant>
+               <execute name="upstream-test" test="true" executable="{ToolDir:cmake}\ctest.exe"
+                        workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false">
+                  <environment name="CTEST_PARALLEL_LEVEL" value="{TestJobs}"/>
+                  <environment name="PATH" value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration};{ENV:PATH}"/>
+                  <argument value="--output-on-failure"/>
+               </execute>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\{SharedName}.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\{SharedName}.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\libdeflate\libdeflate-config.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\libdeflate\libdeflate-targets.cmake"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\COPYING" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libdeflate.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" optional="false"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="false"/>
+      </publish>
+      <smoke id="consumer" scope="package" source="smokes\libdeflate\consumer" configuration="Release"
+             cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="libdeflate-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-Dlibdeflate_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Release\cmake\libdeflate"/>
+      </smoke>
+   </library>
    <library id="lz4" version="1.10.0" supersededBy="1.11.0" category="compression" timestamp="2026-11-07T16:00:00Z">
       <metadata description="Fast lossless LZ4 block and frame compression with BCC64X shared DLL." licenseSignal="green" name="LZ4" supplier="Yann Collet and contributors" homepage="https://github.com/lz4/lz4"/>
       <source>
@@ -1061,6 +1167,153 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
+   <library id="zstd" version="1.6.0" category="compression" timestamp="2026-12-10T14:19:00Z">
+      <metadata description="High-performance lossless compression library implementing the Zstandard format." licenseSignal="green" name="Zstandard" supplier="Meta Platforms and contributors" homepage="https://github.com/meta/zstd"/>
+      <source>
+         <!-- Official upstream source release asset with published SHA-256.
+              The historical build/cmake entry point remains supported. -->
+         <download url="https://github.com/meta/zstd/releases/download/v{LibraryVersion}/zstd-{LibraryVersion}.tar.gz" archive="zstd-{LibraryVersion}.tar.gz" sha256="2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8"/>
+         <extract format="libarchive" root="zstd-{LibraryVersion}">
+            <require path="LICENSE"/>
+            <require path="COPYING"/>
+            <require path="lib\zstd.h"/>
+            <require path="lib\zstd_errors.h"/>
+            <require path="lib\zdict.h"/>
+            <require path="lib\common\mem.h"/>
+            <require path="programs\zstdcli.c"/>
+            <require path="build\cmake\CMakeLists.txt"/>
+            <require path="build\cmake\CMakeModules\ZstdOptions.cmake"/>
+            <require path="build\cmake\CMakeModules\ZstdDependencies.cmake"/>
+            <require path="build\cmake\CMakeModules\ZstdBuild.cmake"/>
+            <require path="build\cmake\CMakeModules\ZstdPackage.cmake"/>
+            <require path="build\cmake\CMakeModules\ZstdVersion.cmake"/>
+            <require path="build\cmake\CMakeModules\AddZstdCompilationFlags.cmake"/>
+            <require path="build\cmake\lib\CMakeLists.txt"/>
+            <require path="build\cmake\tests\CMakeLists.txt"/>
+         </extract>
+      </source>
+      <build>
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="CB_LLVM_AR" value="{Tool:llvm-ar}"/>
+         <environment name="CB_LLVM_RANLIB" value="{Tool:llvm-ranlib}"/>
+         <!-- Production contract: shared Zstd only. Static linkage exists exclusively
+              in the separate validation build tree used for upstream tests.
+              The upstream source, including lib/common/mem.h, remains unmodified. -->
+         <argument value="-G"/>
+         <argument value="Ninja"/>
+         <argument value="-Wno-dev"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DBUILD_TESTING:BOOL=OFF"/>
+         <argument value="-DZSTD_BUILD_SHARED:BOOL=ON"/>
+         <argument value="-DZSTD_BUILD_STATIC:BOOL=OFF"/>
+         <argument value="-DZSTD_BUILD_PROGRAMS:BOOL=ON"/>
+         <argument value="-DZSTD_PROGRAMS_LINK_SHARED:BOOL=ON"/>
+         <argument value="-DZSTD_BUILD_TESTS:BOOL=OFF"/>
+         <argument value="-DZSTD_BUILD_CONTRIB:BOOL=OFF"/>
+         <argument value="-DZSTD_LEGACY_SUPPORT:BOOL=ON"/>
+         <argument value="-DZSTD_MULTITHREAD_SUPPORT:BOOL=ON"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}\build\cmake" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <!-- Separate, non-installed validation world. Zstd's upstream CMake tests
+              require libzstd_static, therefore the static library is generated only
+              here and never becomes a production/install artifact. -->
+         <execute name="validation-configure" test="true" phase="validation" executable="{Tool:cmake}" workingDirectory="{Workspace}\build\cmake" showOutput="false">
+            <argument value="-S"/>
+            <argument value="{Workspace}\build\cmake"/>
+            <argument value="-B"/>
+            <argument value="{BuildRoot}\validation\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+            <argument value="-G"/>
+            <argument value="Ninja"/>
+            <argument value="-Wno-dev"/>
+            <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+            <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+            <argument value="-DCMAKE_BUILD_TYPE:STRING={Configuration}"/>
+            <argument value="-DCMAKE_C_FLAGS_{CMakeConfigUpper}:STRING={ValidationCFlags}"/>
+            <argument value="-DCMAKE_CXX_FLAGS_{CMakeConfigUpper}:STRING={ValidationCxxFlags}"/>
+            <argument value="-DBUILD_SHARED_LIBS:BOOL=OFF"/>
+            <argument value="-DBUILD_TESTING:BOOL=ON"/>
+            <argument value="-DZSTD_BUILD_SHARED:BOOL=OFF"/>
+            <argument value="-DZSTD_BUILD_STATIC:BOOL=ON"/>
+            <argument value="-DZSTD_BUILD_PROGRAMS:BOOL=OFF"/>
+            <argument value="-DZSTD_BUILD_TESTS:BOOL=ON"/>
+            <argument value="-DZSTD_BUILD_CONTRIB:BOOL=OFF"/>
+            <argument value="-DZSTD_LEGACY_SUPPORT:BOOL=ON"/>
+            <argument value="-DZSTD_MULTITHREAD_SUPPORT:BOOL=ON"/>
+         </execute>
+         <execute name="validation-build" test="true" phase="validation" executable="{Tool:cmake}" workingDirectory="{BuildRoot}\validation\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false">
+            <argument value="--build"/>
+            <argument value="{BuildRoot}\validation\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         </execute>
+         <execute name="validation-test" test="true" phase="validation" executable="{ToolDir:cmake}\ctest.exe" workingDirectory="{BuildRoot}\validation\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false">
+            <environment name="CTEST_PARALLEL_LEVEL" value="{TestJobs}"/>
+            <argument value="--output-on-failure"/>
+         </execute>
+         <variant name="Release">
+            <variable name="SharedName" value="libzstd"/>
+            <variable name="CMakeConfigUpper" value="RELEASE"/>
+            <variable name="ValidationCFlags" value="-O2 -DNDEBUG"/>
+            <variable name="ValidationCxxFlags" value="-O2 -DNDEBUG"/>
+            <variable name="CMakeExportConfiguration" value="release"/>
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/>
+            <argument value="-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
+            <argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release"/>
+         </variant>
+         <variant name="Debug">
+            <variable name="SharedName" value="libzstd"/>
+            <variable name="CMakeConfigUpper" value="DEBUG"/>
+            <variable name="ValidationCFlags" value="-O0"/>
+            <variable name="ValidationCxxFlags" value="-O0"/>
+            <variable name="CMakeExportConfiguration" value="debug"/>
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/>
+            <argument value="-DCMAKE_C_FLAGS_DEBUG:STRING=-O0"/>
+            <argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/>
+            <!-- Release/Debug are separated by directory; keep the names emitted
+                 by upstream CMake plus the active BCC64X platform prefix. -->
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug"/>
+         </variant>
+         <install>
+            <perVariant>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\{SharedName}.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\zstd.exe"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\{SharedName}.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\zstd\zstdConfig.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\zstd\zstdConfigVersion.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\zstd\zstdTargets.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\zstd\zstdTargets-{CMakeExportConfiguration}.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\libzstd.pc"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\LICENSE" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE" overwrite="true"/>
+               <copy source="{Workspace}\COPYING" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\zstd.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\zstd_errors.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\zdict.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="true"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="true"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe;.pdb" optional="true"/>
+         <tree source="lib\Win64x\{Configuration}\pkgconfig" target="lib\pkgconfig" optional="true"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
+      </publish>
+      <smoke id="consumer" source="smokes\zstd\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="zstd-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+      </smoke>
+   </library>
    <library id="xz" version="5.8.3" supersededBy="5.8.4" category="compression" timestamp="2026-11-23T09:45:00Z">
       <metadata description="Data compression library and tools providing the LZMA and LZMA2 algorithms through liblzma." licenseSignal="yellow" name="XZ Utils" supplier="Tukaani Project" homepage="https://tukaani.org/xz/"/>
       <source>
@@ -1236,6 +1489,149 @@
          </execute>
          <!-- BCC64X must emit liblzma.dll, not libliblzma.dll. -->
          <copy source="{BuildFileDir}\patches\xz\5.8.4\bcc64x-liblzma-dll-name.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-liblzma-dll-name.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="dll-name-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--check"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-liblzma-dll-name.patch"/>
+         </execute>
+         <execute name="dll-name-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-liblzma-dll-name.patch"/>
+         </execute>
+         <execute name="dll-name-patch-verify" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--reverse"/><argument value="--check"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-liblzma-dll-name.patch"/>
+         </execute>
+      </source>
+      <build testsAffectBuild="true">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="CB_LLVM_AR" value="{Tool:llvm-ar}"/>
+         <environment name="CB_LLVM_RANLIB" value="{Tool:llvm-ranlib}"/>
+         <argument value="-G"/>
+         <argument value="Ninja"/>
+         <argument value="-Wno-dev"/>
+         <!-- Recover only this library from the previously forced SDK RC CMake cache. -->
+         <argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <!-- Bypass CMake platform rediscovery: use the Embarcadero RC explicitly. -->
+         <argument value="-DCMAKE_RC_COMPILER:FILEPATH={Tool:bcc64x-windres}"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DBUILD_TESTING:BOOL={TestsEnabled}"/>
+         <!-- Matches XZ's own Windows CMake build guidance: translations are
+              disabled, while the full liblzma API, tools, docs, and tests remain. -->
+         <argument value="-DXZ_NLS:BOOL=OFF"/>
+         <argument value="-DXZ_DOC:BOOL=ON"/>
+         <argument value="-DXZ_TOOL_XZ:BOOL=ON"/>
+         <argument value="-DXZ_TOOL_XZDEC:BOOL=ON"/>
+         <argument value="-DXZ_TOOL_LZMADEC:BOOL=ON"/>
+         <argument value="-DXZ_TOOL_LZMAINFO:BOOL=ON"/>
+         <argument value="-DXZ_EXTERNAL_SHA256:BOOL=OFF"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release">
+            <variable name="CMakeExportConfiguration" value="release"/>
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/>
+            <argument value="-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release"/>
+         </variant>
+         <variant name="Debug">
+            <variable name="CMakeExportConfiguration" value="debug"/>
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/>
+            <argument value="-DCMAKE_C_FLAGS_DEBUG:STRING=-O0"/>
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug"/>
+         </variant>
+         <install>
+            <perVariant>
+               <execute name="test" test="true" executable="{ToolDir:cmake}\ctest.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false">
+                  <environment name="CTEST_PARALLEL_LEVEL" value="{TestJobs}"/>
+                  <environment name="PATH" value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration};{ENV:PATH}"/>
+                  <argument value="--output-on-failure"/>
+               </execute>
+               <execute name="remove-installed-bin" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+                  <argument value="-E"/>
+                  <argument value="remove_directory"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}"/>
+               </execute>
+               <execute name="remove-installed-lib" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+                  <argument value="-E"/>
+                  <argument value="remove_directory"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}"/>
+               </execute>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\liblzma.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\xz.exe"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\xzdec.exe"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\lzmadec.exe"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\lzmainfo.exe"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\liblzma.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\liblzma\liblzma-config.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\liblzma\liblzma-config-version.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\liblzma\liblzma-targets.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\liblzma\liblzma-targets-{CMakeExportConfiguration}.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\liblzma.pc"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\COPYING" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING" overwrite="true"/>
+               <copy source="{Workspace}\COPYING.0BSD" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING.0BSD" overwrite="true"/>
+               <copy source="{Workspace}\COPYING.GPLv2" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING.GPLv2" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\lzma.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\lzma\base.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING.0BSD"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING.GPLv2"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="true"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="true"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe;.pdb" optional="true"/>
+         <tree source="lib\Win64x\{Configuration}\pkgconfig" target="lib\pkgconfig" optional="true"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
+      </publish>
+      <smoke id="consumer" source="smokes\xz\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="xz-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+      </smoke>
+   </library>
+   <library id="xz" version="5.8.5" category="compression" timestamp="2026-12-10T14:19:00Z">
+      <metadata description="Data compression library and tools providing the LZMA and LZMA2 algorithms through liblzma." licenseSignal="yellow" name="XZ Utils" supplier="Tukaani Project" homepage="https://tukaani.org/xz/"/>
+      <source>
+         <download url="https://github.com/tukaani-project/xz/releases/download/v{LibraryVersion}/xz-{LibraryVersion}.tar.gz" archive="xz-{LibraryVersion}.tar.gz" sha256="7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789"/>
+         <extract format="libarchive" root="xz-{LibraryVersion}">
+            <require path="CMakeLists.txt"/>
+            <require path="COPYING"/>
+            <require path="COPYING.0BSD"/>
+            <require path="COPYING.GPLv2"/>
+            <require path="src\liblzma\api\lzma.h"/>
+            <require path="src\liblzma\api\lzma\base.h"/>
+            <require path="src\xz\main.c"/>
+            <require path="tests\tests.cmake"/>
+         </extract>
+         <copy source="{BuildFileDir}\patches\xz\5.8.5\bcc64x-windres-package-name.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-windres-package-name.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="windres-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--check"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-windres-package-name.patch"/>
+         </execute>
+         <execute name="windres-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-windres-package-name.patch"/>
+         </execute>
+         <execute name="windres-patch-verify" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--reverse"/><argument value="--check"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-windres-package-name.patch"/>
+         </execute>
+         <!-- BCC64X must emit liblzma.dll, not libliblzma.dll. -->
+         <copy source="{BuildFileDir}\patches\xz\5.8.5\bcc64x-liblzma-dll-name.patch"
                target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-liblzma-dll-name.patch"
                overwrite="true" preserveCurrentArtifact="true"/>
          <execute name="dll-name-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
@@ -3231,6 +3627,366 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
+   <library id="openssl" version="3.5.10" category="security" timestamp="2026-12-10T14:19:00Z">
+      <dependency library="zlib" version="1.4"/>
+      <dependency library="brotli" version="1.2.1"/>
+      <dependency library="zstd" version="1.6.0"/>
+      <metadata description="Cryptography and TLS toolkit providing secure transport, certificates, and general cryptographic primitives." licenseSignal="green" name="OpenSSL" supplier="OpenSSL Project" homepage="https://www.openssl.org/"/>
+      <source>
+         <download url="https://github.com/openssl/openssl/releases/download/openssl-{LibraryVersion}/openssl-{LibraryVersion}.tar.gz" archive="openssl-{LibraryVersion}.tar.gz" sha256="809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"/>
+         <extract format="libarchive" root="openssl-{LibraryVersion}">
+            <require path="Configure"/>
+            <require path="LICENSE.txt"/>
+            <require path="Configurations\10-main.conf"/>
+            <require path="Configurations\shared-info.pl"/>
+            <require path="Configurations\windows-makefile.tmpl"/>
+         </extract>
+         <copy source="{BuildFileDir}\patches\openssl\3.5.10\bcc64x-memory-barrier.patch" target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-memory-barrier.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <!--
+            BCC64X defines both __BORLANDC__ and __clang__. In the current
+            Embarcadero Win64/COFF headers the WinSDK MemoryBarrier macro is
+            not exposed. OpenSSL 3.5.10 uses it in both Windows thread
+            implementations. The patch supplies the missing full fence locally
+            for Clang-based Embarcadero compilers through __atomic_thread_fence
+            with sequentially consistent ordering; upstream call sites remain
+            unchanged.
+         -->
+         <execute name="patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-memory-barrier.patch"/>
+         </execute>
+         <execute name="patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-memory-barrier.patch"/>
+         </execute>
+         <copy source="{BuildFileDir}\patches\openssl\3.5.10\bcc64x-linker-response-paths.patch" target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-linker-response-paths.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <!--
+            BCC64X uses GNU/Clang response-file tokenization. A backslash in
+            OpenSSL's linker inline response file escapes the following
+            character, so crypto\aes\foo.obj arrives as cryptoaesfoo.obj.
+            The patch adds an opt-in target property that converts only paths
+            written to linker response files to forward slashes. Make paths,
+            prerequisites and compiler command lines remain unchanged.
+         -->
+         <execute name="response-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-linker-response-paths.patch"/>
+         </execute>
+         <execute name="response-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-linker-response-paths.patch"/>
+         </execute>
+         <copy source="{BuildFileDir}\patches\openssl\3.5.10\bcc64x-linker-external-libs.patch" target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-linker-external-libs.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <!--
+            OpenSSL places Configure-supplied external compression libraries in
+            LIB_EX_LIBS / DSO_EX_LIBS / BIN_EX_LIBS. These values are written
+            into the same BCC64X/LLD response files, but they bypass the path
+            lists normalized by bcc64x-linker-response-paths.patch. Keep the
+            proven response-path patch unchanged and normalize only these
+            response-file copies of external library arguments.
+         -->
+         <execute name="external-libs-response-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-linker-external-libs.patch"/>
+         </execute>
+         <execute name="external-libs-response-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-linker-external-libs.patch"/>
+         </execute>
+         <copy source="{BuildFileDir}\patches\openssl\3.5.10\bcc64x-quic-winsock-inline.patch" target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-quic-winsock-inline.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <!--
+            The Microsoft SDK mstcpip.h and mswsockdef.h headers use GNU-style
+            extern inline declarations for non-MSVC compilers. BCC64X uses Clang
+            C inline semantics, which causes unused header helpers to become
+            emitted definitions with unresolved SDK dependencies. OpenSSL's
+            quic_reactor.c only needs SIO_UDP_CONNRESET and SIO_UDP_NETRESET from
+            mstcpip.h/mswsock.h. The patch keeps winsock2.h and supplies those
+            documented IOCTL values locally for Clang-based Embarcadero builds.
+         -->
+         <execute name="quic-inline-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-quic-winsock-inline.patch"/>
+         </execute>
+         <execute name="quic-inline-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-quic-winsock-inline.patch"/>
+         </execute>
+         <copy source="{BuildFileDir}\patches\openssl\3.5.10\bcc64x-pdb-platform.patch" target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-pdb-platform.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <!--
+            OpenSSL's Windows::cppbuilder platform still models the legacy
+            C++Builder debug sidecar as .tds. BCC64X is the modern COFF/LLD
+            toolchain and uses PDB debug information instead. The patch adds a
+            dedicated Windows::bcc64x platform that inherits the existing
+            C++Builder behavior and overrides only the debug-file extension.
+         -->
+         <execute name="pdb-platform-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-pdb-platform.patch"/>
+         </execute>
+         <execute name="pdb-platform-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-pdb-platform.patch"/>
+         </execute>
+         <execute name="verify-bcc64x-platform" executable="{Tool:cmake}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="-E"/>
+            <argument value="cat"/>
+            <argument value="Configurations\platform\Windows\bcc64x.pm"/>
+         </execute>
+      </source>
+      <build>
+         <!--
+            Native BCC64X OpenSSL build.  All OpenSSL target knowledge remains in this XML contract.
+            The perl target materializes the OpenSSL Configure target file in the variant build tree.
+         -->
+         <environment name="PATH" value="{ToolDir:jom};{ToolDir:embarcadero-make};{ToolDir:bcc64x};{ToolDir:nasm};{ToolDir:llvm-ar};{ToolDir:llvm-ranlib};{ToolDir:bcc64x-windres};{ToolDir:perl};{ENV:PATH}"/>
+         <!-- OpenSSL Configure prefers inherited RC/WINDRES over target RC.
+              Pin native BCC64X windres so rcoutflag=-o always matches the tool. -->
+         <environment name="RC" value="{Tool:bcc64x-windres}"/>
+         <execute name="remove-build" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-E"/>
+            <argument value="remove_directory"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         </execute>
+         <execute name="create-build" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-E"/>
+            <argument value="make_directory"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         </execute>
+         <!--
+            OpenSSL 3.5.10 expects unprefixed Brotli import-library filenames on Windows
+            (brotlicommon.lib, brotlidec.lib, brotlienc.lib).  The upstream Brotli/BCC64X
+            producer correctly installs libbrotli*.lib.  Keep the producer artifacts
+            untouched and create private consumer-side aliases in the OpenSSL build tree.
+            The COFF import descriptors still reference the original libbrotli*.dll names.
+         -->
+         <execute name="create-compression-imports" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-E"/>
+            <argument value="make_directory"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\.buildengine\compression-libs"/>
+         </execute>
+         <execute name="brotli-common-import-alias" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-E"/>
+            <argument value="copy_if_different"/>
+            <argument value="{DependencyRoot:brotli}\lib\Win64x\{Configuration}\libbrotlicommon.lib"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\.buildengine\compression-libs\brotlicommon.lib"/>
+         </execute>
+         <execute name="brotli-dec-import-alias" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-E"/>
+            <argument value="copy_if_different"/>
+            <argument value="{DependencyRoot:brotli}\lib\Win64x\{Configuration}\libbrotlidec.lib"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\.buildengine\compression-libs\brotlidec.lib"/>
+         </execute>
+         <execute name="brotli-enc-import-alias" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-E"/>
+            <argument value="copy_if_different"/>
+            <argument value="{DependencyRoot:brotli}\lib\Win64x\{Configuration}\libbrotlienc.lib"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\.buildengine\compression-libs\brotlienc.lib"/>
+         </execute>
+         <target name="configure" type="perl" executable="{Tool:perl}" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false">
+            <parameter name="TargetName" value="BC-64X"/>
+            <parameter name="BaseTarget" value="BASE_Windows"/>
+            <parameter name="CC" value="bcc64x"/>
+            <parameter name="CXX" value="bcc64x"/>
+            <parameter name="CPP" value="bcc64x -E"/>
+            <parameter name="LD" value="bcc64x"/>
+            <parameter name="AR" value="llvm-ar"/>
+            <parameter name="ARFlags" value="qc"/>
+            <parameter name="RANLIB" value="llvm-ranlib"/>
+            <parameter name="RC" value="bcc64x-windres"/>
+            <parameter name="AS" value="{Tool:nasm}"/>
+            <parameter name="ASFlags" value="-g"/>
+            <parameter name="AsFlags" value="-Ox -f win64 -DNEAR"/>
+            <parameter name="AsOutFlag" value="-o "/>
+            <parameter name="CFlags" value="{OpenSSLCFlags}"/>
+            <parameter name="LDFlags" value="-g"/>
+            <parameter name="SystemLibraries" value="-lws2_32 -lgdi32 -lcrypt32 -luser32 -ladvapi32"/>
+            <parameter name="ThreadScheme" value="winthreads"/>
+            <parameter name="DsoScheme" value="win64"/>
+            <parameter name="SharedTarget" value="win-shared"/>
+            <parameter name="SharedCppFlags" value="_WINDLL"/>
+            <parameter name="PerlPlatform" value="Windows::bcc64x"/>
+            <parameter name="SysId" value="WIN64"/>
+            <parameter name="BnOps" value="SIXTY_FOUR_BIT"/>
+            <parameter name="UplinkArch" value="x86_64"/>
+            <parameter name="AsmArch" value="x86_64"/>
+            <parameter name="PerlasmScheme" value="nasm"/>
+            <parameter name="Multilib" value="-x64"/>
+            <parameter name="LdRespForwardSlashes" value="1"/>
+            <temporaryFile id="OpenSSLTargetConfig" path="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\.buildengine\BC-64X.conf">
+               <line value="my %targets = ("/>
+               <line value="    '{Target:TargetName}' =&gt; {{"/>
+               <line value="        inherit_from    =&gt; [ '{Target:BaseTarget}' ],"/>
+               <line value="        CC              =&gt; '{Target:CC}',"/>
+               <line value="        CXX             =&gt; '{Target:CXX}',"/>
+               <line value="        CPP             =&gt; '{Target:CPP}',"/>
+               <line value="        LD              =&gt; '{Target:LD}',"/>
+               <line value="        AR              =&gt; '{Target:AR}',"/>
+               <line value="        ARFLAGS         =&gt; '{Target:ARFlags}',"/>
+               <line value="        RANLIB          =&gt; '{Target:RANLIB}',"/>
+               <line value="        RC              =&gt; '{Target:RC}',"/>
+               <line value="        AS              =&gt; '{Target:AS}',"/>
+               <line value="        ASFLAGS         =&gt; '{Target:ASFlags}',"/>
+               <line value="        asflags         =&gt; '{Target:AsFlags}',"/>
+               <line value="        asoutflag       =&gt; '{Target:AsOutFlag}',"/>
+               <line value="        CFLAGS          =&gt; '{Target:CFlags}',"/>
+               <line value="        LDFLAGS         =&gt; '{Target:LDFlags}',"/>
+               <line value="        defines         =&gt; add('WIN32_LEAN_AND_MEAN', 'OPENSSL_SYS_WIN64', 'L_ENDIAN', 'DSO_WIN32', '_stricmp=stricmp', '_strnicmp=strnicmp', '_setmode=setmode'),"/>
+               <line value="        ex_libs         =&gt; add('{Target:SystemLibraries}'),"/>
+               <line value="        thread_scheme   =&gt; '{Target:ThreadScheme}',"/>
+               <line value="        dso_scheme      =&gt; '{Target:DsoScheme}',"/>
+               <line value="        shared_target   =&gt; '{Target:SharedTarget}',"/>
+               <line value="        shared_cppflags =&gt; add('{Target:SharedCppFlags}'),"/>
+               <line value="        lib_cflags      =&gt; shared('-D_WINDLL -D_DLL'),"/>
+               <line value="        coutflag        =&gt; '-o',"/>
+               <line value="        ldoutflag       =&gt; '-o',"/>
+               <line value="        ldpostoutflag   =&gt; '',"/>
+               <line value="        ld_resp_delim   =&gt; &quot; \ &quot;,"/>
+               <line value="        ld_resp_forward_slashes =&gt; {Target:LdRespForwardSlashes},"/>
+               <line value="        ar_resp_delim   =&gt; &quot; \ &quot;,"/>
+               <line value="        shared_ldflag   =&gt; '-shared',"/>
+               <line value="        ld_implib_flag  =&gt; '-Wl,--out-implib,',"/>
+               <line value="        lddefflag       =&gt; '',"/>
+               <line value="        ldresflag       =&gt; '',"/>
+               <line value="        rcoutflag       =&gt; '-o',"/>
+               <line value="        perl_platform   =&gt; '{Target:PerlPlatform}',"/>
+               <line value="        sys_id          =&gt; '{Target:SysId}',"/>
+               <line value="        bn_ops          =&gt; add('{Target:BnOps}'),"/>
+               <line value="        asm_arch        =&gt; '{Target:AsmArch}',"/>
+               <line value="        uplink_arch     =&gt; '{Target:UplinkArch}',"/>
+               <line value="        perlasm_scheme  =&gt; '{Target:PerlasmScheme}',"/>
+               <line value="        shared_rcflag   =&gt; '',"/>
+               <line value="        multilib        =&gt; '{Target:Multilib}',"/>
+               <line value="    }},"/>
+               <line value=");"/>
+            </temporaryFile>
+            <argument value="{Workspace}\Configure"/>
+            <argument value="{Target:TargetName}"/>
+            <argument value="shared"/>
+            <argument value="no-asm"/>
+            <argument value="no-makedepend"/>
+            <argument value="zlib"/>
+            <argument value="enable-brotli"/>
+            <argument value="enable-zstd"/>
+            <argument value="--with-zlib-include={DependencyRoot:zlib}\include"/>
+            <argument value="--with-zlib-lib={DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibImportLibrary}"/>
+            <argument value="--with-brotli-include={DependencyRoot:brotli}\include"/>
+            <argument value="--with-brotli-lib={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\.buildengine\compression-libs"/>
+            <argument value="--with-zstd-include={DependencyRoot:zstd}\include"/>
+            <argument value="--with-zstd-lib={DependencyRoot:zstd}\lib\Win64x\{Configuration}\libzstd.lib"/>
+            <argument value="{OpenSSLBuildMode}"/>
+            <argument value="--config={TargetFile:OpenSSLTargetConfig}"/>
+            <argument value="--prefix={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+            <argument value="--openssldir={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\ssl"/>
+            <argument value="--libdir=lib"/>
+         </target>
+         <target name="build" type="jom" executable="{Tool:jom}" parallel="true" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false">
+            <argument value="build_sw"/>
+         </target>
+         <variant name="Release">
+            <variable name="OpenSSLBuildMode" value="--release"/>
+            <variable name="OpenSSLCFlags" value="-O2 -DNDEBUG"/>
+            <variable name="ZlibImportLibrary" value="libz.lib"/>
+            <variable name="SslDll" value="libssl-3-x64.dll"/>
+            <variable name="CryptoDll" value="libcrypto-3-x64.dll"/>
+         </variant>
+         <variant name="Debug">
+            <variable name="OpenSSLBuildMode" value="--debug"/>
+            <variable name="OpenSSLCFlags" value="-O0 -g"/>
+            <variable name="ZlibImportLibrary" value="libzd.lib"/>
+            <variable name="SslDll" value="libssl-3-x64.dll"/>
+            <variable name="CryptoDll" value="libcrypto-3-x64.dll"/>
+         </variant>
+         <install>
+            <perVariant>
+               <!--
+                  First native proof keeps test/install in the existing perVariant sequence.
+                  Scheduler-level Release/Debug test parallelism remains a separate generic change.
+               -->
+               <target name="test" test="true" type="jom" executable="{Tool:jom}" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false">
+                  <environment name="HARNESS_JOBS" value="{TestJobs}"/>
+                  <argument value="test"/>
+               </target>
+               <target name="install-upstream" type="jom" executable="{Tool:jom}" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false">
+                  <argument value="install_sw"/>
+               </target>
+               <copy source="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}" recursive="true" overwrite="true"/>
+               <copy source="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}" recursive="true" overwrite="true"/>
+               <!-- Generate BCC64X COFF import libraries directly from the produced native DLLs. -->
+               <execute name="ssl-def" executable="{Tool:tdump}" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false">
+                  <argument value="-def"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\{SslDll}"/>
+                  <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\libssl.def"/>
+               </execute>
+               <execute name="ssl-import-lib" executable="{Tool:ld-lld}" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false">
+                  <argument value="-m"/>
+                  <argument value="i386pep"/>
+                  <argument value="--out-implib"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libssl.lib"/>
+                  <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\libssl.def"/>
+               </execute>
+               <execute name="crypto-def" executable="{Tool:tdump}" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false">
+                  <argument value="-def"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\{CryptoDll}"/>
+                  <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\libcrypto.def"/>
+               </execute>
+               <execute name="crypto-import-lib" executable="{Tool:ld-lld}" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false">
+                  <argument value="-m"/>
+                  <argument value="i386pep"/>
+                  <argument value="--out-implib"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libcrypto.lib"/>
+                  <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\libcrypto.def"/>
+               </execute>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\{SslDll}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\{CryptoDll}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libssl.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libcrypto.lib"/>
+            </perVariant>
+            <common>
+               <copy source="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\include" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include" recursive="true" overwrite="true"/>
+               <copy source="{Workspace}\LICENSE.txt" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\OpenSSL-LICENSE.txt" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\openssl\ssl.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\openssl\crypto.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\OpenSSL-LICENSE.txt"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="true"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="true"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe;.pdb" optional="true"/>
+         <tree source="lib\Win64x\{Configuration}\pkgconfig" target="lib\pkgconfig" optional="true"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
+      </publish>
+      <smoke id="consumer" source="smokes\openssl\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="openssl-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+      </smoke>
+   </library>
 
    <library id="curl" version="8.21.0" supersededBy="8.23.0" category="network" timestamp="2026-08-29T23:18:00Z">
       <!-- First re-establish the historically verified curl baseline: TLS via
@@ -3443,6 +4199,159 @@
          <argument value="-DCURL_USE_PKGCONFIG:BOOL=OFF"/>
          <!-- Preserve the proven BCC64X module-based dependency lookup.
               OpenSSL 3.5.9 and zlib paths are selected per configuration. -->
+         <argument value="-DCURL_USE_CMAKECONFIG:BOOL=OFF"/>
+         <argument value="-DCMAKE_FIND_PACKAGE_PREFER_CONFIG:BOOL=OFF"/>
+         <argument value="-DOPENSSL_USE_STATIC_LIBS:BOOL=OFF"/>
+         <argument value="-DZLIB_USE_STATIC_LIBS:BOOL=OFF"/>
+         <argument value="-DCURL_USE_LIBPSL:BOOL=OFF"/>
+         <argument value="-DCURL_USE_LIBSSH2:BOOL=OFF"/>
+         <argument value="-DCURL_USE_LIBSSH:BOOL=OFF"/>
+         <argument value="-DUSE_NGHTTP2:BOOL=OFF"/>
+         <argument value="-DUSE_NGTCP2:BOOL=OFF"/>
+         <argument value="-DUSE_QUICHE:BOOL=OFF"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release">
+            <variable name="CurlDll" value="libcurl.dll"/>
+            <variable name="CurlImportLibrary" value="libcurl.lib"/>
+            <variable name="CMakeExportConfiguration" value="release"/>
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/>
+            <argument value="-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release"/>
+            <!--
+               CMake 4.1.1 FindOpenSSL performs its own find_library() lookup on
+               WIN32 and then rewrites OPENSSL_SSL_LIBRARY/OPENSSL_CRYPTO_LIBRARY.
+               Do not set OPENSSL_ROOT_DIR here: that activates NO_DEFAULT_PATH
+               inside FindOpenSSL and hides BuildEngine's configuration-specific
+               lib/Win64x/Release directory.  The generic producer integration
+               supplies that exact directory through CMAKE_LIBRARY_PATH and the
+               versioned include directory through CMAKE_INCLUDE_PATH.
+            -->
+            <argument value="-DOPENSSL_INCLUDE_DIR:PATH={DependencyRoot:openssl}\include"/>
+            <argument value="-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include"/>
+            <argument value="-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Release\libz.lib"/>
+         </variant>
+         <variant name="Debug">
+            <variable name="CurlDll" value="libcurld.dll"/>
+            <variable name="CurlImportLibrary" value="libcurld.lib"/>
+            <variable name="CMakeExportConfiguration" value="debug"/>
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/>
+            <argument value="-DCMAKE_C_FLAGS_DEBUG:STRING=-O0"/>
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug"/>
+            <!-- Same FindOpenSSL rule as Release; CMAKE_LIBRARY_PATH is variant-specific. -->
+            <argument value="-DOPENSSL_INCLUDE_DIR:PATH={DependencyRoot:openssl}\include"/>
+            <argument value="-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include"/>
+            <argument value="-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Debug\libzd.lib"/>
+         </variant>
+         <install>
+            <perVariant>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\{CurlDll}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\{CurlImportLibrary}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\CURL\CURLConfig.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\CURL\CURLConfigVersion.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\CURL\CURLTargets.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\CURL\CURLTargets-{CMakeExportConfiguration}.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\libcurl.pc"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\COPYING" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\curl-COPYING.txt" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\curl\curl.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\curl\curlver.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\curl-COPYING.txt"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="true"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="true"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe;.pdb" optional="true"/>
+         <tree source="lib\Win64x\{Configuration}\pkgconfig" target="lib\pkgconfig" optional="true"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
+      </publish>
+      <smoke id="consumer" source="smokes\curl\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="curl-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+      </smoke>
+   </library>
+   <library id="curl" version="8.24.0" category="network" timestamp="2026-12-10T14:19:00Z">
+      <!-- curl/8.24.0 is configured to use the updated OpenSSL/3.5.10 dependency.
+           Keep zlib enabled; Brotli/Zstd remain disabled until independently
+           validated for this curl version and BCC64X runtime. -->
+      <dependency library="openssl" version="3.5.10"/>
+      <dependency library="zlib" version="1.4"/>
+      <metadata description="URL transfer library and command-line client supporting HTTP(S) and numerous network protocols." licenseSignal="green" name="curl" supplier="curl project" homepage="https://curl.se/"/>
+      <security>
+         <repository url="https://github.com/curl/curl.git" ref="curl-8_24_0"/>
+      </security>
+      <source>
+         <download url="https://github.com/curl/curl/releases/download/curl-8_24_0/curl-{LibraryVersion}.tar.xz" archive="curl-{LibraryVersion}.tar.xz" sha256="fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"/>
+         <extract format="libarchive" root="curl-{LibraryVersion}">
+            <require path="CMakeLists.txt"/>
+            <require path="COPYING"/>
+            <require path="include\curl\curl.h"/>
+            <require path="include\curl\curlver.h"/>
+            <require path="lib\CMakeLists.txt"/>
+            <require path="CMake\curl-config.in.cmake"/>
+            <require path="CMake\FindBrotli.cmake"/>
+            <require path="CMake\FindZstd.cmake"/>
+         </extract>
+         <copy source="{BuildFileDir}\patches\curl\8.24.0\bcc64x-winsock-inline.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-winsock-inline.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="win-inline-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--check"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-winsock-inline.patch"/>
+         </execute>
+         <execute name="win-inline-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-winsock-inline.patch"/>
+         </execute>
+         <copy source="{BuildFileDir}\programs\libpq\bcc64x-winsock-compat.c"
+               target="{CurrentArtifact}\lib\bcc64x-winsock-compat.c"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <require path="{Workspace}\lib\bcc64x-winsock-compat.c"/>
+
+      </source>
+      <build>
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="CB_WINDOWS_RC" value="{Tool:windows-rc}"/>
+         <environment name="CB_LLVM_AR" value="{Tool:llvm-ar}"/>
+         <environment name="CB_LLVM_RANLIB" value="{Tool:llvm-ranlib}"/>
+         <argument value="-G"/>
+         <argument value="Ninja"/>
+         <argument value="-Wno-dev"/>
+         <argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_DEBUG_POSTFIX:STRING=d"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DBUILDENGINE_BCC64X_WINSDK_INLINE:BOOL=ON"/>
+         <argument value="-DBUILD_STATIC_LIBS:BOOL=OFF"/>
+         <!-- Keep the established BuildEngine import library names; upstream CMake otherwise adds _imp on Windows. -->
+         <argument value="-DIMPORT_LIB_SUFFIX:STRING="/>
+         <argument value="-DBUILD_CURL_EXE:BOOL=OFF"/>
+         <argument value="-DBUILD_EXAMPLES:BOOL=OFF"/>
+         <argument value="-DBUILD_TESTING:BOOL=OFF"/>
+         <argument value="-DBUILD_LIBCURL_DOCS:BOOL=OFF"/>
+         <argument value="-DBUILD_MISC_DOCS:BOOL=OFF"/>
+         <argument value="-DENABLE_CURL_MANUAL:BOOL=OFF"/>
+         <argument value="-DCURL_ENABLE_EXPORT_TARGET:BOOL=ON"/>
+         <argument value="-DCURL_USE_OPENSSL:BOOL=ON"/>
+         <argument value="-DCURL_USE_SCHANNEL:BOOL=OFF"/>
+         <argument value="-DENABLE_ARES:BOOL=OFF"/>
+         <argument value="-DUSE_LIBIDN2:BOOL=OFF"/>
+         <argument value="-DCURL_ZLIB:STRING=ON"/>
+         <argument value="-DCURL_BROTLI:STRING=OFF"/>
+         <argument value="-DCURL_ZSTD:STRING=OFF"/>
+         <argument value="-DCURL_USE_PKGCONFIG:BOOL=OFF"/>
+         <!-- Preserve the proven BCC64X module-based dependency lookup.
+              OpenSSL 3.5.10 and zlib paths are selected per configuration. -->
          <argument value="-DCURL_USE_CMAKECONFIG:BOOL=OFF"/>
          <argument value="-DCMAKE_FIND_PACKAGE_PREFER_CONFIG:BOOL=OFF"/>
          <argument value="-DOPENSSL_USE_STATIC_LIBS:BOOL=OFF"/>
@@ -5122,6 +6031,196 @@
             <argument value="{Workspace}"/>
             <argument value="--backend=ninja"/>
             <argument value="--native-file={BuildFileDir}\patches\libpq\18.6\bcc64x-native.ini"/>
+            <argument value="--prefix={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+            <argument value="--bindir=bin"/>
+            <argument value="--libdir=lib"/>
+            <argument value="--includedir=include"/>
+            <argument value="--buildtype={MesonBuildType}"/>
+            <argument value="-Dssl=openssl"/>
+            <argument value="-Dzlib=enabled"/>
+            <argument value="-Dreadline=disabled"/>
+            <argument value="-Dicu=disabled"/>
+            <argument value="-Dldap=disabled"/>
+            <argument value="-Dgssapi=disabled"/>
+            <argument value="-Dlibcurl=disabled"/>
+            <argument value="-Dnls=disabled"/>
+            <argument value="-Ddocs=disabled"/>
+            <argument value="-Ddocs_pdf=disabled"/>
+            <argument value="-Dtap_tests=disabled"/>
+            <argument value="-DPERL={Tool:perl}"/>
+            <argument value="-Dextra_include_dirs={DependencyRoot:openssl}\include,{DependencyRoot:zlib}\include"/>
+            <argument value="-Dextra_lib_dirs={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\compat-lib,{DependencyRoot:openssl}\lib\Win64x\{Configuration},{DependencyRoot:zlib}\lib\Win64x\{Configuration}"/>
+         </target>
+         <target name="meson-compile-libpq" type="meson" executable="{Tool:python}" workingDirectory="{ProductionRoot}" showOutput="false" outputMode="errors">
+            <argument value="{Workspace}\.buildengine\meson_bcc64x_bootstrap.py"/>
+            <argument value="{ToolDir:meson}"/>
+            <argument value="compile"/>
+            <argument value="-C"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+            <argument value="src/interfaces/libpq/libpq:shared_library"/>
+         </target>
+         <variant name="Release"><variable name="MesonBuildType" value="release"/><variable name="ZlibImportName" value="libz.lib"/></variant>
+         <variant name="Debug"><variable name="MesonBuildType" value="debug"/><variable name="ZlibImportName" value="libzd.lib"/></variant>
+         <install>
+            <perVariant>
+               <execute name="create-bin-dir" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+                  <argument value="-E"/><argument value="make_directory"/><argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}"/>
+               </execute>
+               <execute name="create-lib-dir" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+                  <argument value="-E"/><argument value="make_directory"/><argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}"/>
+               </execute>
+               <copy source="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\src\interfaces\libpq\libpq.dll"
+                     target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libpq.dll"
+                     overwrite="true"/>
+               <execute name="libpq-def" executable="{Tool:tdump}" workingDirectory="{ProductionRoot}" showOutput="false">
+                  <argument value="-def"/><argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libpq.dll"/><argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\libpq.def"/>
+               </execute>
+               <execute name="libpq-import" executable="{Tool:ld-lld}" workingDirectory="{ProductionRoot}" showOutput="false">
+                  <argument value="-m"/><argument value="i386pep"/><argument value="--out-implib"/><argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libpq.lib"/><argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\libpq.def"/>
+               </execute>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libpq.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libpq.lib"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\src\interfaces\libpq\libpq-fe.h" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libpq-fe.h" overwrite="true"/>
+               <copy source="{Workspace}\src\interfaces\libpq\libpq-events.h" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libpq-events.h" overwrite="true"/>
+               <copy source="{Workspace}\src\include\postgres_ext.h" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\postgres_ext.h" overwrite="true"/>
+               <copy source="{Workspace}\COPYRIGHT" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYRIGHT" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libpq-fe.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\postgres_ext.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYRIGHT"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll"/>
+      </publish>
+      <smoke id="consumer" source="smokes\libpq\consumer" configuration="Release"
+             cmake="{Tool:cmake}" ninja="{Tool:ninja}"
+             toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"
+             executable="libpq-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{DependencyRoot:openssl}\bin\Win64x\Release;{DependencyRoot:zlib}\bin\Win64x\Release;{ENV:PATH}"/>
+         <argument value="-DPostgreSQL_INCLUDE_DIR:PATH={ConsumerRoot}\include"/>
+         <argument value="-DPostgreSQL_LIBRARY:FILEPATH={ConsumerRoot}\lib\libpq.lib"/>
+      </smoke>
+   </library>
+   <library id="libpq" version="18.7" category="database" timestamp="2026-12-10T14:19:00Z">
+      <dependency library="openssl" version="3.5.10"/>
+      <dependency library="zlib" version="1.4"/>
+      <metadata name="PostgreSQL libpq" supplier="PostgreSQL Global Development Group" homepage="https://www.postgresql.org/" description="Official PostgreSQL C client library and wire-protocol access API." licenseSignal="green">
+         <license name="PostgreSQL License" file="COPYRIGHT"/>
+      </metadata>
+      <security>
+         <repository url="https://github.com/postgres/postgres.git" ref="REL_18_7"/>
+      </security>
+      <source>
+         <download url="https://ftp.postgresql.org/pub/source/v{LibraryVersion}/postgresql-{LibraryVersion}.tar.bz2"
+                   archive="postgresql-{LibraryVersion}.tar.bz2" sha256="441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd"/>
+         <extract format="libarchive" root="postgresql-{LibraryVersion}">
+            <require path="COPYRIGHT"/>
+            <require path="meson.build"/>
+            <require path="meson_options.txt"/>
+            <require path="src\interfaces\libpq\libpq-fe.h"/>
+            <require path="src\interfaces\libpq\libpq-events.h"/>
+            <require path="src\interfaces\libpq\meson.build"/>
+            <require path="src\include\postgres_ext.h"/>
+         </extract>
+         <!-- Repair the BCC64X builtin setjmp buffer type and eliminate the
+              legacy extern-initializer in PostgreSQL's Windows CRT shim. -->
+         <copy source="{BuildFileDir}\patches\libpq\18.7\bcc64x-setjmp-glob.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-setjmp-glob.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="setjmp-glob-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-setjmp-glob.patch"/>
+         </execute>
+         <execute name="setjmp-glob-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-setjmp-glob.patch"/>
+         </execute>
+         <!-- BCC64X sees SIO_KEEPALIVE_VALS only after the Windows socket
+              headers in fe-connect.c, so its earlier header prototype can be hidden. -->
+         <copy source="{BuildFileDir}\patches\libpq\18.7\bcc64x-keepalive-prototype.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-keepalive-prototype.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="keepalive-prototype-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-keepalive-prototype.patch"/>
+         </execute>
+         <execute name="keepalive-prototype-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-keepalive-prototype.patch"/>
+         </execute>
+         <copy source="{BuildFileDir}\patches\libpq\18.7\bcc64x-ntsecapi-conflict.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-ntsecapi-conflict.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="ntsecapi-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-ntsecapi-conflict.patch"/>
+         </execute>
+         <execute name="ntsecapi-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-ntsecapi-conflict.patch"/>
+         </execute>
+         <copy source="{BuildFileDir}\patches\libpq\18.7\bcc64x-winsock-link.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-winsock-link.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="winsock-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--check"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-winsock-link.patch"/>
+         </execute>
+         <execute name="winsock-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/><argument value="--no-index"/><argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\bcc64x-winsock-link.patch"/>
+         </execute>
+         <copy source="{BuildFileDir}\programs\libpq\bcc64x-winsock-compat.c"
+               target="{CurrentArtifact}\src\interfaces\libpq\bcc64x-winsock-compat.c"
+               overwrite="true"/>
+         <!-- Reuse the proven generic Meson bootstrap already used by the native BCC64X Mesa build. -->
+         <copy source="{BuildFileDir}\programs\meson\bcc64x_bootstrap.py"
+               target="{Workspace}\.buildengine\meson_bcc64x_bootstrap.py"
+               overwrite="true" preserveCurrentArtifact="true"/>
+      </source>
+      <build testsAffectBuild="false">
+         <!-- Native BCC64X PostgreSQL client build. No MSVC, clang-cl or MinGW fallback. -->
+         <environment name="CC" value="{Tool:bcc64x}"/>
+         <environment name="CFLAGS" value="-DWIN32"/>
+         <environment name="LDFLAGS" value="-L{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\compat-lib"/>
+         <environment name="CXX" value="{Tool:bcc64x}"/>
+         <environment name="AR" value="{Tool:llvm-ar}"/>
+         <environment name="RANLIB" value="{Tool:llvm-ranlib}"/>
+         <environment name="WINDRES" value="{Tool:bcc64x-windres}"/>
+         <environment name="PKG_CONFIG" value="{Tool:pkg-config}"/>
+         <environment name="PKG_CONFIG_PATH" value="{DependencyRoot:openssl}\lib\Win64x\{Configuration}\pkgconfig;{DependencyRoot:zlib}\lib\Win64x\{Configuration}\pkgconfig"/>
+         <environment name="PATH" value="{ToolDir:bcc64x};{ToolDir:llvm-ar};{ToolDir:llvm-ranlib};{ToolDir:bcc64x-windres};{ToolDir:ninja};{ToolDir:python};{ToolDir:perl};{ToolDir:pkg-config};{DependencyRoot:openssl}\bin\Win64x\{Configuration};{DependencyRoot:zlib}\bin\Win64x\{Configuration};{ENV:PATH}"/>
+         <execute name="remove-build" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-E"/><argument value="remove_directory"/><argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         </execute>
+         <execute name="create-zlib-compat-dir" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-E"/><argument value="make_directory"/><argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\compat-lib"/>
+         </execute>
+         <execute name="stage-zlib-import-name" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-E"/><argument value="copy_if_different"/>
+            <argument value="{DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibImportName}"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\compat-lib\libz.lib"/>
+         </execute>
+         <execute name="stage-zlib-gnu-name" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-E"/><argument value="copy_if_different"/>
+            <argument value="{DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibImportName}"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\compat-lib\libz.a"/>
+         </execute>
+         <target name="meson-setup" type="meson" executable="{Tool:python}" workingDirectory="{ProductionRoot}" showOutput="false" outputMode="errors">
+            <argument value="{Workspace}\.buildengine\meson_bcc64x_bootstrap.py"/>
+            <argument value="{ToolDir:meson}"/>
+            <argument value="setup"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+            <argument value="{Workspace}"/>
+            <argument value="--backend=ninja"/>
+            <argument value="--native-file={BuildFileDir}\patches\libpq\18.7\bcc64x-native.ini"/>
             <argument value="--prefix={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
             <argument value="--bindir=bin"/>
             <argument value="--libdir=lib"/>
@@ -11290,6 +12389,137 @@
          <environment name="CB_BDS" value="{BDS}"/>
       </smoke>
    </library>
+   <library id="expat" version="2.11.0" category="data" timestamp="2026-12-10T14:19:00Z">
+      <metadata name="Expat" supplier="Expat Project" homepage="https://libexpat.github.io/" description="Streaming XML parser used as a native dependency by TECkit SFconv and other XML-consuming components." licenseSignal="green">
+         <license name="MIT" spdx="MIT" file="COPYING"/>
+      </metadata>
+      <security>
+         <repository url="https://github.com/libexpat/libexpat.git" ref="R_2_11_0"/>
+      </security>
+      <source>
+         <download url="https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-{LibraryVersion}.tar.xz"
+                   archive="expat-{LibraryVersion}.tar.xz"
+                   sha256="61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa"/>
+         <extract format="libarchive" root="expat-{LibraryVersion}">
+            <require path="CMakeLists.txt"/>
+            <require path="COPYING"/>
+            <require path="lib\expat.h"/>
+            <require path="tests\runtests.c"/>
+            <require path="xmlwf\xmlwf.c"/>
+         </extract>
+         <!--
+            Expat assumes that every non-MSVC test build needs a POSIX shell.
+            BCC64X is a native Windows Clang toolchain: the unit-test executable
+            can and should be started directly on Windows.
+         -->
+         <copy source="{BuildFileDir}\patches\expat\2.11.0\native-windows-tests.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\native-windows-tests.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="native-windows-tests-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\native-windows-tests.patch"/>
+         </execute>
+         <execute name="native-windows-tests-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\native-windows-tests.patch"/>
+         </execute>
+         <execute name="native-windows-tests-patch-verify" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--reverse"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\native-windows-tests.patch"/>
+         </execute>
+      </source>
+      <build testsAffectBuild="true">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/>
+         <argument value="Ninja"/>
+         <argument value="-Wno-dev"/>
+         <argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DEXPAT_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DEXPAT_BUILD_TESTS:BOOL={TestsEnabled}"/>
+         <argument value="-DEXPAT_BUILD_TOOLS:BOOL=ON"/>
+         <argument value="-DEXPAT_BUILD_EXAMPLES:BOOL=ON"/>
+         <argument value="-DEXPAT_BUILD_DOCS:BOOL=OFF"/>
+         <argument value="-DEXPAT_BUILD_PKGCONFIG:BOOL=ON"/>
+         <argument value="-DEXPAT_BUILD_FUZZERS:BOOL=OFF"/>
+         <argument value="-DEXPAT_ENABLE_INSTALL:BOOL=ON"/>
+         <argument value="-DEXPAT_WARNINGS_AS_ERRORS:BOOL=OFF"/>
+         <cmake mode="configure"
+                executable="{Tool:cmake}"
+                source="{Workspace}"
+                build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build"
+                executable="{Tool:cmake}"
+                build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release">
+            <variable name="ExpatImportLibraryName" value="liblibexpat"/>
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/>
+            <argument value="-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release"/>
+         </variant>
+         <variant name="Debug">
+            <variable name="ExpatImportLibraryName" value="liblibexpatd"/>
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/>
+            <argument value="-DCMAKE_C_FLAGS_DEBUG:STRING=-O0"/>
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug"/>
+         </variant>
+         <install>
+            <perVariant>
+               <execute name="test" test="true" executable="{ToolDir:cmake}\ctest.exe"
+                        workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"
+                        showOutput="false">
+                  <environment name="CTEST_PARALLEL_LEVEL" value="{TestJobs}"/>
+                  <argument value="--output-on-failure"/>
+               </execute>
+               <cmake mode="install"
+                      executable="{Tool:cmake}"
+                      build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}" kind="directory"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\xmlwf.exe"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}" kind="directory"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\{ExpatImportLibraryName}.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\cmake\expat-{LibraryVersion}\expat-config.cmake"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\COPYING"
+                     target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING"
+                     overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\expat.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\expat_external.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\COPYING"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib;.a" optional="false"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe" optional="false"/>
+         <tree source="lib\Win64x\{Configuration}\pkgconfig" target="lib\pkgconfig" optional="true"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="false"/>
+      </publish>
+      <smoke id="consumer" source="smokes\expat\consumer" configuration="Release"
+             cmake="{Tool:cmake}" ninja="{Tool:ninja}"
+             toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"
+             executable="expat-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+      </smoke>
+   </library>
 
    <library id="teckit" version="2.5.13" category="text" timestamp="2026-11-09T14:30:00Z">
       <dependency library="zlib" version="1.4"/>
@@ -12349,6 +13579,201 @@
             <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\native-windows-qtest.patch"/>
          </execute>
          <copy source="{BuildFileDir}\patches\qpdf\12.4.2\prefer-explicit-managed-dependencies.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\prefer-explicit-managed-dependencies.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="managed-deps-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\prefer-explicit-managed-dependencies.patch"/>
+         </execute>
+         <execute name="managed-deps-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\prefer-explicit-managed-dependencies.patch"/>
+         </execute>
+         <execute name="managed-deps-patch-verify" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--reverse"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\prefer-explicit-managed-dependencies.patch"/>
+         </execute>
+      </source>
+      <build testsAffectBuild="true">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="CB_LLVM_AR" value="{Tool:llvm-ar}"/>
+         <environment name="CB_LLVM_RANLIB" value="{Tool:llvm-ranlib}"/>
+         <environment name="QPDF_BCC64X" value="1"/>
+         <environment name="QPDF_PERL" value="{Tool:perl}"/>
+         <argument value="-G"/>
+         <argument value="Ninja"/>
+         <argument value="-Wno-dev"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DBUILD_STATIC_LIBS:BOOL=OFF"/>
+         <argument value="-DBUILD_DOC:BOOL=OFF"/>
+         <argument value="-DINSTALL_MANUAL:BOOL=OFF"/>
+         <argument value="-DINSTALL_EXAMPLES:BOOL=OFF"/>
+         <argument value="-DINSTALL_PKGCONFIG:BOOL=ON"/>
+         <argument value="-DINSTALL_CMAKE_PACKAGE:BOOL=ON"/>
+         <argument value="-DMAINTAINER_MODE:BOOL=OFF"/>
+         <argument value="-DCI_MODE:BOOL=OFF"/>
+         <argument value="-DWERROR:BOOL=OFF"/>
+         <argument value="-DGENERATE_AUTO_JOB:BOOL=OFF"/>
+         <argument value="-DENABLE_QTC:BOOL=OFF"/>
+         <argument value="-DREQUIRE_SHELLS:BOOL=OFF"/>
+         <argument value="-DUSE_IMPLICIT_CRYPTO:BOOL=OFF"/>
+         <argument value="-DREQUIRE_CRYPTO_OPENSSL:BOOL=OFF"/>
+         <argument value="-DREQUIRE_CRYPTO_GNUTLS:BOOL=OFF"/>
+         <argument value="-DREQUIRE_CRYPTO_NATIVE:BOOL=ON"/>
+         <argument value="-DUSE_INSECURE_RANDOM:BOOL=OFF"/>
+         <argument value="-DSKIP_OS_SECURE_RANDOM:BOOL=OFF"/>
+         <argument value="-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:zlib};{DependencyRoot:libjpeg-turbo}"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release">
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/>
+            <argument value="-DZLIB_H_PATH:PATH={DependencyRoot:zlib}\include"/>
+            <argument value="-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Release\libz.lib"/>
+            <argument value="-DLIBJPEG_H_PATH:PATH={DependencyRoot:libjpeg-turbo}\include"/>
+            <argument value="-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\Release\libjpeg.lib"/>
+            <argument value="-DCMAKE_C_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
+            <argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release"/>
+         </variant>
+         <variant name="Debug">
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/>
+            <argument value="-DZLIB_H_PATH:PATH={DependencyRoot:zlib}\include"/>
+            <argument value="-DZLIB_LIB_PATH:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Debug\libzd.lib"/>
+            <argument value="-DLIBJPEG_H_PATH:PATH={DependencyRoot:libjpeg-turbo}\include"/>
+            <argument value="-DLIBJPEG_LIB_PATH:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\Debug\libjpegd.lib"/>
+            <argument value="-DCMAKE_C_FLAGS_DEBUG:STRING=-O0"/>
+            <argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/>
+            <argument value="-DCMAKE_DEBUG_POSTFIX:STRING=d"/>
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug"/>
+         </variant>
+         <install>
+            <perVariant>
+               <execute name="upstream-tests" test="true" executable="{ToolDir:cmake}\ctest.exe"
+                        workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}" showOutput="false">
+                  <environment name="CTEST_PARALLEL_LEVEL" value="{TestJobs}"/>
+                  <environment name="QPDF_NATIVE_WINDOWS_PERL" value="1"/>
+                  <environment name="PATH" value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\libqpdf;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\qpdf;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\compare-for-test;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\zlib-flate;{ToolDir:perl};{ToolDir:bash};{ToolDir:bash}\..\usr\bin;{ENV:PATH}"/>
+                  <argument value="--output-on-failure"/>
+                  <argument value="-E"/>
+                  <argument value="^(compare-for-test|libtests|qpdf|zlib-flate|examples|fuzz)$"/>
+               </execute>
+               <execute name="compare-native-smoke" test="true"
+                        executable="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\compare-for-test\qpdf-test-compare.exe"
+                        workingDirectory="{Workspace}\compare-for-test\qtest\compare"
+                        showOutput="false">
+                  <environment name="PATH" value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\libqpdf;{ENV:PATH}"/>
+                  <argument value="zlib.pdf"/>
+                  <argument value="zlib-9.pdf"/>
+               </execute>
+               <execute name="qpdf-native-smoke" test="true"
+                        executable="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\qpdf\qpdf.exe"
+                        workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\qpdf"
+                        showOutput="false">
+                  <environment name="PATH" value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\libqpdf;{ENV:PATH}"/>
+                  <argument value="--version"/>
+               </execute>
+               <execute name="zlib-flate-native-smoke" test="true"
+                        executable="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\zlib-flate\zlib-flate.exe"
+                        workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\zlib-flate"
+                        showOutput="false">
+                  <environment name="PATH" value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\libqpdf;{ENV:PATH}"/>
+                  <argument value="--_zopfli"/>
+               </execute>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\qpdf\QPDF.hh"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\qpdf\QPDFWriter.hh"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}" kind="directory"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}" kind="directory"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\LICENSE.txt"
+                     target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE.txt"
+                     overwrite="true"/>
+               <copy source="{Workspace}\NOTICE.md"
+                     target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\NOTICE.md"
+                     overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE.txt"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\NOTICE.md"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe;.pdb" optional="true"/>
+         <tree source="lib\Win64x\{Configuration}\pkgconfig" target="lib\pkgconfig" optional="true"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="false"/>
+      </publish>
+      <smoke id="consumer" scope="package" source="smokes\qpdf\consumer" configuration="Release"
+             cmake="{Tool:cmake}" ninja="{Tool:ninja}"
+             toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"
+             executable="qpdf-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{ConsumerRoot}\bin;{DependencyRoot:libjpeg-turbo}\bin\Win64x\{Configuration};{DependencyRoot:zlib}\bin\Win64x\{Configuration};{ENV:PATH}"/>
+         <argument value="-Dqpdf_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\qpdf"/>
+      </smoke>
+   </library>
+   <library id="qpdf" version="12.4.3" category="documentation" timestamp="2026-12-10T14:19:00Z">
+      <dependency library="zlib" version="1.4"/>
+      <dependency library="libjpeg-turbo" version="3.2.1"/>
+      <metadata name="QPDF" supplier="QPDF Project" homepage="https://qpdf.sourceforge.io/" description="PDF structural transformation library and command-line toolkit for inspecting, rewriting, encrypting and validating PDF files." licenseSignal="green">
+         <license name="Apache License 2.0" spdx="Apache-2.0" file="LICENSE.txt"/>
+      </metadata>
+      <security>
+         <repository url="https://github.com/qpdf/qpdf.git" ref="v{LibraryVersion}" commit="ef1d5e746fff340928cbc8ee4dffe82074abbbc7"/>
+      </security>
+      <source>
+         <download url="https://github.com/qpdf/qpdf/releases/download/v{LibraryVersion}/qpdf-{LibraryVersion}.tar.gz"
+                   archive="qpdf-{LibraryVersion}.tar.gz" sha256="c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563"/>
+         <extract format="libarchive" root="qpdf-{LibraryVersion}">
+            <require path="CMakeLists.txt"/>
+            <require path="LICENSE.txt"/>
+            <require path="NOTICE.md"/>
+            <require path="include\qpdf\QPDF.hh"/>
+            <require path="include\qpdf\QPDFWriter.hh"/>
+         </extract>
+         <copy source="{BuildFileDir}\patches\qpdf\12.4.3\native-windows-qtest.patch"
+               target="{Workspace}\.buildengine\patches\{LibraryVersion}\native-windows-qtest.patch"
+               overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="qtest-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\native-windows-qtest.patch"/>
+         </execute>
+         <execute name="qtest-patch-apply" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\native-windows-qtest.patch"/>
+         </execute>
+         <execute name="qtest-patch-verify" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--reverse"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{Workspace}\.buildengine\patches\{LibraryVersion}\native-windows-qtest.patch"/>
+         </execute>
+         <copy source="{BuildFileDir}\patches\qpdf\12.4.3\prefer-explicit-managed-dependencies.patch"
                target="{Workspace}\.buildengine\patches\{LibraryVersion}\prefer-explicit-managed-dependencies.patch"
                overwrite="true" preserveCurrentArtifact="true"/>
          <execute name="managed-deps-patch-check" executable="{Tool:git}" workingDirectory="{CurrentArtifact}" showOutput="false">

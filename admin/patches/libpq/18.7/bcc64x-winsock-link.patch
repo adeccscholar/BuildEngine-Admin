@@ -1,0 +1,11 @@
+diff --git a/src/interfaces/libpq/meson.build b/src/interfaces/libpq/meson.build
+--- a/src/interfaces/libpq/meson.build
++++ b/src/interfaces/libpq/meson.build
+@@ -16,6 +16,7 @@ libpq_sources = files(
+   'legacy-pqsignal.c',
+   'libpq-events.c',
+   'pqexpbuffer.c',
++  'bcc64x-winsock-compat.c',
+ )
+ libpq_so_sources = [] # for shared lib, in addition to the above
+ 

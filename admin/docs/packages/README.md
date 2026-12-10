@@ -2,11 +2,13 @@
 
 [TOC|Content]
 
-This catalog contains **152 version-specific migration guides** from the public BuildEngine Administration repository. The complete library catalog and configuration are determined by the current `admin/build-libraries.xml`; a documentation page may describe a superseded version or a configuration that has not yet passed native BCC64X builds.
+This catalog contains **160 version-specific migration guides** from the public BuildEngine Administration repository. The complete library catalog and configuration are determined by the current `admin/build-libraries.xml`; a documentation page may describe a superseded version or a configuration that has not yet passed native BCC64X builds.
 
 Each versioned guide documents the intended native C++Builder 13/BCC64X build profile, upstream integration, chosen dependencies, CMake or other build settings, patch decisions, installation artifacts, runtime boundaries and consumer evidence. **The contract describes what should happen, not proof that it happened successfully.**
 
-## Versioned package guides: all 152 XML version records
+The current XML contains 170 version records; ten previously registered coordinates have no version-specific guide in this index. The eight registrations of 10 December 2026 each have a new guide. No historical guides were changed.
+
+## Versioned package guides: 160 documented coordinates
 
 ### archive
 
@@ -22,14 +24,17 @@ Each versioned guide documents the intended native C++Builder 13/BCC64X build pr
 - [bzip2 1.0.8](/package/bzip2/1.0.8/migration)
 - [directstorage-gdeflate 9352da00](/package/directstorage-gdeflate/9352da00/migration)
 - [libdeflate 1.26](/package/libdeflate/1.26/migration)
+- [libdeflate 1.27](/package/libdeflate/1.27/migration)
 - [libdeflate-gdeflate 1.8-8ba9502f](/package/libdeflate-gdeflate/1.8-8ba9502f/migration)
 - [lz4 1.10.0](/package/lz4/1.10.0/migration)
 - [lz4 1.11.0](/package/lz4/1.11.0/migration)
 - [xz 5.8.3](/package/xz/5.8.3/migration)
 - [xz 5.8.4](/package/xz/5.8.4/migration)
+- [xz 5.8.5](/package/xz/5.8.5/migration)
 - [zlib 1.3.2](/package/zlib/1.3.2/migration)
 - [zlib 1.4](/package/zlib/1.4/migration)
 - [zstd 1.5.7](/package/zstd/1.5.7/migration)
+- [zstd 1.6.0](/package/zstd/1.6.0/migration)
 ### concurrency
 
 - [llvm-openmp 20.1.7](/package/llvm-openmp/20.1.7/migration)
@@ -41,6 +46,7 @@ Each versioned guide documents the intended native C++Builder 13/BCC64X build pr
 ### data
 
 - [expat 2.10.0](/package/expat/2.10.0/migration)
+- [expat 2.11.0](/package/expat/2.11.0/migration)
 - [expat 2.8.4](/package/expat/2.8.4/migration)
 - [expat 2.9.0](/package/expat/2.9.0/migration)
 - [fast_float 8.2.3](/package/fast_float/8.2.3/migration)
@@ -55,6 +61,7 @@ Each versioned guide documents the intended native C++Builder 13/BCC64X build pr
 ### database
 
 - [libpq 18.6](/package/libpq/18.6/migration)
+- [libpq 18.7](/package/libpq/18.7/migration)
 - [libpqxx 8.0.2](/package/libpqxx/8.0.2/migration)
 - [mariadb-connector-c 3.4.11](/package/mariadb-connector-c/3.4.11/migration)
 - [sqlite 3.53.4](/package/sqlite/3.53.4/migration)
@@ -69,6 +76,7 @@ Each versioned guide documents the intended native C++Builder 13/BCC64X build pr
 - [poppler 26.11.0](/package/poppler/26.11.0/migration)
 - [qpdf 12.4.1](/package/qpdf/12.4.1/migration)
 - [qpdf 12.4.2](/package/qpdf/12.4.2/migration)
+- [qpdf 12.4.3](/package/qpdf/12.4.3/migration)
 ### foundation
 
 - [boost 1.92.0](/package/boost/1.92.0/migration)
@@ -164,10 +172,12 @@ Each versioned guide documents the intended native C++Builder 13/BCC64X build pr
 
 - [curl 8.21.0](/package/curl/8.21.0/migration)
 - [curl 8.23.0](/package/curl/8.23.0/migration)
+- [curl 8.24.0](/package/curl/8.24.0/migration)
 ### security
 
 - [openssl 3.5.8](/package/openssl/3.5.8/migration)
 - [openssl 3.5.9](/package/openssl/3.5.9/migration)
+- [openssl 3.5.10](/package/openssl/3.5.10/migration)
 ### systems
 
 - [detours 4.0.1](/package/detours/4.0.1/migration)

@@ -2,7 +2,7 @@
 
 [TOC|Content]
 
-**Current library catalog (28 November 2026): 116 distinct libraries and 152 versioned integrations, including retained superseded versions.** Source: `admin/build-libraries.xml` (schema 17). The version totals cover all retained historical versions; a successor is not counted as a new distinct library.
+**Current library catalog (10 December 2026): 126 distinct library IDs and 170 versioned integrations, including 36 retained superseded versions.** Source: `admin/build-libraries.xml` (schema 17). The version totals cover all retained historical versions; a successor is not counted as a new distinct library.
 
 The catalog begins with **2 packages on 24 August**, grows to **44 on 25 September**, and reaches **81 distinct library IDs across 116 version records on 17 November**. The original August compiler feasibility study preceded the first two-entry library catalog. Details appear in the [project story](/manual/story.md) and [dated news](/news/).
 
@@ -13,6 +13,11 @@ The catalog lists upstream versions built and managed with C++Builder 13 / BCC64
 **New game-development packages (17 November 2026):** [SDL3 3.4.20](/package/sdl3/3.4.20/migration) and [Box2D 3.2.0](/package/box2d/3.2.0/migration), both registered for BCC64X Debug/Release DLL builds and pending native validation. SDL2 is unchanged.
 
 **Earlier registrations:** `xmp-toolkit@7.0.0`, `dng-sdk@1.7.1.2802`, `libgav1@0.20.0`, `libwebp@1.6.0` and `piex@0.27`. Skia 153 declares PIE-X and libgav1 as managed dependencies. The external AVIF package consumes libgav1 0.20.0 as its decoder and libaom 3.15.3 as its encoder; libyuv r1924 remains a managed transitive dependency through AVIF_LIBYUV=SYSTEM. The Skia and libgav1 Debug/Release builds require BCC64X verification. SPIRV-Cross now builds a native C++ DLL instead of the C-only DLL, and Skia 153 uses that package for Direct3D HLSL translation. Build and ABI compatibility remain unverified until BCC64X tests. The prior 109/109 FSM result predates these additions.
+
+
+## Parallel version registrations (10 December 2026)
+
+Eight additional version coordinates are declared without superseding or modifying any existing version or its dependencies. The source contracts and patch contexts have been reviewed; native BCC64X builds and consumer validation are **[not verified]**. Current declarations contain 134 non-superseded version records across 126 logical IDs.
 
 ## Native C/C++ UI and plotting additions (18 November 2026)
 
@@ -62,13 +67,16 @@ The 152 versioned `<library>` entries represent **116 unique library IDs**, excl
 | `zlib` | `1.3.2` (superseded by `1.4`) | General-purpose DEFLATE compression library used for gzip-compatible data and streams. | — | green | [Migration](/package/zlib/1.3.2/migration) |
 | `zlib` | `1.4` | General-purpose DEFLATE compression library used for gzip-compatible data and streams. | — | green | [Migration](/package/zlib/1.4/migration) |
 | `libdeflate` | `1.26` | Fast native DEFLATE, zlib and gzip compression/decompression; distinct from zlib streaming interfaces. | zlib@1.4 | green | [Migration](/package/libdeflate/1.26/migration) |
+| `libdeflate` | `1.27` | Fast native DEFLATE, zlib and gzip compression/decompression; distinct from zlib streaming interfaces. | zlib@1.4 | green | [Migration](/package/libdeflate/1.27/migration) |
 | `lz4` | `1.10.0` (superseded by `1.11.0`) | Fast lossless LZ4 block and frame compression with BCC64X shared DLL. | — | green | [Migration](/package/lz4/1.10.0/migration) |
 | `lz4` | `1.11.0` | Fast lossless LZ4 block and frame compression with BCC64X shared DLL. | — | green | [Migration](/package/lz4/1.11.0/migration) |
 | `brotli` | `1.2.0` (superseded by `1.2.1`) | General-purpose lossless compression library providing Brotli encoder and decoder support. | — | green | [Migration](/package/brotli/1.2.0/migration) |
 | `brotli` | `1.2.1` | General-purpose lossless compression library providing Brotli encoder and decoder support. | — | green | [Migration](/package/brotli/1.2.1/migration) |
 | `zstd` | `1.5.7` | High-performance lossless compression library implementing the Zstandard format. | — | green | [Migration](/package/zstd/1.5.7/migration) |
+| `zstd` | `1.6.0` | High-performance lossless compression library implementing the Zstandard format. | — | green | [Migration](/package/zstd/1.6.0/migration) |
 | `xz` | `5.8.3` (superseded by `5.8.4`) | Data compression library and tools providing the LZMA and LZMA2 algorithms through liblzma. | — | yellow | [Migration](/package/xz/5.8.3/migration) |
 | `xz` | `5.8.4` | Data compression library and tools providing the LZMA and LZMA2 algorithms through liblzma. | — | yellow | [Migration](/package/xz/5.8.4/migration) |
+| `xz` | `5.8.5` | Data compression library and tools providing the LZMA and LZMA2 algorithms through liblzma. | — | yellow | [Migration](/package/xz/5.8.5/migration) |
 | `bzip2` | `1.0.8` | Lossless block-sorting compression library implementing the bzip2 format. | — | green | [Migration](/package/bzip2/1.0.8/migration) |
 | `directstorage-gdeflate` | `9352da00` | Source-built GDeflate reference compressor and decompressor from Microsoft DirectStorage samples. This is not the closed DirectStorage SDK runtime. | libdeflate-gdeflate@1.8-8ba9502f | yellow | [Migration](/package/directstorage-gdeflate/9352da00/migration) |
 | `libdeflate-gdeflate` | `1.8-8ba9502f` | GDeflate-specific libdeflate 1.8 fork from DirectStorage submodule, separate DLL and source ownership. | — | yellow | [Migration](/package/libdeflate-gdeflate/1.8-8ba9502f/migration) |
@@ -98,6 +106,7 @@ The 152 versioned `<library>` entries represent **116 unique library IDs**, excl
 | `expat` | `2.8.4` (superseded by `2.9.0`) | Streaming XML parser used as a native dependency by TECkit SFconv and other XML-consuming components. | — | green | [Migration](/package/expat/2.8.4/migration) |
 | `expat` | `2.9.0` (superseded by `2.10.0`) | Streaming XML parser used as a native dependency by TECkit SFconv and other XML-consuming components. | — | green | [Migration](/package/expat/2.9.0/migration) |
 | `expat` | `2.10.0` | Streaming XML parser used as a native dependency by TECkit SFconv and other XML-consuming components. | — | green | [Migration](/package/expat/2.10.0/migration) |
+| `expat` | `2.11.0` | Streaming XML parser used as a native dependency by TECkit SFconv and other XML-consuming components. | — | green | [Migration](/package/expat/2.11.0/migration) |
 | `libxml2` | `2.15.3` (superseded by `2.15.4`) | C XML toolkit providing parsing, XPath, XML Schema, Relax NG, XInclude and serialization support. | zlib@1.4 | green | [Migration](/package/libxml2/2.15.3/migration) |
 | `libxml2` | `2.15.4` | C XML toolkit providing parsing, XPath, XML Schema, Relax NG, XInclude and serialization support. | zlib@1.4 | green | [Migration](/package/libxml2/2.15.4/migration) |
 | `openxlsx` | `0.5.1` | C++ library for reading and writing Office Open XML XLSX workbooks. | pugixml@1.16, libzip@1.12.1, boost@1.92.0 | green | [Migration](/package/openxlsx/0.5.1/migration) |
@@ -111,6 +120,7 @@ The 152 versioned `<library>` entries represent **116 unique library IDs**, excl
 | `sqlite` | `3.53.4` (superseded by `3.54.1`) | Embedded relational database engine providing a self-contained SQL database in a single library. | — | green | [Migration](/package/sqlite/3.53.4/migration) |
 | `sqlite` | `3.54.1` | Embedded relational database engine providing a self-contained SQL database in a single library. | — | green | [Migration](/package/sqlite/3.54.1/migration) |
 | `libpq` | `18.6` | Official PostgreSQL C client library and wire-protocol access API. | openssl@3.5.9, zlib@1.4 | green | [Migration](/package/libpq/18.6/migration) |
+| `libpq` | `18.7` | Official PostgreSQL C client library and wire-protocol access API. | openssl@3.5.10, zlib@1.4 | green | [Migration](/package/libpq/18.7/migration) |
 | `libpqxx` | `8.0.2` | Modern C++ client API for PostgreSQL built on the official libpq C client library. | libpq@18.6 (extension) | green | [Migration](/package/libpqxx/8.0.2/migration) |
 | `mariadb-connector-c` | `3.4.11` | MariaDB native C client as a BCC64X-built shared DLL. | zlib@1.4, zstd@1.5.7 | green | [Migration](/package/mariadb-connector-c/3.4.11/migration) |
 
@@ -121,6 +131,7 @@ The 152 versioned `<library>` entries represent **116 unique library IDs**, excl
 | `cmark-gfm` | `0.29.0.gfm.13` | CommonMark parser with GitHub Flavored Markdown extensions. | — | green | [Migration](/package/cmark-gfm/0.29.0.gfm.13/migration) |
 | `qpdf` | `12.4.1` (superseded by `12.4.2`) | PDF structural transformation library and command-line toolkit for inspecting, rewriting, encrypting and validating PDF files. | zlib@1.4, libjpeg-turbo@3.2.0 | green | [Migration](/package/qpdf/12.4.1/migration) |
 | `qpdf` | `12.4.2` | PDF structural transformation library and command-line toolkit for inspecting, rewriting, encrypting and validating PDF files. | zlib@1.4, libjpeg-turbo@3.2.1 | green | [Migration](/package/qpdf/12.4.2/migration) |
+| `qpdf` | `12.4.3` | PDF structural transformation library and command-line toolkit for inspecting, rewriting, encrypting and validating PDF files. | zlib@1.4, libjpeg-turbo@3.2.1 | green | [Migration](/package/qpdf/12.4.3/migration) |
 | `podofo` | `1.1.1` (superseded by `1.1.2`) | C++ PDF parsing, creation and modification library with forms, annotations, signing and incremental-update support. | zlib@1.4, openssl@3.5.9, freetype@2.14.3, libxml2@2.15.3, libjpeg-turbo@3.2.0, libpng@1.6.59, libtiff@4.7.2 | yellow | [Migration](/package/podofo/1.1.1/migration) |
 | `podofo` | `1.1.2` | C++ PDF parsing, creation and modification library with forms, annotations, signing and incremental-update support. | zlib@1.4, openssl@3.5.9, freetype@2.15.0, libxml2@2.15.4, libjpeg-turbo@3.2.1, libpng@1.6.59, libtiff@4.7.2 | yellow | [Migration](/package/podofo/1.1.2/migration) |
 | `poppler` | `26.09.0` (superseded by `26.11.0`) | PDF rendering and parsing library derived from Xpdf and used by document-processing toolchains. | zlib@1.4, freetype@2.15.0, libjpeg-turbo@3.2.0, libpng@1.6.59, libtiff@4.7.2, win-iconv@0.0.8 | red | [Migration](/package/poppler/26.09.0/migration) |
@@ -239,6 +250,7 @@ The 152 versioned `<library>` entries represent **116 unique library IDs**, excl
 | --- | --- | --- | --- | --- | --- |
 | `curl` | `8.21.0` (superseded by `8.23.0`) | URL transfer library and command-line client supporting HTTP(S) and numerous network protocols. | openssl@3.5.8, zlib@1.3.2 | green | [Migration](/package/curl/8.21.0/migration) |
 | `curl` | `8.23.0` | URL transfer library and command-line client supporting HTTP(S) and numerous network protocols. | openssl@3.5.9, zlib@1.4 | green | [Migration](/package/curl/8.23.0/migration) |
+| `curl` | `8.24.0` | URL transfer library and command-line client supporting HTTP(S) and numerous network protocols. | openssl@3.5.10, zlib@1.4 | green | [Migration](/package/curl/8.24.0/migration) |
 
 ### security (2 versions)
 
@@ -246,6 +258,7 @@ The 152 versioned `<library>` entries represent **116 unique library IDs**, excl
 | --- | --- | --- | --- | --- | --- |
 | `openssl` | `3.5.8` (superseded by `3.5.9`) | Cryptography and TLS toolkit providing secure transport, certificates, and general cryptographic primitives. | zlib@1.3.2, brotli@1.2.0, zstd@1.5.7 | green | [Migration](/package/openssl/3.5.8/migration) |
 | `openssl` | `3.5.9` | Cryptography and TLS toolkit providing secure transport, certificates, and general cryptographic primitives. | zlib@1.4, brotli@1.2.1, zstd@1.5.7 | green | [Migration](/package/openssl/3.5.9/migration) |
+| `openssl` | `3.5.10` | Cryptography and TLS toolkit providing secure transport, certificates, and general cryptographic primitives. | zlib@1.4, brotli@1.2.1, zstd@1.6.0 | green | [Migration](/package/openssl/3.5.10/migration) |
 
 ### systems (1 version)
 
