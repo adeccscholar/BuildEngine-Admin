@@ -1951,7 +1951,7 @@
       </smoke>
    </library>
 
-   <library id="libzip" version="1.12.1" category="archive" timestamp="2026-12-10T20:18:01Z">
+   <library id="libzip" version="1.12.1" category="archive" timestamp="2026-12-11T00:15:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="xz" version="5.8.5"/>
       <dependency library="zstd" version="1.6.0"/>
@@ -9732,7 +9732,7 @@
       <environment name="CB_BDS" value="{BDS}"/>
    </smoke>
 </library>
-   <library id="freetype" version="2.15.0" category="text" timestamp="2026-12-10T20:18:01Z">
+   <library id="freetype" version="2.15.0" category="text" timestamp="2026-12-11T00:15:00Z">
    <dependency library="zlib" version="1.4"/>
    <dependency library="bzip2" version="1.0.8"/>
    <dependency library="brotli" version="1.2.1"/>
@@ -9796,6 +9796,11 @@
       <argument value="-DZLIB_LIBRARY_RELEASE:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Release\libz.lib"/>
       <argument value="-DZLIB_LIBRARY_DEBUG:FILEPATH={DependencyRoot:zlib}\lib\Win64x\Debug\libzd.lib"/>
       <argument value="-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\{Configuration}\libz{DebugPostfix}.lib"/>
+      <argument value="-DPNG_PNG_INCLUDE_DIR:PATH={DependencyRoot:libpng}\include"/>
+      <argument value="-DPNG_LIBRARY_RELEASE:FILEPATH={DependencyRoot:libpng}\lib\Win64x\Release\libpng16.lib"/>
+      <argument value="-DPNG_LIBRARY_DEBUG:FILEPATH={DependencyRoot:libpng}\lib\Win64x\Debug\libpng16d.lib"/>
+      <argument value="-DPNG_LIBRARY:FILEPATH={DependencyRoot:libpng}\lib\Win64x\{Configuration}\libpng16{DebugPostfix}.lib"/>
+      <require path="{DependencyRoot:libpng}\lib\Win64x\{Configuration}\libpng16{DebugPostfix}.lib"/>
       <require path="{DependencyRoot:zlib}\lib\Win64x\{Configuration}\libz{DebugPostfix}.lib"/>
       <argument value="-DHarfBuzz_LIBRARY:FILEPATH={DependencyRoot:harfbuzz}\lib\Win64x\{Configuration}\libharfbuzz{DebugPostfix}.lib"/>
       <argument value="-DHarfBuzz_INCLUDE_DIR:PATH={DependencyRoot:harfbuzz}\include\harfbuzz"/>
@@ -10449,7 +10454,7 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
-   <library id="xmp-toolkit" version="7.0.0" category="data" timestamp="2026-12-10T20:25:00Z">
+   <library id="xmp-toolkit" version="7.0.0" category="data" timestamp="2026-12-11T00:15:00Z">
       <dependency library="expat" version="2.11.0"/>
       <dependency library="zlib" version="1.4"/>
       <metadata name="Adobe XMP Toolkit" supplier="Adobe Inc." homepage="https://www.adobe.com/devnet/xmp.html" description="Adobe XMP Core 7.0 and XMP Files 7.0, preserved in the DNG SDK 1.7.1 Build 2802 source distribution; BCC64X dynamic producer with managed Expat and zlib." licenseSignal="yellow">
@@ -20485,7 +20490,7 @@
          <argument value="-Ddirectxmesh_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\directxmesh"/>
       </smoke>
    </library>
-   <library id="directxtex" version="2.1.1" category="image" timestamp="2026-12-10T20:18:01Z">
+   <library id="directxtex" version="2.1.1" category="image" timestamp="2026-12-11T00:15:00Z">
       <dependency library="directxmath" version="3.21"/>
       <dependency library="directx-headers" version="1.619.1"/>
       <dependency library="openexr" version="3.5.4"/>
@@ -20589,6 +20594,11 @@
          <argument value="-Dopenjph_DIR:PATH={DependencyRoot:openjph}\lib\Win64x\{Configuration}\cmake\openjph"/>
          <argument value="-Dzstd_DIR:PATH={DependencyRoot:zstd}\lib\Win64x\{Configuration}\cmake\zstd"/>
          <argument value="-DJPEG_ROOT:PATH={DependencyRoot:libjpeg-turbo}"/>
+         <argument value="-DJPEG_INCLUDE_DIR:PATH={DependencyRoot:libjpeg-turbo}\include"/>
+         <argument value="-DJPEG_LIBRARY_RELEASE:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\Release\libjpeg.lib"/>
+         <argument value="-DJPEG_LIBRARY_DEBUG:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\Debug\libjpegd.lib"/>
+         <argument value="-DJPEG_LIBRARY:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\{Configuration}\libjpeg{DebugPostfix}.lib"/>
+         <require path="{DependencyRoot:libjpeg-turbo}\lib\Win64x\{Configuration}\libjpeg{DebugPostfix}.lib"/>
          <argument value="-DPNG_ROOT:PATH={DependencyRoot:libpng}"/>
          <argument value="-DZLIB_ROOT:PATH={DependencyRoot:zlib}"/>
          <argument value="-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include"/>
