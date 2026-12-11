@@ -20490,7 +20490,7 @@
          <argument value="-Ddirectxmesh_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\directxmesh"/>
       </smoke>
    </library>
-   <library id="directxtex" version="2.1.1" category="image" timestamp="2026-12-11T00:15:00Z">
+   <library id="directxtex" version="2.1.1" category="image" timestamp="2026-12-11T00:33:00Z">
       <dependency library="directxmath" version="3.21"/>
       <dependency library="directx-headers" version="1.619.1"/>
       <dependency library="openexr" version="3.5.4"/>
@@ -20597,8 +20597,8 @@
          <argument value="-DJPEG_INCLUDE_DIR:PATH={DependencyRoot:libjpeg-turbo}\include"/>
          <argument value="-DJPEG_LIBRARY_RELEASE:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\Release\libjpeg.lib"/>
          <argument value="-DJPEG_LIBRARY_DEBUG:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\Debug\libjpegd.lib"/>
-         <argument value="-DJPEG_LIBRARY:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\{Configuration}\libjpeg{DebugPostfix}.lib"/>
-         <require path="{DependencyRoot:libjpeg-turbo}\lib\Win64x\{Configuration}\libjpeg{DebugPostfix}.lib"/>
+         <argument value="-DJPEG_LIBRARY:FILEPATH={DependencyRoot:libjpeg-turbo}\lib\Win64x\{Configuration}\{JpegImportLibrary}"/>
+         <require path="{DependencyRoot:libjpeg-turbo}\lib\Win64x\{Configuration}\{JpegImportLibrary}"/>
          <argument value="-DPNG_ROOT:PATH={DependencyRoot:libpng}"/>
          <argument value="-DZLIB_ROOT:PATH={DependencyRoot:zlib}"/>
          <argument value="-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include"/>
@@ -20610,8 +20610,8 @@
          <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}"
             build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
          <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
-         <variant name="Release"><variable name="ZlibImportLibrary" value="libz.lib"/><variable name="PngImportLibrary" value="libpng16.lib"/><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/></variant>
-         <variant name="Debug"><variable name="ZlibImportLibrary" value="libzd.lib"/><variable name="PngImportLibrary" value="libpng16d.lib"/><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/></variant>
+         <variant name="Release"><variable name="JpegImportLibrary" value="libjpeg.lib"/><variable name="ZlibImportLibrary" value="libz.lib"/><variable name="PngImportLibrary" value="libpng16.lib"/><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/></variant>
+         <variant name="Debug"><variable name="JpegImportLibrary" value="libjpegd.lib"/><variable name="ZlibImportLibrary" value="libzd.lib"/><variable name="PngImportLibrary" value="libpng16d.lib"/><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/></variant>
          <install>
             <perVariant>
                <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
