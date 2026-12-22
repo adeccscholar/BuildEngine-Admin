@@ -4742,6 +4742,329 @@
       </smoke>
 	  
    </library>
+
+   <library id="boost" version="1.93.0" category="foundation" timestamp="2026-12-22T21:27:14Z">
+      <!--
+         Canonical Boost model from the target-machine evidence:
+         - one official upstream CMake source tree;
+         - one coherent Release graph and one coherent Debug graph;
+         - 149 selected source modules; logical library coverage pending target verification;
+         - OpenCL/MPI/Python-dependent external ecosystems remain explicitly excluded;
+         - component separation happens at the consumer/evidence gates, never by
+           merging binaries from separately configured production graphs.
+      -->
+      <dependency library="openssl" version="3.5.10"/>
+      <dependency library="zlib" version="1.4"/>
+      <metadata description="Comprehensive collection of portable C++ libraries covering containers, algorithms, networking, concurrency, and more." licenseSignal="green" name="Boost" supplier="Boost C++ Libraries community" homepage="https://www.boost.org/"/>
+      <source>
+         <download url="https://github.com/boostorg/boost/releases/download/boost-{LibraryVersion}/boost-{LibraryVersion}-cmake.zip" archive="boost-{LibraryVersion}-cmake.zip" sha256="efa3a8a38216f41a90a28e66a5aaad130a16ca1dbfa9ee6300fdcb48b7c7341c"/>
+         <extract format="zip" root="boost-{LibraryVersion}">
+            <require path="CMakeLists.txt"/>
+            <require path="LICENSE_1_0.txt"/>
+            <require path="libs\config\include\boost\config.hpp"/>
+            <require path="libs\filesystem\include\boost\filesystem\path.hpp"/>
+            <require path="libs\system\include\boost\system\error_code.hpp"/>
+            <require path="libs\thread\CMakeLists.txt"/>
+            <require path="libs\cobalt\CMakeLists.txt"/>
+            <require path="libs\mysql\CMakeLists.txt"/>
+            <require path="libs\redis\CMakeLists.txt"/>
+         </extract>
+      </source>
+      <build>
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="CB_LLVM_AR" value="{Tool:llvm-ar}"/>
+         <environment name="CB_LLVM_RANLIB" value="{Tool:llvm-ranlib}"/>
+         <argument value="-G"/>
+         <argument value="Ninja"/>
+         <argument value="-Wno-dev"/>
+         <argument value="--fresh"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_PROJECT_INCLUDE:FILEPATH={BuildFileDir}\cmake\boost\BuildEngineBoostProject.cmake"/>
+         <argument value="-DCMAKE_CXX_STANDARD:STRING=23"/>
+         <argument value="-DCMAKE_CXX_STANDARD_REQUIRED:BOOL=ON"/>
+         <argument value="-DCMAKE_CXX_EXTENSIONS:BOOL=OFF"/>
+         <argument value="-DCMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DBOOST_INSTALL_LAYOUT:STRING=system"/>
+         <argument value="-DBOOST_INSTALL_CMAKEDIR:STRING=lib/Win64x/{Configuration}/cmake"/>
+         <argument value="-DBOOST_INCLUDE_LIBRARIES:STRING=filesystem;system;program_options;regex;thread;chrono;json;asio;beast;accumulators;decimal;endian;geometry;histogram;integer;int128;math;multi_array;multiprecision;numeric/conversion;numeric/interval;numeric/odeint;numeric/ublas;polygon;qvm;random;ratio;rational;safe_numerics;units;utility;bind;callable_traits;core;describe;function_types;fusion;hana;hof;lambda;lambda2;local_function;metaparse;mp11;mpl;msm;parser;pfr;phoenix;preprocessor;proto;spirit;statechart;static_assert;tti;type_traits;typeof;vmd;yap;algorithm;any;array;bimap;bloom;circular_buffer;foreach;gil;graph;heap;icl;intrusive;iterator;multi_index;optional;poly_collection;property_map;property_tree;ptr_container;range;sort;tuple;unordered;uuid;variant;variant2;cobalt;context;coroutine;coroutine2;fiber;interprocess;lockfree;mqtt5;mysql;redis;assign;charconv;contract;convert;dll;exception;format;io;iostreams;leaf;lexical_cast;locale;log;nowide;process;serialization;stacktrace;static_string;test;timer;tokenizer;type_erasure;type_index;url;wave;winapi;xpressive;align;assert;compat;concept_check;config;container_hash;conversion;crc;detail;dynamic_bitset;flyweight;function;functional;hash2;logic;move;openmethod;outcome;parameter;pool;predef;scope;scope_exit;signals2;smart_ptr;stl_interfaces;throw_exception"/>
+         <argument value="-DBOOST_ENABLE_MPI:BOOL=OFF"/>
+         <argument value="-DBOOST_ENABLE_PYTHON:BOOL=OFF"/>
+         <argument value="-DBOOST_IOSTREAMS_ENABLE_ZLIB:BOOL=ON"/>
+         <!-- R189/R196 evidence classifies Boost.Random as header/INTERFACE.
+              Upstream CMake otherwise enables the optional random_device binary by default. -->
+         <argument value="-DBOOST_RANDOM_ENABLE_RANDOM_DEVICE:BOOL=OFF"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DBUILD_TESTING:BOOL=OFF"/>
+         <!-- Exact managed dependency coordinates used by the evidence build. -->
+         <argument value="-DOPENSSL_INCLUDE_DIR:PATH={DependencyRoot:openssl}\include"/>
+         <argument value="-DADECC_BOOST_OPENSSL_SSL_LIBRARY:FILEPATH={DependencyRoot:openssl}\lib\Win64x\{Configuration}\libssl.lib"/>
+         <argument value="-DADECC_BOOST_OPENSSL_CRYPTO_LIBRARY:FILEPATH={DependencyRoot:openssl}\lib\Win64x\{Configuration}\libcrypto.lib"/>
+         <argument value="-DOPENSSL_USE_STATIC_LIBS:BOOL=OFF"/>
+         <argument value="-DZLIB_INCLUDE_DIR:PATH={DependencyRoot:zlib}\include"/>
+         <argument value="-DZLIB_LIBRARY:FILEPATH={DependencyRoot:zlib}\lib\Win64x\{Configuration}\{ZlibImportLibrary}"/>
+         <!-- Evidence preflight: fail before the large Boost graph if BCC64X or
+              Boost.Config no longer satisfies the proven native-Clang contract. -->
+         <execute name="preflight-directory" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-E"/>
+            <argument value="make_directory"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\.buildengine\preflight"/>
+         </execute>
+         <execute name="preflight-native-noexcept" executable="{Tool:bcc64x}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-q"/>
+            <argument value="-std=c++23"/>
+            <argument value="-c"/>
+            <argument value="{BuildFileDir}\cmake\boost\preflight\native_noexcept.cpp"/>
+            <argument value="-o"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\.buildengine\preflight\native_noexcept.o"/>
+         </execute>
+         <execute name="preflight-clang-feature" executable="{Tool:bcc64x}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-q"/>
+            <argument value="-std=c++23"/>
+            <argument value="-c"/>
+            <argument value="{BuildFileDir}\cmake\boost\preflight\clang_feature_probe.cpp"/>
+            <argument value="-o"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\.buildengine\preflight\clang_feature_probe.o"/>
+         </execute>
+         <execute name="preflight-boost-config" executable="{Tool:bcc64x}" workingDirectory="{ProductionRoot}" showOutput="false">
+            <argument value="-q"/>
+            <argument value="-std=c++23"/>
+            <argument value="-I{BuildFileDir}\cmake\boost\bcc64x-native-clang"/>
+            <argument value="-I{Workspace}\libs\config\include"/>
+            <argument value="-c"/>
+            <argument value="{BuildFileDir}\cmake\boost\preflight\boost_config_probe.cpp"/>
+            <argument value="-o"/>
+            <argument value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\.buildengine\preflight\boost_config.o"/>
+         </execute>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release">
+            <variable name="ZlibImportLibrary" value="libz.lib"/>
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/>
+            <argument value="-DCMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG"/>
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Release"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Release"/>
+         </variant>
+         <variant name="Debug">
+            <variable name="ZlibImportLibrary" value="libzd.lib"/>
+            <argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/>
+            <argument value="-DCMAKE_CXX_FLAGS_DEBUG:STRING=-O0"/>
+            <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/Debug"/>
+            <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/Debug"/>
+         </variant>
+         <install>
+            <perVariant>
+               <execute name="remove-installed-bin" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+                  <argument value="-E"/>
+                  <argument value="remove_directory"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}"/>
+               </execute>
+               <execute name="remove-installed-lib" executable="{Tool:cmake}" workingDirectory="{ProductionRoot}" showOutput="false">
+                  <argument value="-E"/>
+                  <argument value="remove_directory"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}"/>
+               </execute>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_filesystem.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_filesystem.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_program_options.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_program_options.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_thread.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_thread.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_chrono.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_chrono.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_atomic.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_atomic.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_date_time.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_date_time.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_json.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_json.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_cobalt.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_cobalt.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_context.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_context.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_coroutine.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_coroutine.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_fiber.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_fiber.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_charconv.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_charconv.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_contract.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_contract.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_iostreams.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_iostreams.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_locale.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_locale.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_log.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_log.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_nowide.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_nowide.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_process.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_process.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_serialization.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_serialization.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_timer.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_timer.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_type_erasure.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_type_erasure.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_url.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_url.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_wave.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_wave.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_stacktrace_basic.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_stacktrace_basic.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libboost_unit_test_framework.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libboost_unit_test_framework.lib"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\LICENSE_1_0.txt" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE_1_0.txt" overwrite="true"/>
+               <!-- The bcc64x consumer overlay belongs to the installed package.
+                    StackBuilder includes it as a sibling with <additional path>. -->
+               <copy source="{BuildFileDir}\cmake\consumer\boost\bcc64x-native-clang"
+                  target="{InstallRoot}\packages\{LibraryId}\bcc64x-native-clang"
+                  recursive="true" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\bcc64x-native-clang\boost\config\user.hpp"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\bcc64x-native-clang\project-include.cmake"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\boost\version.hpp"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\boost\filesystem\path.hpp"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\LICENSE_1_0.txt"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer" requiresAllVariants="true">
+         <tree source="include" target="include" optional="true"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="true"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.pdb" optional="true"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
+      </publish>
+      <smoke id="closure" source="smokes\boost\component-gate" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=closure"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <run executable="boost-evidence-runtime.exe"/>
+      </smoke>
+      <smoke id="closure" source="smokes\boost\component-gate" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe" scope="package">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=closure"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <argument value="-DBOOST_PACKAGE_CMAKE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Debug\cmake"/>
+         <argument value="-DCMAKE_PROJECT_INCLUDE:FILEPATH={BuildFileDir}\cmake\boost\bcc64x-native-clang\project-include.cmake"/>
+         <argument value="-DADECC_BOOST_MANAGED_INCLUDE_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include"/>
+         <run executable="boost-evidence-runtime.exe"/>
+      </smoke>
+      <smoke id="math-numerics" source="smokes\boost\component-gate" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=math-numerics"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <run executable="boost-evidence-runtime.exe"/>
+      </smoke>
+      <smoke id="math-numerics" source="smokes\boost\component-gate" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe" scope="package">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=math-numerics"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <argument value="-DBOOST_PACKAGE_CMAKE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Debug\cmake"/>
+         <argument value="-DCMAKE_PROJECT_INCLUDE:FILEPATH={BuildFileDir}\cmake\boost\bcc64x-native-clang\project-include.cmake"/>
+         <argument value="-DADECC_BOOST_MANAGED_INCLUDE_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include"/>
+         <run executable="boost-evidence-runtime.exe"/>
+      </smoke>
+      <smoke id="state-parsing-meta" source="smokes\boost\component-gate" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=state-parsing-meta"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <run executable="boost-evidence-runtime.exe"/>
+      </smoke>
+      <smoke id="state-parsing-meta" source="smokes\boost\component-gate" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe" scope="package">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=state-parsing-meta"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <argument value="-DBOOST_PACKAGE_CMAKE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Debug\cmake"/>
+         <argument value="-DCMAKE_PROJECT_INCLUDE:FILEPATH={BuildFileDir}\cmake\boost\bcc64x-native-clang\project-include.cmake"/>
+         <argument value="-DADECC_BOOST_MANAGED_INCLUDE_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include"/>
+         <run executable="boost-evidence-runtime.exe"/>
+      </smoke>
+      <smoke id="algorithms-containers-data" source="smokes\boost\component-gate" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=algorithms-containers-data"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <run executable="boost-evidence-runtime.exe"/>
+      </smoke>
+      <smoke id="algorithms-containers-data" source="smokes\boost\component-gate" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe" scope="package">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=algorithms-containers-data"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <argument value="-DBOOST_PACKAGE_CMAKE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Debug\cmake"/>
+         <argument value="-DCMAKE_PROJECT_INCLUDE:FILEPATH={BuildFileDir}\cmake\boost\bcc64x-native-clang\project-include.cmake"/>
+         <argument value="-DADECC_BOOST_MANAGED_INCLUDE_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include"/>
+         <run executable="boost-evidence-runtime.exe"/>
+      </smoke>
+      <smoke id="concurrency-async" source="smokes\boost\component-gate" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=concurrency-async"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <run executable="boost-evidence-runtime.exe"/>
+      </smoke>
+      <smoke id="concurrency-async" source="smokes\boost\component-gate" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe" scope="package">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=concurrency-async"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <argument value="-DBOOST_PACKAGE_CMAKE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Debug\cmake"/>
+         <argument value="-DCMAKE_PROJECT_INCLUDE:FILEPATH={BuildFileDir}\cmake\boost\bcc64x-native-clang\project-include.cmake"/>
+         <argument value="-DADECC_BOOST_MANAGED_INCLUDE_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include"/>
+         <run executable="boost-evidence-runtime.exe"/>
+      </smoke>
+      <smoke id="system-io-runtime" source="smokes\boost\component-gate" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=system-io-runtime"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <run executable="boost-evidence-runtime-charconv.exe"/>
+         <run executable="boost-evidence-runtime-serialization.exe"/>
+         <run executable="boost-evidence-runtime-url.exe"/>
+      </smoke>
+      <smoke id="system-io-runtime" source="smokes\boost\component-gate" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe" scope="package">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=system-io-runtime"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <argument value="-DBOOST_PACKAGE_CMAKE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Debug\cmake"/>
+         <argument value="-DCMAKE_PROJECT_INCLUDE:FILEPATH={BuildFileDir}\cmake\boost\bcc64x-native-clang\project-include.cmake"/>
+         <argument value="-DADECC_BOOST_MANAGED_INCLUDE_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include"/>
+         <run executable="boost-evidence-runtime-charconv.exe"/>
+         <run executable="boost-evidence-runtime-serialization.exe"/>
+         <run executable="boost-evidence-runtime-url.exe"/>
+      </smoke>
+      <smoke id="foundation-language" source="smokes\boost\component-gate" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=foundation-language"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <run executable="boost-evidence-runtime.exe"/>
+      </smoke>
+      <smoke id="foundation-language" source="smokes\boost\component-gate" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="boost-evidence-gate.exe" scope="package">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DBOOST_GATE:STRING=foundation-language"/>
+         <argument value="-DBOOST_GATE_VERSION:STRING={LibraryVersion}"/>
+         <argument value="-DBOOST_PACKAGE_CMAKE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Debug\cmake"/>
+         <argument value="-DCMAKE_PROJECT_INCLUDE:FILEPATH={BuildFileDir}\cmake\boost\bcc64x-native-clang\project-include.cmake"/>
+         <argument value="-DADECC_BOOST_MANAGED_INCLUDE_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include"/>
+         <run executable="boost-evidence-runtime.exe"/>
+      </smoke>
+	  
+   </library>
    <library id="nlohmann-json" version="3.12.0" category="data" timestamp="2026-08-29T17:38:02Z">
       <metadata artifactType="interface" description="Modern C++ JSON library offering intuitive STL-like parsing, serialization, and data access." licenseSignal="green" name="JSON for Modern C++" supplier="Niels Lohmann and contributors" homepage="https://github.com/nlohmann/json"/>
       <source>
