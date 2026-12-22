@@ -196,3 +196,8 @@ math(EXPR iExpectedBoostVersion "${iMajor} * 100000 + ${iMinor} * 100 + ${iPatch
 target_compile_definitions(boost-evidence-gate PRIVATE ADECC_BOOST_GATE_ID="${BOOST_GATE}"
    ADECC_EXPECTED_BOOST_VERSION=${iExpectedBoostVersion})
 target_link_libraries(boost-evidence-gate PRIVATE Boost::headers Boost::disable_autolinking)
+
+if(BOOST_GATE STREQUAL "closure" AND BOOST_GATE_VERSION VERSION_GREATER_EQUAL "1.93.0")
+   target_compile_definitions(boost-evidence-gate PRIVATE ADECC_BOOST_193_REGRESSIONS=1)
+   target_link_libraries(boost-evidence-gate PRIVATE Boost::filesystem Boost::beast Boost::asio)
+endif()
