@@ -5,6 +5,10 @@ if(NOT DEFINED BOOST_GATE OR BOOST_GATE STREQUAL "")
    message(FATAL_ERROR "BOOST_GATE is required")
 endif()
 
+if(NOT DEFINED BOOST_GATE_VERSION OR BOOST_GATE_VERSION STREQUAL "")
+   set(BOOST_GATE_VERSION "1.92.0")
+endif()
+
 set(Boost_USE_STATIC_LIBS OFF)
 set(Boost_USE_STATIC_RUNTIME OFF)
 
@@ -75,7 +79,7 @@ set(iGateCode 0)
 
 if(BOOST_GATE STREQUAL "closure")
    set(iGateCode 1)
-   find_package(Boost 1.92.0 CONFIG REQUIRED COMPONENTS
+   find_package(Boost ${BOOST_GATE_VERSION} EXACT CONFIG REQUIRED COMPONENTS
       filesystem system program_options regex thread chrono json asio beast)
    foreach(theTarget IN ITEMS filesystem program_options thread chrono atomic container date_time json)
       RequireSharedTarget(Boost::${theTarget})
@@ -88,7 +92,7 @@ if(BOOST_GATE STREQUAL "closure")
       Boost::json Boost::asio Boost::beast)
 elseif(BOOST_GATE STREQUAL "math-numerics")
    set(iGateCode 2)
-   find_package(Boost 1.92.0 CONFIG REQUIRED COMPONENTS
+   find_package(Boost ${BOOST_GATE_VERSION} EXACT CONFIG REQUIRED COMPONENTS
       accumulators decimal endian geometry histogram integer math multi_array multiprecision
       numeric_conversion numeric_interval numeric_odeint numeric_ublas polygon qvm random ratio rational
       safe_numerics units utility)
@@ -100,15 +104,15 @@ elseif(BOOST_GATE STREQUAL "math-numerics")
    list(APPEND theLinkTargets Boost::multiprecision Boost::geometry Boost::numeric_ublas Boost::rational)
 elseif(BOOST_GATE STREQUAL "state-parsing-meta")
    set(iGateCode 3)
-   find_package(Boost 1.92.0 CONFIG REQUIRED)
+   find_package(Boost ${BOOST_GATE_VERSION} EXACT CONFIG REQUIRED)
    list(APPEND theLinkTargets Boost::headers)
 elseif(BOOST_GATE STREQUAL "algorithms-containers-data")
    set(iGateCode 4)
-   find_package(Boost 1.92.0 CONFIG REQUIRED)
+   find_package(Boost ${BOOST_GATE_VERSION} EXACT CONFIG REQUIRED)
    list(APPEND theLinkTargets Boost::headers)
 elseif(BOOST_GATE STREQUAL "concurrency-async")
    set(iGateCode 5)
-   find_package(Boost 1.92.0 CONFIG REQUIRED COMPONENTS
+   find_package(Boost ${BOOST_GATE_VERSION} EXACT CONFIG REQUIRED COMPONENTS
       cobalt context coroutine coroutine2 fiber interprocess lockfree mqtt5 mysql redis)
    find_package(OpenSSL REQUIRED COMPONENTS SSL Crypto)
    foreach(theTarget IN ITEMS cobalt context coroutine fiber)
@@ -121,7 +125,7 @@ elseif(BOOST_GATE STREQUAL "concurrency-async")
       Boost::interprocess Boost::lockfree Boost::mqtt5 Boost::mysql Boost::redis OpenSSL::SSL OpenSSL::Crypto)
 elseif(BOOST_GATE STREQUAL "system-io-runtime")
    set(iGateCode 6)
-   find_package(Boost 1.92.0 CONFIG REQUIRED COMPONENTS
+   find_package(Boost ${BOOST_GATE_VERSION} EXACT CONFIG REQUIRED COMPONENTS
       algorithm assign charconv contract convert dll exception format io iostreams leaf lexical_cast locale log
       nowide process serialization stacktrace_basic static_string timer tokenizer type_erasure type_index
       unit_test_framework url utility wave winapi xpressive)
@@ -135,7 +139,7 @@ elseif(BOOST_GATE STREQUAL "system-io-runtime")
    endforeach()
 elseif(BOOST_GATE STREQUAL "foundation-language")
    set(iGateCode 7)
-   find_package(Boost 1.92.0 CONFIG REQUIRED)
+   find_package(Boost ${BOOST_GATE_VERSION} EXACT CONFIG REQUIRED)
    list(APPEND theLinkTargets Boost::headers)
 else()
    message(FATAL_ERROR "Unsupported BOOST_GATE='${BOOST_GATE}'")
