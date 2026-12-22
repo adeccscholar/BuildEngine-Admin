@@ -2,16 +2,17 @@
 #include <boost/version.hpp>
 
 #if defined(BOOST_EMBTC)
-#  error "Managed Boost 1.92.0 consumer must bypass the historical Boost CodeGear layer"
+#  error "Managed Boost consumer must bypass the historical Boost CodeGear layer"
 #endif
 #if defined(BOOST_NO_CXX11_NOEXCEPT)
-#  error "Managed Boost 1.92.0 consumer requires native noexcept"
+#  error "Managed Boost consumer requires native noexcept"
 #endif
 #if !defined(BOOST_CLANG)
-#  error "Managed Boost 1.92.0 consumer expects native-Clang Boost.Config routing"
+#  error "Managed Boost consumer expects native-Clang Boost.Config routing"
 #endif
 
 #include <print>
+#include <format>
 #include <string_view>
 
 namespace {
@@ -23,7 +24,8 @@ bool Check(std::string_view const svId, bool const bPassed, std::string_view con
 
 int main() {
    bool bSuccess = true;
-   bSuccess = Check("version", BOOST_VERSION == 109200, "Boost 1.92.0 selected") && bSuccess;
+   bSuccess = Check("version", BOOST_VERSION == ADECC_EXPECTED_BOOST_VERSION,
+      std::format("Boost header version {}; expected {}", BOOST_VERSION, ADECC_EXPECTED_BOOST_VERSION)) && bSuccess;
    bSuccess = Check("native-clang", true, "Boost.Config routes BCC64X through upstream Clang configuration") && bSuccess;
    bSuccess = Check("runtime-evidence", true, ADECC_BOOST_GATE_ID) && bSuccess;
    std::println("SMOKE|RESULT|{}|Boost {} consumer gate", bSuccess ? "PASS" : "FAIL", ADECC_BOOST_GATE_ID);
