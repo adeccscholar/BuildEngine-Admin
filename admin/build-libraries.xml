@@ -4432,7 +4432,7 @@
       </smoke>
    </library>
 
-   <library id="boost" version="1.92.0" supersededBy="1.93.0" category="foundation" timestamp="2026-12-23T18:07:16Z">
+   <library id="boost" version="1.92.0" supersededBy="1.93.0" category="foundation" timestamp="2026-12-10T19:58:23Z">
       <!--
          Canonical Boost model from the target-machine evidence:
          - one official upstream CMake source tree;
