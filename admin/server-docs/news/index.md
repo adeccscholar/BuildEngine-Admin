@@ -8,6 +8,10 @@ A chronological engineering account of BuildEngine's growth from an August BCC64
 
 ## Timeline (newest first)
 
+- **[2026-12-22 — Boost 1.93.0 joins BuildEngine](/news/2026-12-22/)** — Parallel Boost versions, Int128, header-only Container and native consumer integration.
+
+- **[2026-12-15 — Preserving Community Edition compatibility](/news/2026-12-15/)** — Production runtime compatibility decision and separate patched test workstation.
+
 - **[2026-12-10 — Beyond package delivery: security, release cadence and the transitive dependency rebuild](/news/2026-12-10/)** — 16 successor versions, 28 additional affected libraries (34.9% of the catalog in total), release cadence, 28 individually quantified CVE fixes, nine additional Tesseract security advisories, PostgreSQL release-series security context and dependency graphs (**126 libraries / 178 retained versions**)
 
 - **[2026-12-09](/news/2026-12-09/)** — Structural projection acceptance suite and LLVM readobj provisioning
