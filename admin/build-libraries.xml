@@ -4432,7 +4432,7 @@
       </smoke>
    </library>
 
-   <library id="boost" version="1.92.0" category="foundation" timestamp="2026-12-10T19:58:23Z">
+   <library id="boost" version="1.92.0" supersededBy="1.93.0" category="foundation" timestamp="2026-12-23T18:07:16Z">
       <!--
          Canonical Boost model from the target-machine evidence:
          - one official upstream CMake source tree;
@@ -15820,10 +15820,10 @@
    </library>
 
 
-   <library id="openxlsx" version="0.5.1" category="data" timestamp="2026-12-10T20:18:01Z">
+   <library id="openxlsx" version="0.5.1" category="data" timestamp="2026-12-23T18:07:16Z">
       <dependency library="pugixml" version="1.16"/>
       <dependency library="libzip" version="1.12.1"/>
-      <dependency library="boost" version="1.92.0"/>
+      <dependency library="boost" version="1.93.0"/>
       <metadata name="OpenXLSX" supplier="OpenXLSX project"
                 homepage="https://codeberg.org/lars_uffmann/OpenXLSX"
                 description="C++ library for reading and writing Office Open XML XLSX workbooks."
@@ -15897,9 +15897,9 @@
          <argument value="-DTestPackage_LOG_LEVEL:STRING=DEBUG"/>
          <argument value="-DCMAKE_MESSAGE_LOG_LEVEL:STRING=VERBOSE"/>
          <argument value="-DFORCE_FETCH_ALL:BOOL=OFF"/>
-         <argument value="-DCMAKE_PREFIX_PATH:STRING={DependencyRoot:boost}\lib\Win64x\{Configuration}\cmake\boost_nowide-1.92.0-shared;{DependencyRoot:boost}\lib\Win64x\{Configuration}\cmake;{DependencyRoot:pugixml}\lib\Win64x\{Configuration}\cmake;{DependencyRoot:libzip}\lib\Win64x\{Configuration}\cmake"/>
-         <argument value="-Dboost_nowide_DIR:PATH={DependencyRoot:boost}\lib\Win64x\{Configuration}\cmake\boost_nowide-1.92.0-shared"/>
-         <argument value="-DBoost_DIR:PATH={DependencyRoot:boost}\lib\Win64x\{Configuration}\cmake\Boost-1.92.0"/>
+         <argument value="-DCMAKE_PREFIX_PATH:STRING={DependencyRoot:boost}\lib\Win64x\{Configuration}\cmake\boost_nowide-1.93.0-shared;{DependencyRoot:boost}\lib\Win64x\{Configuration}\cmake;{DependencyRoot:pugixml}\lib\Win64x\{Configuration}\cmake;{DependencyRoot:libzip}\lib\Win64x\{Configuration}\cmake"/>
+         <argument value="-Dboost_nowide_DIR:PATH={DependencyRoot:boost}\lib\Win64x\{Configuration}\cmake\boost_nowide-1.93.0-shared"/>
+         <argument value="-DBoost_DIR:PATH={DependencyRoot:boost}\lib\Win64x\{Configuration}\cmake\Boost-1.93.0"/>
          <argument value="-DLibZip_DIR:PATH={DependencyRoot:libzip}\lib\Win64x\{Configuration}\cmake\libzip"/>
          <argument value="-Dpugixml_DIR:PATH={DependencyRoot:pugixml}\lib\Win64x\{Configuration}\cmake\pugixml"/>
          <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}"
@@ -15958,7 +15958,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
          <environment name="PATH" value="{InstallRoot}\packages\openxlsx\0.5.1\bin\Win64x\Release;{DependencyRoot:boost}\bin\Win64x\Release;{DependencyRoot:libzip}\bin\Win64x\Release;{DependencyRoot:pugixml}\bin\Win64x\Release;{ENV:PATH}"/>
          <argument value="-DOpenXLSX_DIR:PATH={InstallRoot}\packages\openxlsx\0.5.1\lib\Win64x\Release\cmake\OpenXLSX"/>
-         <argument value="-DBoost_DIR:PATH={DependencyRoot:boost}\lib\Win64x\Release\cmake\Boost-1.92.0"/>
+         <argument value="-DBoost_DIR:PATH={DependencyRoot:boost}\lib\Win64x\Release\cmake\Boost-1.93.0"/>
          <argument value="-DLibZip_DIR:PATH={DependencyRoot:libzip}\lib\Win64x\Release\cmake\libzip"/>
          <argument value="-Dpugixml_DIR:PATH={DependencyRoot:pugixml}\lib\Win64x\Release\cmake\pugixml"/>
       </smoke>
@@ -20213,8 +20213,8 @@
          <argument value="-DZLIB_PACKAGE_ROOT:PATH={DependencyRoot:zlib}"/>
       </smoke>
    </library>
-   <library id="cgal" version="6.2.1" category="math" timestamp="2026-12-10T20:18:01Z">
-      <dependency library="boost" version="1.92.0"/>
+   <library id="cgal" version="6.2.1" category="math" timestamp="2026-12-23T18:07:16Z">
+      <dependency library="boost" version="1.93.0"/>
       <metadata name="CGAL" supplier="CGAL contributors" homepage="https://github.com/CGAL/cgal" description="CGAL geometry kernel evaluation only; GPL algorithms require separate commercial or GPL terms." licenseSignal="yellow" artifactType="interface">
          <license name="LGPL-3.0-or-later and GPL-3.0-or-later by source file" file="licenses\cgal\LICENSE"/>
       </metadata>
