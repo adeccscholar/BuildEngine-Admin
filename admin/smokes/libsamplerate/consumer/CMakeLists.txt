@@ -7,4 +7,4 @@ add_executable(libsamplerate-consumer main.cpp)
 target_compile_features(libsamplerate-consumer PRIVATE cxx_std_23)
 target_include_directories(libsamplerate-consumer PRIVATE "${LIBSAMPLERATE_PACKAGE_ROOT}/include")
 target_link_libraries(libsamplerate-consumer PRIVATE
-   "${LIBSAMPLERATE_PACKAGE_ROOT}/lib/Win64x/Release/samplerate.lib")
+   "${LIBSAMPLERATE_PACKAGE_ROOT}/lib/Win64x/Release/libsamplerate.lib")
