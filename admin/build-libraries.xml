@@ -22818,4 +22818,231 @@
          <argument value="-DSHADERC_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
+   <library id="ffmpeg" version="8.1.4" category="multimedia" timestamp="2026-12-30T13:29:30Z">
+      <dependency library="zlib" version="1.4"/>
+      <dependency library="bzip2" version="1.0.8"/>
+      <dependency library="xz" version="5.8.5"/>
+      <dependency library="openssl" version="3.5.10"/>
+      <dependency library="srt" version="1.5.4"/>
+      <dependency library="libaom" version="3.15.3"/>
+      <dependency library="libwebp" version="1.6.0"/>
+      <dependency library="openjpeg" version="2.5.4"/>
+      <dependency library="libxml2" version="2.15.4"/>
+      <metadata artifactType="shared" name="FFmpeg" supplier="FFmpeg developers" homepage="https://ffmpeg.org/" description="Audio and video decoding, encoding, demuxing, muxing, filtering, resampling, scaling and live network transport." licenseSignal="yellow">
+         <license name="GNU Lesser General Public License v2.1 or later" spdx="LGPL-2.1-or-later" file="licenses\ffmpeg\COPYING.LGPLv2.1"/>
+      </metadata>
+      <security><repository url="https://github.com/FFmpeg/FFmpeg.git" ref="n8.1.4"/></security>
+      <source>
+         <download url="https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz" archive="ffmpeg-8.1.4.tar.xz" sha256="8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac"/>
+         <extract format="libarchive" root="ffmpeg-8.1.4">
+            <require path="configure"/>
+            <require path="Makefile"/>
+            <require path="ffbuild\library.mak"/>
+            <require path="compat\windows\makedef"/>
+            <require path="LICENSE.md"/>
+            <require path="COPYING.LGPLv2.1"/>
+            <require path="libavformat\avformat.h"/>
+            <require path="libavcodec\avcodec.h"/>
+            <require path="libavutil\avutil.h"/>
+            <require path="libavdevice\avdevice.h"/>
+            <require path="libavfilter\avfilter.h"/>
+            <require path="libswresample\swresample.h"/>
+            <require path="libswscale\swscale.h"/>
+         </extract>
+      </source>
+      <!-- Native upstream configure and GNU Make, using the already pinned PortableGit
+           shell and Strawberry Perl GNU Make/COFF tools. No alternate compiler,
+           automatic dependency discovery, GPL or nonfree components. -->
+      <build testsAffectBuild="false">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="CPATH" value=""/>
+         <environment name="C_INCLUDE_PATH" value=""/>
+         <environment name="CPLUS_INCLUDE_PATH" value=""/>
+         <environment name="LIBRARY_PATH" value=""/>
+         <environment name="INCLUDE" value=""/>
+         <environment name="LIB" value=""/>
+         <environment name="LIBPATH" value=""/>
+         <environment name="PATH" value="{ToolDir:bash}\..\usr\bin;{ToolDir:bcc64x};{ToolDir:nasm};{ToolDir:pkg-config};{ToolDir:perl}\..\..\c\bin;{DependencyRoot:zlib}\bin\Win64x\{Configuration};{DependencyRoot:bzip2}\bin\Win64x\{Configuration};{DependencyRoot:xz}\bin\Win64x\{Configuration};{DependencyRoot:openssl}\bin\Win64x\{Configuration};{InstallRoot}\packages\brotli\1.2.1\bin\Win64x\{Configuration};{InstallRoot}\packages\zstd\1.6.0\bin\Win64x\{Configuration};{DependencyRoot:srt}\bin\Win64x\{Configuration};{DependencyRoot:libaom}\bin\Win64x\{Configuration};{DependencyRoot:libwebp}\bin\Win64x\{Configuration};{DependencyRoot:openjpeg}\bin\Win64x\{Configuration};{DependencyRoot:libxml2}\bin\Win64x\{Configuration};{ENV:SystemRoot}\System32;{ENV:SystemRoot}"/>
+         <execute name="configure" executable="{Tool:python}" workingDirectory="{Workspace}" showOutput="true">
+            <argument value="{BuildFileDir}\programs\ffmpeg\configure-bcc64x.py"/>
+            <argument value="--source={Workspace}"/>
+            <argument value="--build={BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+            <argument value="--package={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+            <argument value="--configuration={Configuration}"/>
+            <argument value="--bcc64x={Tool:bcc64x}"/>
+            <argument value="--bds={BDS}"/>
+            <argument value="--bash={Tool:bash}"/>
+            <argument value="--ar={Tool:llvm-ar}"/>
+            <argument value="--ranlib={Tool:llvm-ranlib}"/>
+            <argument value="--nasm={Tool:nasm}"/>
+            <argument value="--windres={Tool:bcc64x-windres}"/>
+            <argument value="--pkg-config={Tool:pkg-config}"/>
+            <argument value="--make={ToolDir:perl}\..\..\c\bin\gmake.exe"/>
+            <argument value="--dlltool={ToolDir:perl}\..\..\c\bin\dlltool.exe"/>
+            <argument value="--nm={ToolDir:perl}\..\..\c\bin\nm.exe"/>
+            <argument value="--ucrt={Tool:bcc64x-ucrt-compat}"/>
+            <argument value="--dependency=zlib={DependencyRoot:zlib}"/>
+            <argument value="--dependency=bzip2={DependencyRoot:bzip2}"/>
+            <argument value="--dependency=xz={DependencyRoot:xz}"/>
+            <argument value="--dependency=openssl={DependencyRoot:openssl}"/>
+            <argument value="--dependency=srt={DependencyRoot:srt}"/>
+            <argument value="--dependency=libaom={DependencyRoot:libaom}"/>
+            <argument value="--dependency=libwebp={DependencyRoot:libwebp}"/>
+            <argument value="--dependency=openjpeg={DependencyRoot:openjpeg}"/>
+            <argument value="--dependency=libxml2={DependencyRoot:libxml2}"/>
+         </execute>
+         <target name="build" type="gmake" executable="{ToolDir:perl}\..\..\c\bin\gmake.exe" parallel="true" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source">
+            <argument value="SHELL=sh.exe"/>
+            <argument value="DLLTOOL=dlltool.exe"/>
+            <argument value="all"/>
+         </target>
+         <execute name="ffmpeg-version" test="true" executable="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\ffmpeg.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source" showOutput="true">
+            <environment name="PATH" value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavutil;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavcodec;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavformat;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavdevice;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavfilter;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libswresample;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libswscale;{ToolDir:bash}\..\usr\bin;{ToolDir:bcc64x};{ToolDir:nasm};{ToolDir:pkg-config};{ToolDir:perl}\..\..\c\bin;{DependencyRoot:zlib}\bin\Win64x\{Configuration};{DependencyRoot:bzip2}\bin\Win64x\{Configuration};{DependencyRoot:xz}\bin\Win64x\{Configuration};{DependencyRoot:openssl}\bin\Win64x\{Configuration};{InstallRoot}\packages\brotli\1.2.1\bin\Win64x\{Configuration};{InstallRoot}\packages\zstd\1.6.0\bin\Win64x\{Configuration};{DependencyRoot:srt}\bin\Win64x\{Configuration};{DependencyRoot:libaom}\bin\Win64x\{Configuration};{DependencyRoot:libwebp}\bin\Win64x\{Configuration};{DependencyRoot:openjpeg}\bin\Win64x\{Configuration};{DependencyRoot:libxml2}\bin\Win64x\{Configuration};{ENV:SystemRoot}\System32;{ENV:SystemRoot}"/>
+            <argument value="-version"/>
+         </execute>
+         <execute name="ffprobe-version" test="true" executable="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\ffprobe.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source" showOutput="true">
+            <environment name="PATH" value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavutil;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavcodec;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavformat;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavdevice;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavfilter;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libswresample;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libswscale;{ToolDir:bash}\..\usr\bin;{ToolDir:bcc64x};{ToolDir:nasm};{ToolDir:pkg-config};{ToolDir:perl}\..\..\c\bin;{DependencyRoot:zlib}\bin\Win64x\{Configuration};{DependencyRoot:bzip2}\bin\Win64x\{Configuration};{DependencyRoot:xz}\bin\Win64x\{Configuration};{DependencyRoot:openssl}\bin\Win64x\{Configuration};{InstallRoot}\packages\brotli\1.2.1\bin\Win64x\{Configuration};{InstallRoot}\packages\zstd\1.6.0\bin\Win64x\{Configuration};{DependencyRoot:srt}\bin\Win64x\{Configuration};{DependencyRoot:libaom}\bin\Win64x\{Configuration};{DependencyRoot:libwebp}\bin\Win64x\{Configuration};{DependencyRoot:openjpeg}\bin\Win64x\{Configuration};{DependencyRoot:libxml2}\bin\Win64x\{Configuration};{ENV:SystemRoot}\System32;{ENV:SystemRoot}"/>
+            <argument value="-version"/>
+         </execute>
+         <variant name="Release"/>
+         <variant name="Debug"/>
+         <install>
+            <perVariant>
+               <execute name="clear-install-stage" executable="{Tool:cmake}" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}">
+                  <argument value="-E"/>
+                  <argument value="rm"/>
+                  <argument value="-rf"/>
+                  <argument value="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               </execute>
+               <target name="install" type="gmake" executable="{ToolDir:perl}\..\..\c\bin\gmake.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source">
+                  <argument value="SHELL=sh.exe"/>
+                  <argument value="DLLTOOL=dlltool.exe"/>
+                  <argument value="BINDIR={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin"/>
+                  <argument value="SHLIBDIR={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin"/>
+                  <argument value="LIBDIR={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib"/>
+                  <argument value="INCDIR={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\include"/>
+                  <argument value="PKGCONFIGDIR={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib\pkgconfig"/>
+                  <argument value="DATADIR={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\share\ffmpeg"/>
+                  <argument value="install"/>
+               </target>
+               <copy source="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}" recursive="true" overwrite="true" cleanTarget="true">
+                  <include pattern="*.dll"/>
+                  <include pattern="*.exe"/>
+                  <include pattern="*.pdb"/>
+               </copy>
+               <copy source="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}" recursive="true" overwrite="true" cleanTarget="true"/>
+               <copy source="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}" recursive="true" overwrite="true">
+                  <include pattern="*.lib"/>
+               </copy>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\avutil-60.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\avutil.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libavutil.dll.a"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\avutil-60.def"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\libavutil.pc"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\avcodec-62.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\avcodec.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libavcodec.dll.a"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\avcodec-62.def"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\libavcodec.pc"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\avformat-62.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\avformat.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libavformat.dll.a"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\avformat-62.def"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\libavformat.pc"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\avdevice-62.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\avdevice.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libavdevice.dll.a"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\avdevice-62.def"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\libavdevice.pc"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\avfilter-11.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\avfilter.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libavfilter.dll.a"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\avfilter-11.def"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\libavfilter.pc"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\swresample-6.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\swresample.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libswresample.dll.a"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\swresample-6.def"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\libswresample.pc"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\swscale-9.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\swscale.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libswscale.dll.a"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\swscale-9.def"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\pkgconfig\libswscale.pc"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\ffmpeg.exe"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\ffprobe.exe"/>
+               <execute name="inspect-native-pe" executable="{Tool:llvm-readobj}" workingDirectory="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}" showOutput="true">
+                  <argument value="--file-headers"/>
+                  <argument value="--coff-imports"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\avutil-60.dll"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\avcodec-62.dll"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\avformat-62.dll"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\avdevice-62.dll"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\avfilter-11.dll"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\swresample-6.dll"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\swscale-9.dll"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\ffmpeg.exe"/>
+                  <argument value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\ffprobe.exe"/>
+               </execute>
+            </perVariant>
+            <common>
+               <execute name="compare-avconfig-headers" executable="{Tool:cmake}" workingDirectory="{Workspace}">
+                  <argument value="-E"/>
+                  <argument value="compare_files"/>
+                  <argument value="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\include\libavutil\avconfig.h"/>
+                  <argument value="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Debug\include\libavutil\avconfig.h"/>
+               </execute>
+               <execute name="compare-ffversion-headers" executable="{Tool:cmake}" workingDirectory="{Workspace}">
+                  <argument value="-E"/>
+                  <argument value="compare_files"/>
+                  <argument value="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\include\libavutil\ffversion.h"/>
+                  <argument value="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Debug\include\libavutil\ffversion.h"/>
+               </execute>
+               <copy source="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\include" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include" recursive="true" overwrite="true" cleanTarget="true"/>
+               <copy source="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\Release\share\ffmpeg" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\share\ffmpeg" recursive="true" overwrite="true" cleanTarget="true"/>
+               <copy source="{Workspace}\LICENSE.md" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\ffmpeg\LICENSE.md" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\ffmpeg\LICENSE.md"/>
+               <copy source="{Workspace}\COPYING.LGPLv2.1" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\ffmpeg\COPYING.LGPLv2.1" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\ffmpeg\COPYING.LGPLv2.1"/>
+               <copy source="{Workspace}\COPYING.LGPLv3" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\ffmpeg\COPYING.LGPLv3" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\ffmpeg\COPYING.LGPLv3"/>
+               <copy source="{Workspace}\COPYING.GPLv2" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\ffmpeg\COPYING.GPLv2" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\ffmpeg\COPYING.GPLv2"/>
+               <copy source="{Workspace}\COPYING.GPLv3" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\ffmpeg\COPYING.GPLv3" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\ffmpeg\COPYING.GPLv3"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libavutil\avutil.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libavcodec\avcodec.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libavformat\avformat.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libavdevice\avdevice.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libavfilter\avfilter.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libswresample\swresample.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libswscale\swscale.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libavutil\avconfig.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\libavutil\ffversion.h"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer" requiresAllVariants="true">
+         <tree source="include" target="include" optional="false"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe;.pdb" optional="false"/>
+      </publish>
+      <smoke id="consumer" scope="published" source="smokes\ffmpeg\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="ffmpeg-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{ConsumerRoot}\bin;{DependencyRoot:zlib}\bin\Win64x\Release;{DependencyRoot:bzip2}\bin\Win64x\Release;{DependencyRoot:xz}\bin\Win64x\Release;{DependencyRoot:openssl}\bin\Win64x\Release;{InstallRoot}\packages\brotli\1.2.1\bin\Win64x\Release;{InstallRoot}\packages\zstd\1.6.0\bin\Win64x\Release;{DependencyRoot:srt}\bin\Win64x\Release;{DependencyRoot:libaom}\bin\Win64x\Release;{DependencyRoot:libwebp}\bin\Win64x\Release;{DependencyRoot:openjpeg}\bin\Win64x\Release;{DependencyRoot:libxml2}\bin\Win64x\Release;{ToolDir:bcc64x};{ENV:PATH}"/>
+         <argument value="-DFFMPEG_INCLUDE_DIR:PATH={ConsumerRoot}\include"/>
+         <argument value="-DFFMPEG_LIBRARY_DIR:PATH={ConsumerRoot}\lib"/>
+         <argument value="-DFFMPEG_BINARY_DIR:PATH={ConsumerRoot}\bin"/>
+      </smoke>
+      <smoke id="consumer-debug" scope="package" source="smokes\ffmpeg\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="ffmpeg-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Debug;{DependencyRoot:zlib}\bin\Win64x\Debug;{DependencyRoot:bzip2}\bin\Win64x\Debug;{DependencyRoot:xz}\bin\Win64x\Debug;{DependencyRoot:openssl}\bin\Win64x\Debug;{InstallRoot}\packages\brotli\1.2.1\bin\Win64x\Debug;{InstallRoot}\packages\zstd\1.6.0\bin\Win64x\Debug;{DependencyRoot:srt}\bin\Win64x\Debug;{DependencyRoot:libaom}\bin\Win64x\Debug;{DependencyRoot:libwebp}\bin\Win64x\Debug;{DependencyRoot:openjpeg}\bin\Win64x\Debug;{DependencyRoot:libxml2}\bin\Win64x\Debug;{ToolDir:bcc64x};{ENV:PATH}"/>
+         <argument value="-DFFMPEG_INCLUDE_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include"/>
+         <argument value="-DFFMPEG_LIBRARY_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\Debug"/>
+         <argument value="-DFFMPEG_BINARY_DIR:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Debug"/>
+      </smoke>
+   </library>
 </buildLibraries>

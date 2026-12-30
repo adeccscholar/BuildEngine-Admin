@@ -2,13 +2,13 @@
 
 [TOC|Content]
 
-This catalog contains **165 version-specific migration guides** from the public BuildEngine Administration repository. The complete library catalog and configuration are determined by the current `admin/build-libraries.xml`; a documentation page may describe a superseded version or a configuration that has not yet passed native BCC64X builds.
+This catalog contains **166 version-specific migration guides** from the public BuildEngine Administration repository. The complete library catalog and configuration are determined by the current `admin/build-libraries.xml`; a documentation page may describe a superseded version or a configuration that has not yet passed native BCC64X builds.
 
 Each versioned guide documents the intended native C++Builder 13/BCC64X build profile, upstream integration, chosen dependencies, CMake or other build settings, patch decisions, installation artifacts, runtime boundaries and consumer evidence. **The contract describes what should happen, not proof that it happened successfully.**
 
-The current XML contains 175 version records; ten previously registered coordinates have no version-specific guide in this index. All thirteen new registrations of 10 December 2026 have version-specific guides; the libpqxx 8.0.2 guide records its explicitly requested rebuild against libpq 18.7 and preserves historical notes.
+The XML catalog of 10 December 2026 contained 175 version records; ten then-registered coordinates did not have a version-specific guide in this index. All thirteen new registrations of 10 December 2026 have version-specific guides; the libpqxx 8.0.2 guide records its explicitly requested rebuild against libpq 18.7 and preserves historical notes.
 
-## Versioned package guides: 165 documented coordinates
+## Versioned package guides: 166 documented coordinates
 
 ### archive
 
@@ -171,6 +171,10 @@ The current XML contains 175 version records; ten previously registered coordina
 - [ace 8.0.8](/package/ace/8.0.8/migration)
 - [tao 4.0.6](/package/tao/4.0.6/migration)
 - [tao 4.0.8](/package/tao/4.0.8/migration)
+### multimedia
+
+- [ffmpeg 8.1.4](/package/ffmpeg/8.1.4/migration)
+
 ### network
 
 - [curl 8.21.0](/package/curl/8.21.0/migration)

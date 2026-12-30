@@ -1,0 +1,168 @@
+# FFmpeg 8.1.4 — BCC64X Win64x integration
+
+[TOC|Content]
+
+**Contract status:** registered 30 December 2026. Native BCC64X producer builds,
+PE evidence and consumer results are **[not verified]** until the first Windows
+BuildEngine run. This guide describes the intended contract, not a PASS report.
+
+## Upstream identity
+
+- Official release: [FFmpeg 8.1.4](https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz).
+- SHA-256: `8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac`.
+- Tag `n8.1.4`, commit `b591b1fc0f69af869a2462963b96ef8aeeb456b6`.
+- The archive was downloaded and hashed. The configure script, main Makefile,
+  shared-library make rules, Windows export script and original license notice
+  were compared against the exact upstream tag.
+
+## Build and configuration
+
+FFmpeg does not use CMake as its upstream producer build system. The native
+`configure` and GNU Make path is retained, using only existing BuildEngine
+tool payloads:
+
+- `bcc64x.exe` 20.1.7 for C, C++, inline assembly, host generators and all
+  executable/DLL links; `-tC/-tD -tR` and the existing UCRT compatibility
+  archive; the same Windows system include contract as the BCC64X CMake rules.
+- The already provisioned PortableGit Bash and Unix command utilities.
+- GNU Make, GNU nm and dlltool in the pinned Strawberry Perl 5.42.2.1
+  `c/bin` tree; the actual managed ZIP and its checksum were checked for
+  these entries. The auxiliary symbol/import-library tools are not alternative
+  C or C++ compilers. GNU Make uses the existing BuildEngine parallel job budget.
+- Managed NASM, llvm-ar, llvm-ranlib, bcc64x-windres and pkg-config-lite.
+
+The version-specific bridge `programs/ffmpeg/configure-bcc64x.py` prepares
+separate in-tree source copies inside Release and Debug build directories,
+without modifying the extracted upstream source. This avoids native GNU Make
+needing to interpret MSYS absolute source paths. It relies on whitespace-free
+production source/build/package paths; the BDS and tool directories may contain
+spaces because their paths are separately quoted in the generated driver
+wrappers.
+
+Both variants use `--target-os=mingw32 --arch=x86_64` because that upstream
+branch models the relevant GNU-compatible Windows COFF/linking conventions,
+not because the compiler is GCC or MinGW. All links use BCC64X with `-tR`.
+Release uses upstream optimizations and NDEBUG; Debug disables optimizations
+and retains debug information. Both disable stripping. No FFmpeg source patch
+is introduced.
+
+A full upstream FATE run is not claimed: its separately downloaded media
+corpus is not part of this producer contract, and some upstream internal test
+programs use statically linked implementation objects. The CLI version
+invocations and the two installed consumer smokes provide the initial native
+acceptance gates; more comprehensive multimedia scenarios belong in
+BuildEngine-Tests.
+
+## Explicit features and dependencies
+
+The initial LGPL feature profile enables native FFmpeg codecs, formats and
+filters, network protocols (including RTMP, HTTPS and SRT), native Win32
+threading, NASM x64 assembly, and the following existing dynamic packages.
+Automatic external-library discovery is disabled. Local pkg-config
+descriptions point to the exact versioned import libraries, including
+configuration-specific Debug postfixes. The two hard-coded upstream
+`-lbz2` and `-llzma` probes are resolved to the existing BCC64X package
+artifacts by the link wrapper.
+
+| Direct managed package | Version | Purpose |
+| --- | --- | --- |
+| zlib | 1.4 | Deflate |
+| bzip2 | 1.0.8 | BZip2 |
+| xz | 5.8.5 | liblzma |
+| openssl | 3.5.10 | HTTPS/TLS |
+| srt | 1.5.4 | Secure Reliable Transport |
+| libaom | 3.15.3 | AV1 |
+| libwebp | 1.6.0 | WebP encoding and animated WebP |
+| openjpeg | 2.5.4 | JPEG 2000 |
+| libxml2 | 2.15.4 | XML-based formats |
+
+```mermaid
+flowchart TD
+    FFmpeg["ffmpeg 8.1.4"] --> Z["zlib 1.4"]
+    FFmpeg --> B["bzip2 1.0.8"]
+    FFmpeg --> X["xz 5.8.5"]
+    FFmpeg --> O["openssl 3.5.10"]
+    FFmpeg --> S["srt 1.5.4"]
+    FFmpeg --> A["libaom 3.15.3"]
+    FFmpeg --> W["libwebp 1.6.0"]
+    FFmpeg --> J["openjpeg 2.5.4"]
+    FFmpeg --> XML["libxml2 2.15.4"]
+    S --> O
+    O --> Z
+    O --> BR["brotli 1.2.1"]
+    O --> ZS["zstd 1.6.0"]
+    XML --> Z
+```
+
+OpenSSL's pinned transitive DLL paths are included for native loader
+resolution. No existing library versions, dependency edges or timestamps are
+modified. FFplay/SDL, optional external GPU codecs, additional rendering
+libraries and other external dependencies are deliberately outside this
+initial profile and require separate scope/compatibility decisions.
+
+## License boundary
+
+The upstream `LICENSE.md` and configure defaults define LGPL version 2.1 or
+later as the default linked FFmpeg profile. `--disable-gpl`,
+`--disable-version3` and `--disable-nonfree` make that decision explicit.
+The generated configure macros and license string are gated before compilation.
+No GPL-only or nonfree codec library (e.g. x264, x265, FDK AAC) is enabled.
+The native H.264 decoder and native AAC decoder/encoder remain available; an
+external H.264 software encoder is not promised.
+
+Original upstream notices and COPYING texts are retained unmodified in
+`licenses/ffmpeg`. Keeping the other original license texts does not enable
+the optional licensing profiles. The effective license identity is declared
+as LGPL-2.1-or-later; BuildEngine's cumulative license/SBOM mechanism records
+the actual direct and transitive package coordinates.
+
+## Artifact and consumer contract
+
+The intended names come directly from the Windows shared branch of upstream
+`configure`, `ffbuild/library.mak` and each version header. They remain
+provisional until verified in the BCC64X producer build.
+
+| Component | DLL | COFF import library |
+| --- | --- | --- |
+| libavutil | avutil-60.dll | avutil.lib |
+| libavcodec | avcodec-62.dll | avcodec.lib |
+| libavformat | avformat-62.dll | avformat.lib |
+| libavdevice | avdevice-62.dll | avdevice.lib |
+| libavfilter | avfilter-11.dll | avfilter.lib |
+| libswresample | swresample-6.dll | swresample.lib |
+| libswscale | swscale-9.dll | swscale.lib |
+
+Producer package root: `install/packages/ffmpeg/8.1.4`. DLLs and
+`ffmpeg.exe` / `ffprobe.exe` are installed under `bin/Win64x/<Configuration>`.
+The corresponding `.lib` files, upstream GNU `.dll.a` import archives
+(not static implementation libraries), export definition files and original
+FFmpeg pkg-config records are under `lib/Win64x/<Configuration>`. The original
+Windows Make install puts `.lib` files beside the DLLs; BuildEngine moves them
+into the variant's library directory without renaming them. Shared installed
+headers are taken from the Release stage only after comparing the generated
+configuration/version headers with Debug. PE file-header and import evidence
+is recorded with the existing llvm-readobj tool.
+
+The Release consumer is built against the published Win64x include/lib/bin
+tree. Debug is built against the exact Debug producer package. The C++23 smoke
+links all seven DLLs and checks header/runtime versions, the LGPL license
+string, live transport protocol registration, native and managed-codec
+availability, MPEG-TS/WAV/filter registration, in-memory WAV demux/decode
+with 48 kHz to 16 kHz sample-rate conversion, and RGB video scaling. It uses
+no external media, GPU, network connection or model download.
+
+For real-time translation, SRT/RTMP input, audio demuxing, decoding and
+resampling establish the foundation for speech recognition and for later
+muxing/streaming. Neither live latency nor end-to-end translation is claimed
+by this small consumer test. The complete Wirecast integration is outside
+this package registration.
+
+## Verification
+
+The source pin, archive, tag, dependency coordinates, isolated XML schema
+record, unchanged pre-existing XML records and syntax of the Python bridge
+are reviewable without Windows. BuildEngine must still execute the actual
+Release and Debug build, test, install, metadata, publish and smoke phases
+with BCC64X. In particular validate native GNU Make/MSYS command and response
+file handling and the actual Windows COFF artifacts; do not treat these
+contract declarations as completed native build evidence.

@@ -2,7 +2,9 @@
 
 [TOC|Content]
 
-**Current library catalog (10 December 2026): 126 distinct library IDs and 175 versioned integrations, including 36 retained superseded versions.** Source: `admin/build-libraries.xml` (schema 17). The version totals cover all retained historical versions; a successor is not counted as a new distinct library.
+**Declared XML catalog after FFmpeg registration (30 December 2026): 137 distinct library IDs, 191 version records, 138 non-superseded version records.** These are registration counts, not native-build outcomes.
+
+**Historical library catalog (10 December 2026): 126 distinct library IDs and 175 versioned integrations, including 36 retained superseded versions.** Source: `admin/build-libraries.xml` (schema 17). The version totals cover all retained historical versions; a successor is not counted as a new distinct library.
 
 The catalog begins with **2 packages on 24 August**, grows to **44 on 25 September**, and reaches **81 distinct library IDs across 116 version records on 17 November**. The original August compiler feasibility study preceded the first two-entry library catalog. Details appear in the [project story](/manual/story.md) and [dated news](/news/).
 
@@ -250,6 +252,14 @@ The 152 versioned `<library>` entries represent **116 unique library IDs**, excl
 | `ace` | `8.0.8` | Adaptive Communication Environment providing portable networking, concurrency, IPC, and OS abstraction. | openssl@3.5.9, xerces-c@3.3.0, zlib@1.4 | green | [Migration](/package/ace/8.0.8/migration) |
 | `tao` | `4.0.6` (superseded by `4.0.8`) | CORBA object request broker and middleware services built on top of ACE. | ace@8.0.6 (extension) | green | [Migration](/package/tao/4.0.6/migration) |
 | `tao` | `4.0.8` | CORBA object request broker and middleware services built on top of ACE. | ace@8.0.8 (extension) | green | [Migration](/package/tao/4.0.8/migration) |
+
+### multimedia (FFmpeg registration, 30 December 2026)
+
+| Library | Version | Purpose (XML metadata) | Direct dependencies / extension | License signal | Integration guide |
+| --- | --- | --- | --- | --- | --- |
+| `ffmpeg` | `8.1.4` | Audio/video codec, muxing, filtering, resampling, scaling and live network transport. | zlib@1.4, bzip2@1.0.8, xz@5.8.5, openssl@3.5.10, srt@1.5.4, libaom@3.15.3, libwebp@1.6.0, openjpeg@2.5.4, libxml2@2.15.4 | yellow | [Migration](/package/ffmpeg/8.1.4/migration) |
+
+Native BCC64X Release/Debug and installed-consumer results are **[not verified]**. Existing library contracts are unchanged.
 
 ### network (2 versions)
 
