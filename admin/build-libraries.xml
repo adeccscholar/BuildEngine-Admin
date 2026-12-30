@@ -22818,7 +22818,7 @@
          <argument value="-DSHADERC_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="ffmpeg" version="8.1.4" category="multimedia" timestamp="2026-12-30T13:29:30Z">
+   <library id="ffmpeg" version="8.1.4" category="multimedia" timestamp="2026-12-30T15:03:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="bzip2" version="1.0.8"/>
       <dependency library="xz" version="5.8.5"/>
@@ -22863,7 +22863,7 @@
          <environment name="INCLUDE" value=""/>
          <environment name="LIB" value=""/>
          <environment name="LIBPATH" value=""/>
-         <environment name="PATH" value="{ToolDir:bash}\..\usr\bin;{ToolDir:bcc64x};{ToolDir:nasm};{ToolDir:pkg-config};{ToolDir:perl}\..\..\c\bin;{DependencyRoot:zlib}\bin\Win64x\{Configuration};{DependencyRoot:bzip2}\bin\Win64x\{Configuration};{DependencyRoot:xz}\bin\Win64x\{Configuration};{DependencyRoot:openssl}\bin\Win64x\{Configuration};{InstallRoot}\packages\brotli\1.2.1\bin\Win64x\{Configuration};{InstallRoot}\packages\zstd\1.6.0\bin\Win64x\{Configuration};{DependencyRoot:srt}\bin\Win64x\{Configuration};{DependencyRoot:libaom}\bin\Win64x\{Configuration};{DependencyRoot:libwebp}\bin\Win64x\{Configuration};{DependencyRoot:openjpeg}\bin\Win64x\{Configuration};{DependencyRoot:libxml2}\bin\Win64x\{Configuration};{ENV:SystemRoot}\System32;{ENV:SystemRoot}"/>
+         <environment name="PATH" value="{ToolDir:bash}\..\usr\bin;{ToolDir:bcc64x};{ToolDir:nasm};{ToolDir:pkg-config};{ToolDir:perl}\c\bin;{DependencyRoot:zlib}\bin\Win64x\{Configuration};{DependencyRoot:bzip2}\bin\Win64x\{Configuration};{DependencyRoot:xz}\bin\Win64x\{Configuration};{DependencyRoot:openssl}\bin\Win64x\{Configuration};{InstallRoot}\packages\brotli\1.2.1\bin\Win64x\{Configuration};{InstallRoot}\packages\zstd\1.6.0\bin\Win64x\{Configuration};{DependencyRoot:srt}\bin\Win64x\{Configuration};{DependencyRoot:libaom}\bin\Win64x\{Configuration};{DependencyRoot:libwebp}\bin\Win64x\{Configuration};{DependencyRoot:openjpeg}\bin\Win64x\{Configuration};{DependencyRoot:libxml2}\bin\Win64x\{Configuration};{ENV:SystemRoot}\System32;{ENV:SystemRoot}"/>
          <execute name="configure" executable="{Tool:python}" workingDirectory="{Workspace}" showOutput="true">
             <argument value="{BuildFileDir}\programs\ffmpeg\configure-bcc64x.py"/>
             <argument value="--source={Workspace}"/>
@@ -22878,9 +22878,9 @@
             <argument value="--nasm={Tool:nasm}"/>
             <argument value="--windres={Tool:bcc64x-windres}"/>
             <argument value="--pkg-config={Tool:pkg-config}"/>
-            <argument value="--make={ToolDir:perl}\..\..\c\bin\gmake.exe"/>
-            <argument value="--dlltool={ToolDir:perl}\..\..\c\bin\dlltool.exe"/>
-            <argument value="--nm={ToolDir:perl}\..\..\c\bin\nm.exe"/>
+            <argument value="--make={ToolDir:perl}\c\bin\gmake.exe"/>
+            <argument value="--dlltool={ToolDir:perl}\c\bin\dlltool.exe"/>
+            <argument value="--nm={ToolDir:perl}\c\bin\nm.exe"/>
             <argument value="--ucrt={Tool:bcc64x-ucrt-compat}"/>
             <argument value="--dependency=zlib={DependencyRoot:zlib}"/>
             <argument value="--dependency=bzip2={DependencyRoot:bzip2}"/>
@@ -22892,17 +22892,17 @@
             <argument value="--dependency=openjpeg={DependencyRoot:openjpeg}"/>
             <argument value="--dependency=libxml2={DependencyRoot:libxml2}"/>
          </execute>
-         <target name="build" type="gmake" executable="{ToolDir:perl}\..\..\c\bin\gmake.exe" parallel="true" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source">
+         <target name="build" type="gmake" executable="{ToolDir:perl}\c\bin\gmake.exe" parallel="true" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source">
             <argument value="SHELL=sh.exe"/>
             <argument value="DLLTOOL=dlltool.exe"/>
             <argument value="all"/>
          </target>
          <execute name="ffmpeg-version" test="true" executable="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\ffmpeg.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source" showOutput="true">
-            <environment name="PATH" value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavutil;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavcodec;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavformat;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavdevice;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavfilter;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libswresample;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libswscale;{ToolDir:bash}\..\usr\bin;{ToolDir:bcc64x};{ToolDir:nasm};{ToolDir:pkg-config};{ToolDir:perl}\..\..\c\bin;{DependencyRoot:zlib}\bin\Win64x\{Configuration};{DependencyRoot:bzip2}\bin\Win64x\{Configuration};{DependencyRoot:xz}\bin\Win64x\{Configuration};{DependencyRoot:openssl}\bin\Win64x\{Configuration};{InstallRoot}\packages\brotli\1.2.1\bin\Win64x\{Configuration};{InstallRoot}\packages\zstd\1.6.0\bin\Win64x\{Configuration};{DependencyRoot:srt}\bin\Win64x\{Configuration};{DependencyRoot:libaom}\bin\Win64x\{Configuration};{DependencyRoot:libwebp}\bin\Win64x\{Configuration};{DependencyRoot:openjpeg}\bin\Win64x\{Configuration};{DependencyRoot:libxml2}\bin\Win64x\{Configuration};{ENV:SystemRoot}\System32;{ENV:SystemRoot}"/>
+            <environment name="PATH" value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavutil;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavcodec;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavformat;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavdevice;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavfilter;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libswresample;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libswscale;{ToolDir:bash}\..\usr\bin;{ToolDir:bcc64x};{ToolDir:nasm};{ToolDir:pkg-config};{ToolDir:perl}\c\bin;{DependencyRoot:zlib}\bin\Win64x\{Configuration};{DependencyRoot:bzip2}\bin\Win64x\{Configuration};{DependencyRoot:xz}\bin\Win64x\{Configuration};{DependencyRoot:openssl}\bin\Win64x\{Configuration};{InstallRoot}\packages\brotli\1.2.1\bin\Win64x\{Configuration};{InstallRoot}\packages\zstd\1.6.0\bin\Win64x\{Configuration};{DependencyRoot:srt}\bin\Win64x\{Configuration};{DependencyRoot:libaom}\bin\Win64x\{Configuration};{DependencyRoot:libwebp}\bin\Win64x\{Configuration};{DependencyRoot:openjpeg}\bin\Win64x\{Configuration};{DependencyRoot:libxml2}\bin\Win64x\{Configuration};{ENV:SystemRoot}\System32;{ENV:SystemRoot}"/>
             <argument value="-version"/>
          </execute>
          <execute name="ffprobe-version" test="true" executable="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\ffprobe.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source" showOutput="true">
-            <environment name="PATH" value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavutil;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavcodec;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavformat;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavdevice;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavfilter;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libswresample;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libswscale;{ToolDir:bash}\..\usr\bin;{ToolDir:bcc64x};{ToolDir:nasm};{ToolDir:pkg-config};{ToolDir:perl}\..\..\c\bin;{DependencyRoot:zlib}\bin\Win64x\{Configuration};{DependencyRoot:bzip2}\bin\Win64x\{Configuration};{DependencyRoot:xz}\bin\Win64x\{Configuration};{DependencyRoot:openssl}\bin\Win64x\{Configuration};{InstallRoot}\packages\brotli\1.2.1\bin\Win64x\{Configuration};{InstallRoot}\packages\zstd\1.6.0\bin\Win64x\{Configuration};{DependencyRoot:srt}\bin\Win64x\{Configuration};{DependencyRoot:libaom}\bin\Win64x\{Configuration};{DependencyRoot:libwebp}\bin\Win64x\{Configuration};{DependencyRoot:openjpeg}\bin\Win64x\{Configuration};{DependencyRoot:libxml2}\bin\Win64x\{Configuration};{ENV:SystemRoot}\System32;{ENV:SystemRoot}"/>
+            <environment name="PATH" value="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavutil;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavcodec;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavformat;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavdevice;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libavfilter;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libswresample;{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\libswscale;{ToolDir:bash}\..\usr\bin;{ToolDir:bcc64x};{ToolDir:nasm};{ToolDir:pkg-config};{ToolDir:perl}\c\bin;{DependencyRoot:zlib}\bin\Win64x\{Configuration};{DependencyRoot:bzip2}\bin\Win64x\{Configuration};{DependencyRoot:xz}\bin\Win64x\{Configuration};{DependencyRoot:openssl}\bin\Win64x\{Configuration};{InstallRoot}\packages\brotli\1.2.1\bin\Win64x\{Configuration};{InstallRoot}\packages\zstd\1.6.0\bin\Win64x\{Configuration};{DependencyRoot:srt}\bin\Win64x\{Configuration};{DependencyRoot:libaom}\bin\Win64x\{Configuration};{DependencyRoot:libwebp}\bin\Win64x\{Configuration};{DependencyRoot:openjpeg}\bin\Win64x\{Configuration};{DependencyRoot:libxml2}\bin\Win64x\{Configuration};{ENV:SystemRoot}\System32;{ENV:SystemRoot}"/>
             <argument value="-version"/>
          </execute>
          <variant name="Release"/>
@@ -22915,7 +22915,7 @@
                   <argument value="-rf"/>
                   <argument value="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
                </execute>
-               <target name="install" type="gmake" executable="{ToolDir:perl}\..\..\c\bin\gmake.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source">
+               <target name="install" type="gmake" executable="{ToolDir:perl}\c\bin\gmake.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source">
                   <argument value="SHELL=sh.exe"/>
                   <argument value="DLLTOOL=dlltool.exe"/>
                   <argument value="BINDIR={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin"/>
