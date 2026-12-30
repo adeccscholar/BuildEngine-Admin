@@ -22185,14 +22185,14 @@
          <argument value="-DPOCKETFFT_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="signalsmith-linear" version="7bb1c8f36794" category="audio" timestamp="2026-12-30T01:46:00Z">
+   <library id="signalsmith-linear" version="0.6.6" category="audio" timestamp="2026-12-30T02:09:16Z">
       <metadata artifactType="interface" name="signalsmith-linear" supplier="Signalsmith Audio contributors" homepage="https://github.com/Signalsmith-Audio/linear" description="Pinned native Signalsmith FFT/STFT header dependency used by Signalsmith Stretch." licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\signalsmith-linear\LICENSE.txt"/>
       </metadata>
-      <security><repository url="https://github.com/Signalsmith-Audio/linear.git" commit="7bb1c8f36794d6980080ce817c91f8da8fe56a66"/></security>
+      <security><repository url="https://github.com/Signalsmith-Audio/linear.git" ref="0.6.6"/></security>
       <source>
-         <download url="https://github.com/Signalsmith-Audio/linear/archive/7bb1c8f36794d6980080ce817c91f8da8fe56a66.tar.gz" archive="signalsmith-linear-7bb1c8f36794d6980080ce817c91f8da8fe56a66.tar.gz"/>
-         <extract format="libarchive" root="linear-7bb1c8f36794d6980080ce817c91f8da8fe56a66">
+         <download url="https://github.com/Signalsmith-Audio/linear/archive/refs/tags/0.6.6.tar.gz" archive="signalsmith-linear-0.6.6.tar.gz"/>
+         <extract format="libarchive" root="linear-0.6.6">
             <require path="stft.h"/>
             <require path="fft.h"/>
             <require path="LICENSE.txt"/>
@@ -22214,15 +22214,15 @@
          <argument value="-DSIGNALSMITH_LINEAR_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="signalsmith-stretch" version="88061fd4eda5" category="audio" timestamp="2026-12-30T01:45:00Z">
-      <dependency library="signalsmith-linear" version="7bb1c8f36794"/>
-      <metadata artifactType="interface" name="signalsmith-stretch" supplier="Signalsmith Audio contributors" homepage="https://github.com/Signalsmith-Audio/signalsmith-stretch" description="Header-only pitch-preserving native audio time stretching; pinned upstream tree; only the self-contained root header is installed." licenseSignal="green">
+   <library id="signalsmith-stretch" version="1.4.0" category="audio" timestamp="2026-12-30T02:09:16Z">
+      <dependency library="signalsmith-linear" version="0.6.6"/>
+      <metadata artifactType="interface" name="signalsmith-stretch" supplier="Signalsmith Audio contributors" homepage="https://github.com/Signalsmith-Audio/signalsmith-stretch" description="Header-only pitch-preserving native audio time stretching; pinned upstream tree; requires Signalsmith Linear 0.6.6." licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\signalsmith-stretch\LICENSE.txt"/>
       </metadata>
-      <security><repository url="https://github.com/Signalsmith-Audio/signalsmith-stretch.git" commit="88061fd4eda56a2353c5d65c74aa3f4ccf76f9da"/></security>
+      <security><repository url="https://github.com/Signalsmith-Audio/signalsmith-stretch.git" ref="1.4.0"/></security>
       <source>
-         <download url="https://github.com/Signalsmith-Audio/signalsmith-stretch/archive/88061fd4eda56a2353c5d65c74aa3f4ccf76f9da.tar.gz" archive="signalsmith-stretch-88061fd4eda56a2353c5d65c74aa3f4ccf76f9da.tar.gz"/>
-         <extract format="libarchive" root="signalsmith-stretch-88061fd4eda56a2353c5d65c74aa3f4ccf76f9da">
+         <download url="https://github.com/Signalsmith-Audio/signalsmith-stretch/archive/refs/tags/1.4.0.tar.gz" archive="signalsmith-stretch-1.4.0.tar.gz"/>
+         <extract format="libarchive" root="signalsmith-stretch-1.4.0">
             <require path="signalsmith-stretch.h"/>
             <require path="LICENSE.txt"/>
          </extract>
