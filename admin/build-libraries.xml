@@ -22591,6 +22591,80 @@
       </publish>
 
    </library>
+
+   <library id="whisper.cpp" version="1.9.5" category="ai" timestamp="2026-12-30T05:00:00Z">
+      <dependency library="ggml" version="1.3.0"/>
+      <dependency library="shaderc" version="2026.4"/>
+      <dependency library="glslang" version="16.7.0"/>
+      <dependency library="spirv-tools" version="2026.4"/>
+      <dependency library="vulkan-loader" version="1.4.370"/>
+      <metadata artifactType="shared" name="whisper.cpp" supplier="ggml.org contributors" homepage="https://github.com/ggml-org/whisper.cpp" description="Native speech recognition using the shared ggml package." licenseSignal="green">
+         <license name="MIT License" spdx="MIT" file="licenses\whisper.cpp\LICENSE"/>
+      </metadata>
+      <security><repository url="https://github.com/ggml-org/whisper.cpp.git" ref="v1.9.5"/></security>
+      <source>
+         <download url="https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.5.tar.gz" archive="whisper.cpp-1.9.5.tar.gz"/>
+         <extract format="libarchive" root="whisper.cpp-1.9.5">
+            <require path="CMakeLists.txt"/>
+            <require path="src\CMakeLists.txt"/>
+            <require path="include\whisper.h"/>
+            <require path="LICENSE"/>
+         </extract>
+      </source>
+      <build testsAffectBuild="false">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DWHISPER_USE_SYSTEM_GGML:BOOL=ON"/>
+         <argument value="-Dggml_DIR:PATH={DependencyRoot:ggml}\lib\Win64x\{Configuration}\cmake\ggml"/>
+         <argument value="-DWHISPER_BUILD_IS_DEV:BOOL=OFF"/>
+         <argument value="-DWHISPER_BUILD_TESTS:BOOL=OFF"/>
+         <argument value="-DWHISPER_BUILD_EXAMPLES:BOOL=OFF"/>
+         <argument value="-DWHISPER_BUILD_SERVER:BOOL=OFF"/>
+         <argument value="-DWHISPER_USE_SYSTEM_LLAMA:BOOL=OFF"/>
+         <argument value="-DWHISPER_FATAL_WARNINGS:BOOL=OFF"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/></variant>
+         <install>
+            <perVariant>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libwhisper.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libwhisper.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libparakeet.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libparakeet.lib"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\LICENSE" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\whisper.cpp\LICENSE" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\whisper.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\parakeet.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\whisper.cpp\LICENSE"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" optional="false"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake"/>
+      </publish>
+
+      <smoke id="consumer" scope="package" source="smokes\whisper.cpp\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="whisper-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release;{DependencyRoot:ggml}\bin\Win64x\Release;{DependencyRoot:shaderc}\bin\Win64x\Release;{DependencyRoot:glslang}\bin\Win64x\Release;{DependencyRoot:spirv-tools}\bin\Win64x\Release;{DependencyRoot:vulkan-loader}\bin\Win64x\Release;{ENV:PATH}"/>
+         <argument value="-DWHISPER_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DGGML_PACKAGE_ROOT:PATH={DependencyRoot:ggml}"/>
+      </smoke>
+   </library>
    <library id="shaderc" version="2026.4" category="graphics" timestamp="2026-12-30T20:07:00Z">
       <dependency library="glslang" version="16.7.0"/>
       <dependency library="spirv-tools" version="2026.4"/>
