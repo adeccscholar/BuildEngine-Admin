@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.31)
+project(buildengine_pocketfft_consumer LANGUAGES CXX)
+if(NOT DEFINED POCKETFFT_PACKAGE_ROOT)
+   message(FATAL_ERROR "POCKETFFT_PACKAGE_ROOT required")
+endif()
+add_executable(pocketfft-consumer main.cpp)
+target_compile_features(pocketfft-consumer PRIVATE cxx_std_23)
+target_include_directories(pocketfft-consumer PRIVATE "${POCKETFFT_PACKAGE_ROOT}/include")
