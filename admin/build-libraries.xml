@@ -22243,7 +22243,7 @@
          <argument value="-DSIGNALSMITH_LINEAR_PACKAGE_ROOT:PATH={DependencyRoot:signalsmith-linear}"/>
       </smoke>
    </library>
-   <library id="libsamplerate" version="0.2.2" category="audio" timestamp="2026-12-30T02:15:34Z">
+   <library id="libsamplerate" version="0.2.2" category="audio" timestamp="2026-12-30T02:32:43Z">
       <metadata artifactType="shared" name="libsamplerate" supplier="libsamplerate contributors" homepage="https://github.com/libsndfile/libsamplerate" description="Native sample-rate conversion for VideoDubbing PCM alignment; no optional example or test codecs." licenseSignal="green">
          <license name="BSD-2-Clause License" spdx="BSD-2-Clause" file="licenses\libsamplerate\COPYING"/>
       </metadata>
@@ -22280,8 +22280,8 @@
          <install>
             <perVariant>
                <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
-               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\samplerate.dll"/>
-               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\samplerate.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libsamplerate.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libsamplerate.lib"/>
             </perVariant>
             <common>
                <copy source="{Workspace}\COPYING" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\libsamplerate\COPYING" overwrite="true"/>
@@ -22303,7 +22303,7 @@
          <argument value="-DLIBSAMPLERATE_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="libsndfile" version="1.2.2" category="audio" timestamp="2026-12-30T02:22:21Z">
+   <library id="libsndfile" version="1.2.2" category="audio" timestamp="2026-12-30T02:32:43Z">
       <metadata artifactType="shared" name="libsndfile" supplier="libsndfile contributors" homepage="https://github.com/libsndfile/libsndfile" description="Native PCM/WAV audio read-write basis; optional Xiph and MPEG codecs deliberately disabled pending separately pinned licenses and dependencies." licenseSignal="yellow">
          <license name="LGPL-2.1-or-later License" spdx="LGPL-2.1-or-later" file="licenses\libsndfile\COPYING"/>
       </metadata>
@@ -22344,8 +22344,8 @@
          <install>
             <perVariant>
                <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
-               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\sndfile.dll"/>
-               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\sndfile.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libsndfile.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libsndfile.lib"/>
             </perVariant>
             <common>
                <copy source="{Workspace}\COPYING" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\libsndfile\COPYING" overwrite="true"/>
@@ -22367,7 +22367,7 @@
          <argument value="-DLIBSNDFILE_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="ggml" version="1.3.0" category="ai" timestamp="2026-12-30T02:15:34Z">
+   <library id="ggml" version="1.3.0" category="ai" timestamp="2026-12-30T02:32:43Z">
       <metadata artifactType="shared" name="ggml" supplier="ggml.org contributors" homepage="https://github.com/ggml-org/ggml" description="Native CPU-only tensor inference base, isolated from the embedded ggml revisions in whisper.cpp and llama.cpp; Vulkan requires separately verified shader tools." licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\ggml\LICENSE"/>
       </metadata>
@@ -22414,7 +22414,9 @@
                <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\ggml.dll"/>
                <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\ggml-base.dll"/>
                <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\ggml-cpu.dll"/>
-               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\ggml-base.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libggml-base.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libggml.lib"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libggml-cpu.lib"/>
             </perVariant>
             <common>
                <copy source="{Workspace}\LICENSE" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\ggml\LICENSE" overwrite="true"/>
