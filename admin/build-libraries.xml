@@ -22818,7 +22818,7 @@
          <argument value="-DSHADERC_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="ffmpeg" version="8.1.4" category="multimedia" timestamp="2026-12-30T15:50:33Z">
+   <library id="ffmpeg" version="8.1.4" category="multimedia" timestamp="2026-12-30T16:05:00Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="bzip2" version="1.0.8"/>
       <dependency library="xz" version="5.8.5"/>
@@ -22891,6 +22891,19 @@
             <argument value="--dependency=libwebp={DependencyRoot:libwebp}"/>
             <argument value="--dependency=openjpeg={DependencyRoot:openjpeg}"/>
             <argument value="--dependency=libxml2={DependencyRoot:libxml2}"/>
+         </execute>
+         <execute name="response-file-patch-check" executable="{Tool:git}" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--check"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{BuildFileDir}\patches\ffmpeg\8.1.4\gmake-response-files.patch"/>
+         </execute>
+         <execute name="response-file-patch-apply" executable="{Tool:git}" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source" showOutput="false">
+            <argument value="apply"/>
+            <argument value="--no-index"/>
+            <argument value="--whitespace=nowarn"/>
+            <argument value="{BuildFileDir}\patches\ffmpeg\8.1.4\gmake-response-files.patch"/>
          </execute>
          <target name="build" type="gmake" showOutput="false" executable="{Tool:bash}" parallel="false" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source">
             <argument value="{BuildFileDir}\programs\ffmpeg\make-bcc64x.sh"/>

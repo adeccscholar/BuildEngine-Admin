@@ -200,3 +200,7 @@ Both build and install run through the managed Git Bash and `make-bcc64x.sh`, wh
 ## BCC64X driver response files
 
 FFmpeg 8.1.4 `ffbuild/library.mak` writes object lists to `$@.objs`. The native link failed when LLD received the literal nested `@libavcodec/avcodec-62.dll.objs`. The link bridge now validates and expands those object lists into one complete BCC64X driver response file, using GNU/Clang quoting and forward-slash object paths as in the existing OpenSSL integration. The driver receives only the outer response argument; dynamic RTL and explicit import library mapping remain unchanged. No response list is expanded onto the Windows process command line. Native validation is pending.
+
+## GNU Make object-list creation
+
+The subsequent native log established that the `.objs` file was missing before BCC64X was invoked. Replace the upstream shell `echo` redirection with GNU Make 4.4.1's built-in `file` function, retaining deferred expansion inside `RULES`. The XML contract checks and applies the version-local patch to each configured variant copy before Make starts. This avoids passing the complete object list through a Windows shell command line. No new script is introduced; the existing link bridge is retained pending native validation. The precise shell failure mechanism is not independently established.
