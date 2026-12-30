@@ -9,8 +9,8 @@ if(NOT DEFINED ACE_TAO_PACKAGE_ROOT OR NOT IS_DIRECTORY "${ACE_TAO_PACKAGE_ROOT}
 endif()
 get_filename_component(ACE_TAO_PACKAGE_ROOT "${ACE_TAO_PACKAGE_ROOT}" REALPATH)
 set(_ace_tao_include "${ACE_TAO_PACKAGE_ROOT}/include")
-set(_ace_tao_lib "${ACE_TAO_PACKAGE_ROOT}/lib/Win64x/Release")
-set(_ace_tao_tool "${ACE_TAO_PACKAGE_ROOT}/tools/bin/Win64x/Release")
+set(_ace_tao_lib "${ACE_TAO_PACKAGE_ROOT}/lib/win64/Release")
+set(_ace_tao_tool "${ACE_TAO_PACKAGE_ROOT}/tools/bin/win64/Release")
 set(_ace_tao_service "${ACE_TAO_PACKAGE_ROOT}/services/bin/win64/Release/tao_cosnaming.exe")
 foreach(_ace_tao_required
    "${_ace_tao_include}/ace/ACE.h"
