@@ -1,7 +1,20 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -1082,7 +1082,7 @@
+@@ -329,8 +329,10 @@
+ endif()
+ 
+ # Defines HAVE_PTHREAD_GETNAME_* and HAVE_PTHREAD_SETNAME_*
++if(NOT MICROSOFT OR NOT ENABLE_STDCXX_SYNC)
+-include(FindPThreadGetSetName)
++    include(FindPThreadGetSetName)
+-FindPThreadGetSetName()
++    FindPThreadGetSetName()
++endif()
+ 
+ if (ENABLE_MONOTONIC_CLOCK)
+ 	if (NOT ENABLE_MONOTONIC_CLOCK_DEFAULT)
+@@ -1082,7 +1084,7 @@
  			if (OPENSSL_USE_STATIC_LIBS)
  				target_link_libraries(${TARGET_srt}_shared PRIVATE crypt32.lib)
 -			else()
