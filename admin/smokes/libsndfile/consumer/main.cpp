@@ -11,6 +11,7 @@ int main() {
    theInfo.format=SF_FORMAT_WAV|SF_FORMAT_PCM_16;
    SNDFILE* const pOutput=sf_open(theFile.string().c_str(),SFM_WRITE,&theInfo);
    if(pOutput==nullptr) {
+      std::println("SMOKE|CHECK|wav-create|FAIL|cannot create WAV");
       std::println("SMOKE|RESULT|FAIL|cannot create WAV");
       return 1;
    }
@@ -28,6 +29,7 @@ int main() {
    std::filesystem::remove(theFile,theError);
    bool const bPassed=iWritten==8 && iClose==0 && iRead==8 &&
       arrSamples==arrRead && theReadInfo.samplerate==16000;
+   std::println("SMOKE|CHECK|functional|{}|libsndfile WAV roundtrip",bPassed?"PASS":"FAIL");
    std::println("SMOKE|RESULT|{}|libsndfile WAV roundtrip",bPassed?"PASS":"FAIL");
    return bPassed?0:1;
 }
