@@ -43,8 +43,12 @@ Both variants use `--target-os=mingw32 --arch=x86_64` because that upstream
 branch models the relevant GNU-compatible Windows COFF/linking conventions,
 not because the compiler is GCC or MinGW. All links use BCC64X with `-tR`.
 Release uses upstream optimizations and NDEBUG; Debug disables optimizations
-and retains debug information. Both disable stripping. No FFmpeg source patch
-is introduced.
+and retains debug information. Both disable stripping. The variant-local bridge applies a guarded BCC64X MemoryBarrier compatibility
+fix to the upstream configure probe and Win32 atomic fallback, following the
+existing OpenSSL fence implementation. The actual compile/link probe remains
+mandatory; the downloaded source tree is unchanged. Tool banners are not
+repeated and BuildEngine captures action output with showOutput=false. On
+configure failure the internal ffbuild/config.log is included in the action log.
 
 A full upstream FATE run is not claimed: its separately downloaded media
 corpus is not part of this producer contract, and some upstream internal test
