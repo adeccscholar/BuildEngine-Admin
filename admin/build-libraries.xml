@@ -22158,14 +22158,14 @@
       <smoke id="consumer" scope="package" source="smokes\token\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="token-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-Dtoken_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\token"/><argument value="-DCMAKE_MODULE_PATH:PATH={BuildFileDir}\cmake\consumer\modules"/><argument value="-Dnlohmann_json_INCLUDE_DIR:PATH={DependencyRoot:nlohmann-json}\include"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\token\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="token-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-Dtoken_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\token"/><argument value="-DCMAKE_MODULE_PATH:PATH={BuildFileDir}\cmake\consumer\modules"/><argument value="-Dnlohmann_json_INCLUDE_DIR:PATH={DependencyRoot:nlohmann-json}\include"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="pocketfft" version="2b80f5e8f323" category="audio" timestamp="2026-12-30T01:45:00Z">
-      <metadata artifactType="interface" name="pocketfft" supplier="Martin Reinecke and contributors" homepage="https://github.com/mreineck/pocketfft" description="Header-only multidimensional FFT for native VideoDubbing audio analysis; pinned upstream cpp branch tree." licenseSignal="green">
+   <library id="pocketfft" version="2026.04.10" category="audio" timestamp="2026-12-30T02:10:24Z">
+      <metadata artifactType="interface" name="pocketfft" supplier="Martin Reinecke and contributors" homepage="https://github.com/mreineck/pocketfft" description="Header-only multidimensional FFT for native VideoDubbing audio analysis; Gentoo snapshot version 2026.04.10; pinned original upstream source." licenseSignal="green">
          <license name="BSD-3-Clause License" spdx="BSD-3-Clause" file="licenses\pocketfft\LICENSE.md"/>
       </metadata>
-      <security><repository url="https://github.com/mreineck/pocketfft.git" commit="2b80f5e8f323e5c5f5aa8f4f579265d9c364728d"/></security>
+      <security><repository url="https://github.com/mreineck/pocketfft.git" commit="32424d2067c2e8043dc646a4e49754b2b40cc549"/></security>
       <source>
-         <download url="https://github.com/mreineck/pocketfft/archive/2b80f5e8f323e5c5f5aa8f4f579265d9c364728d.tar.gz" archive="pocketfft-2b80f5e8f323e5c5f5aa8f4f579265d9c364728d.tar.gz"/>
-         <extract format="libarchive" root="pocketfft-2b80f5e8f323e5c5f5aa8f4f579265d9c364728d">
+         <download url="https://github.com/mreineck/pocketfft/archive/32424d2067c2e8043dc646a4e49754b2b40cc549.tar.gz" archive="pocketfft-2026.04.10.tar.gz"/>
+         <extract format="libarchive" root="pocketfft-32424d2067c2e8043dc646a4e49754b2b40cc549">
             <require path="pocketfft_hdronly.h"/>
             <require path="LICENSE.md"/>
          </extract>
