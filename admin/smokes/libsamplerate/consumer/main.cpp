@@ -16,6 +16,7 @@ int main() {
    int const iError=src_simple(&theData,SRC_LINEAR,1);
    bool const bPassed=iError==0 && theData.output_frames_gen>0 &&
       std::isfinite(arrOutput[0]);
+   std::println("SMOKE|CHECK|functional|{}|libsamplerate native resampling",bPassed?"PASS":"FAIL");
    std::println("SMOKE|RESULT|{}|libsamplerate native resampling",bPassed?"PASS":"FAIL");
    return bPassed?0:1;
 }
