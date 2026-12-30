@@ -22243,4 +22243,126 @@
          <argument value="-DSIGNALSMITH_LINEAR_PACKAGE_ROOT:PATH={DependencyRoot:signalsmith-linear}"/>
       </smoke>
    </library>
+   <library id="libsamplerate" version="0.2.2" category="audio" timestamp="2026-12-30T01:47:00Z">
+      <metadata artifactType="shared" name="libsamplerate" supplier="libsamplerate contributors" homepage="https://github.com/libsndfile/libsamplerate" description="Native sample-rate conversion for VideoDubbing PCM alignment; no optional example or test codecs." licenseSignal="green">
+         <license name="BSD-2-Clause License" spdx="BSD-2-Clause" file="licenses\libsamplerate\COPYING"/>
+      </metadata>
+      <security><repository url="https://github.com/libsndfile/libsamplerate.git" ref="0.2.2"/></security>
+      <source>
+         <download url="https://github.com/libsndfile/libsamplerate/releases/download/0.2.2/libsamplerate-0.2.2.tar.xz" archive="libsamplerate-0.2.2.tar.xz"/>
+         <extract format="libarchive" root="libsamplerate-0.2.2">
+            <require path="CMakeLists.txt"/>
+            <require path="COPYING"/>
+            <require path="include\samplerate.h"/>
+         </extract>
+      </source>
+      <build testsAffectBuild="false">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DLIBSAMPLERATE_EXAMPLES:BOOL=OFF"/>
+         <argument value="-DLIBSAMPLERATE_INSTALL:BOOL=ON"/>
+         <argument value="-DBUILD_TESTING:BOOL=OFF"/>
+         <argument value="-DLIBSAMPLERATE_COMPATIBLE_NAME:BOOL=OFF"/>
+         <argument value="-DLIBSAMPLERATE_INSTALL_PKGCONFIG_MODULE:BOOL=OFF"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/></variant>
+         <install>
+            <perVariant>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\samplerate.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\samplerate.lib"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\COPYING" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\libsamplerate\COPYING" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\samplerate.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\libsamplerate\COPYING"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" optional="false"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake"/>
+      </publish>
+      <smoke id="consumer" scope="package" source="smokes\libsamplerate\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="libsamplerate-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release;{ENV:PATH}"/>
+         <argument value="-DLIBSAMPLERATE_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+      </smoke>
+   </library>
+   <library id="libsndfile" version="1.2.2" category="audio" timestamp="2026-12-30T01:47:00Z">
+      <metadata artifactType="shared" name="libsndfile" supplier="libsndfile contributors" homepage="https://github.com/libsndfile/libsndfile" description="Native PCM/WAV audio read-write basis; optional Xiph and MPEG codecs deliberately disabled pending separately pinned licenses and dependencies." licenseSignal="yellow">
+         <license name="LGPL-2.1-or-later License" spdx="LGPL-2.1-or-later" file="licenses\libsndfile\COPYING"/>
+      </metadata>
+      <security><repository url="https://github.com/libsndfile/libsndfile.git" ref="1.2.2"/></security>
+      <source>
+         <download url="https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz" archive="libsndfile-1.2.2.tar.xz"/>
+         <extract format="libarchive" root="libsndfile-1.2.2">
+            <require path="CMakeLists.txt"/>
+            <require path="COPYING"/>
+            <require path="src\sndfile.h.in"/>
+         </extract>
+      </source>
+      <build testsAffectBuild="false">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DBUILD_PROGRAMS:BOOL=OFF"/>
+         <argument value="-DBUILD_EXAMPLES:BOOL=OFF"/>
+         <argument value="-DBUILD_TESTING:BOOL=OFF"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DENABLE_EXTERNAL_LIBS:BOOL=OFF"/>
+         <argument value="-DENABLE_MPEG:BOOL=OFF"/>
+         <argument value="-DENABLE_CPACK:BOOL=OFF"/>
+         <argument value="-DENABLE_PACKAGE_CONFIG:BOOL=ON"/>
+         <argument value="-DENABLE_COMPATIBLE_LIBSNDFILE_NAME:BOOL=OFF"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/></variant>
+         <install>
+            <perVariant>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\sndfile.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\sndfile.lib"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\COPYING" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\libsndfile\COPYING" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\sndfile.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\libsndfile\COPYING"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" optional="false"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake"/>
+      </publish>
+      <smoke id="consumer" scope="package" source="smokes\libsndfile\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="libsndfile-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release;{ENV:PATH}"/>
+         <argument value="-DLIBSNDFILE_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+      </smoke>
+   </library>
 </buildLibraries>
