@@ -22158,4 +22158,58 @@
       <smoke id="consumer" scope="package" source="smokes\token\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="token-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-Dtoken_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\token"/><argument value="-DCMAKE_MODULE_PATH:PATH={BuildFileDir}\cmake\consumer\modules"/><argument value="-Dnlohmann_json_INCLUDE_DIR:PATH={DependencyRoot:nlohmann-json}\include"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\token\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="token-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-Dtoken_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\token"/><argument value="-DCMAKE_MODULE_PATH:PATH={BuildFileDir}\cmake\consumer\modules"/><argument value="-Dnlohmann_json_INCLUDE_DIR:PATH={DependencyRoot:nlohmann-json}\include"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
+   <library id="pocketfft" version="2b80f5e8f323" category="audio" timestamp="2026-12-30T01:45:00Z">
+      <metadata artifactType="interface" name="pocketfft" supplier="Martin Reinecke and contributors" homepage="https://github.com/mreineck/pocketfft" description="Header-only multidimensional FFT for native VideoDubbing audio analysis; pinned upstream cpp branch tree." licenseSignal="green">
+         <license name="BSD-3-Clause License" spdx="BSD-3-Clause" file="licenses\pocketfft\LICENSE.md"/>
+      </metadata>
+      <security><repository url="https://github.com/mreineck/pocketfft.git" commit="2b80f5e8f323e5c5f5aa8f4f579265d9c364728d"/></security>
+      <source>
+         <download url="https://github.com/mreineck/pocketfft/archive/2b80f5e8f323e5c5f5aa8f4f579265d9c364728d.tar.gz" archive="pocketfft-2b80f5e8f323e5c5f5aa8f4f579265d9c364728d.tar.gz"/>
+         <extract format="libarchive" root="pocketfft-2b80f5e8f323e5c5f5aa8f4f579265d9c364728d">
+            <require path="pocketfft_hdronly.h"/>
+            <require path="LICENSE.md"/>
+         </extract>
+      </source>
+      <install>
+         <copy source="{Workspace}\pocketfft_hdronly.h" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\pocketfft_hdronly.h" overwrite="true"/>
+         <copy source="{Workspace}\LICENSE.md" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\pocketfft\LICENSE.md" overwrite="true"/>
+         <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\pocketfft_hdronly.h"/>
+         <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\pocketfft\LICENSE.md"/>
+      </install>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+      </publish>
+      <smoke id="consumer" scope="package" source="smokes\pocketfft\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="pocketfft-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DPOCKETFFT_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+      </smoke>
+   </library>
+   <library id="signalsmith-stretch" version="88061fd4eda5" category="audio" timestamp="2026-12-30T01:45:00Z">
+      <metadata artifactType="interface" name="signalsmith-stretch" supplier="Signalsmith Audio contributors" homepage="https://github.com/Signalsmith-Audio/signalsmith-stretch" description="Header-only pitch-preserving native audio time stretching; pinned upstream tree; only the self-contained root header is installed." licenseSignal="green">
+         <license name="MIT License" spdx="MIT" file="licenses\signalsmith-stretch\LICENSE.txt"/>
+      </metadata>
+      <security><repository url="https://github.com/Signalsmith-Audio/signalsmith-stretch.git" commit="88061fd4eda56a2353c5d65c74aa3f4ccf76f9da"/></security>
+      <source>
+         <download url="https://github.com/Signalsmith-Audio/signalsmith-stretch/archive/88061fd4eda56a2353c5d65c74aa3f4ccf76f9da.tar.gz" archive="signalsmith-stretch-88061fd4eda56a2353c5d65c74aa3f4ccf76f9da.tar.gz"/>
+         <extract format="libarchive" root="signalsmith-stretch-88061fd4eda56a2353c5d65c74aa3f4ccf76f9da">
+            <require path="signalsmith-stretch.h"/>
+            <require path="LICENSE.txt"/>
+         </extract>
+      </source>
+      <install>
+         <copy source="{Workspace}\signalsmith-stretch.h" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\signalsmith-stretch.h" overwrite="true"/>
+         <copy source="{Workspace}\LICENSE.txt" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\signalsmith-stretch\LICENSE.txt" overwrite="true"/>
+         <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\signalsmith-stretch.h"/>
+         <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\signalsmith-stretch\LICENSE.txt"/>
+      </install>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+      </publish>
+      <smoke id="consumer" scope="package" source="smokes\signalsmith-stretch\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="signalsmith-stretch-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DSIGNALSMITH_STRETCH_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+      </smoke>
+   </library>
 </buildLibraries>
