@@ -1,0 +1,33 @@
+diff --git a/src/ggml-vulkan/CMakeLists.txt b/src/ggml-vulkan/CMakeLists.txt
+--- a/src/ggml-vulkan/CMakeLists.txt
++++ b/src/ggml-vulkan/CMakeLists.txt
+@@ -15,8 +15,12 @@
+     string(APPEND CMAKE_CXX_FLAGS " -D_ITERATOR_DEBUG_LEVEL=0")
+ endif()
+ 
+-include(cmake/shaderc.cmake)
+-ggml_vk_add_shaderc()
++# BuildEngine: use the installed shared Shaderc and SPIRV-Tools packages.
++add_library(ggml-vulkan::shaderc INTERFACE IMPORTED)
++set_target_properties(ggml-vulkan::shaderc PROPERTIES
++    INTERFACE_INCLUDE_DIRECTORIES "${BUILDENGINE_SHADERC_ROOT}/include;${BUILDENGINE_SPIRV_TOOLS_ROOT}/include"
++    INTERFACE_COMPILE_DEFINITIONS SHADERC_SHAREDLIB
++    INTERFACE_LINK_LIBRARIES "${BUILDENGINE_SHADERC_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/libshaderc_shared.lib;${BUILDENGINE_SPIRV_TOOLS_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/libSPIRV-Tools-shared.lib")
+ 
+ if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+     # Parallel build object files
+@@ -104,10 +108,10 @@
+ 
+ include(ExternalProject)
+ 
+-if (CMAKE_CROSSCOMPILING)
+-    list(APPEND VULKAN_SHADER_GEN_CMAKE_ARGS -DCMAKE_TOOLCHAIN_FILE=${HOST_CMAKE_TOOLCHAIN_FILE})
+-    message(STATUS "vulkan-shaders-gen toolchain file: ${HOST_CMAKE_TOOLCHAIN_FILE}")
+-endif()
++# The generator is a native BCC64X build, not a separately discovered compiler.
++list(APPEND VULKAN_SHADER_GEN_CMAKE_ARGS
++    -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
++    -DCMAKE_MAKE_PROGRAM=${CMAKE_MAKE_PROGRAM})
+ 
+ ExternalProject_Add(
+     vulkan-shaders-gen
