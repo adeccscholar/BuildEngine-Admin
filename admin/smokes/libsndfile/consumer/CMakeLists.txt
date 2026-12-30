@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.31)
+project(buildengine_libsndfile_consumer LANGUAGES CXX)
+if(NOT DEFINED LIBSNDFILE_PACKAGE_ROOT)
+   message(FATAL_ERROR "LIBSNDFILE_PACKAGE_ROOT required")
+endif()
+add_executable(libsndfile-consumer main.cpp)
+target_compile_features(libsndfile-consumer PRIVATE cxx_std_23)
+target_include_directories(libsndfile-consumer PRIVATE "${LIBSNDFILE_PACKAGE_ROOT}/include")
+target_link_libraries(libsndfile-consumer PRIVATE
+   "${LIBSNDFILE_PACKAGE_ROOT}/lib/Win64x/Release/sndfile.lib")
