@@ -8,9 +8,9 @@ Date: 2026-12-30. These entries are **declared** contracts, not evidence of a su
 
 | Coordinate | Mode | Pinned upstream evidence | Acceptance |
 |---|---|---|---|
-| pocketfft@2b80f5e8f323 | Header-only | mreineck/pocketfft commit 2b80f5e8f323e5c5f5aa8f4f579265d9c364728d, BSD-3-Clause | Impulse FFT smoke |
-| signalsmith-linear@7bb1c8f36794 | Header-only | Signalsmith-Audio/linear commit 7bb1c8f36794d6980080ce817c91f8da8fe56a66, MIT | Native STFT initialization smoke |
-| signalsmith-stretch@88061fd4eda5 | Header-only | Signalsmith-Audio/signalsmith-stretch commit 88061fd4eda56a2353c5d65c74aa3f4ccf76f9da, MIT | Native stretch initialization smoke; direct dependency on signalsmith-linear |
+| pocketfft@2026.04.10 | Header-only | mreineck/pocketfft commit 32424d2067c2e8043dc646a4e49754b2b40cc549, BSD-3-Clause | Impulse FFT smoke |
+| signalsmith-linear@0.6.6 | Header-only | Signalsmith-Audio/linear commit 7bb1c8f36794d6980080ce817c91f8da8fe56a66, MIT | Native STFT initialization smoke |
+| signalsmith-stretch@1.4.0 | Header-only | Signalsmith-Audio/signalsmith-stretch commit a670068d9aeb64913331d5cc29337b19a457a7df, MIT | Native stretch initialization smoke; direct dependency on signalsmith-linear |
 | libsamplerate@0.2.2 | BCC64X DLL | Official upstream tag 0.2.2, BSD-2-Clause | Real resampling, import library, DLL loader |
 | libsndfile@1.2.2 | BCC64X DLL | Official upstream tag 1.2.2, LGPL-2.1-or-later | WAV/PCM roundtrip, import library, DLL loader |
 | ggml@1.3.0 | BCC64X DLLs, CPU only | ggml-org/ggml v1.3.0, MIT | CPU tensor, three DLLs and import libraries |
@@ -51,3 +51,7 @@ These three identical blobs are *not* proof of complete ABI or CMake build compa
 4. Execute all declared C++23 consumer smokes; record native results and correct any actual BCC64X failure in the new library's isolated contract only.
 5. Verify installed license files, CycloneDX SBOM, artifact inventories, package ZIP format and publication. LGPL distribution obligations and codec patent review remain separate approval gates.
 6. Only after these checks decide whether VideoDubbing needs a new StackBuilder selection in BuildEngine-Tests. Existing stacks stay untouched.
+
+## Version normalization
+
+PocketFFT uses the Gentoo snapshot version 2026.04.10 (not an upstream release tag), pinned to original upstream commit 32424d2067c2e8043dc646a4e49754b2b40cc549. Signalsmith uses upstream tags Stretch 1.4.0 and Linear 0.6.6. Stretch upstream specifies Linear 0.6.4; the deliberate selection of 0.6.6 requires native consumer validation.
