@@ -22666,7 +22666,7 @@
       </smoke>
    </library>
 
-   <library id="srt" version="1.5.4" category="multimedia" timestamp="2026-12-30T06:00:03Z">
+   <library id="srt" version="1.5.4" category="multimedia" timestamp="2026-12-30T06:00:04Z">
       <dependency library="openssl" version="3.5.10"/>
       <metadata artifactType="shared" name="srt" supplier="Haivision and contributors" homepage="https://github.com/Haivision/srt" description="Secure Reliable Transport for live audio and video streams." licenseSignal="yellow">
          <license name="Mozilla Public License 2.0" spdx="MPL-2.0" file="licenses\srt\LICENSE"/>
@@ -22679,6 +22679,14 @@
             <require path="srtcore\srt.h"/>
             <require path="LICENSE"/>
          </extract>
+         <copy source="{BuildFileDir}\patches\srt\1.5.4\bcc64x-delay-load.patch" target="{Workspace}\.buildengine\patches\bcc64x-delay-load.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="apply-bcc64x-delay-load" executable="{Tool:cmake}" workingDirectory="{Workspace}" showOutput="false">
+            <argument value="-DGIT_EXECUTABLE:FILEPATH={Tool:git}"/>
+            <argument value="-DSOURCE_ROOT:PATH={Workspace}"/>
+            <argument value="-DPATCH_FILE:FILEPATH={Workspace}\.buildengine\patches\bcc64x-delay-load.patch"/>
+            <argument value="-P"/>
+            <argument value="{BuildFileDir}\cmake\packages\ApplyIdempotentSourcePatch.cmake"/>
+         </execute>
       </source>
       <build testsAffectBuild="false">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>

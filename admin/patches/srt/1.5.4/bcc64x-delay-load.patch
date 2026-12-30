@@ -1,0 +1,12 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1082,7 +1082,7 @@
+ 			if (OPENSSL_USE_STATIC_LIBS)
+ 				target_link_libraries(${TARGET_srt}_shared PRIVATE crypt32.lib)
+-			else()
++			elseif(MSVC)
+ 				set_target_properties(${TARGET_srt}_shared PROPERTIES LINK_FLAGS "/DELAYLOAD:libeay32.dll")
+ 			endif()
+ 		endif()
+ 	elseif (MINGW)
