@@ -22666,7 +22666,7 @@
       </smoke>
    </library>
 
-   <library id="srt" version="1.5.4" category="multimedia" timestamp="2026-12-30T06:00:00Z">
+   <library id="srt" version="1.5.4" category="multimedia" timestamp="2026-12-30T06:00:01Z">
       <dependency library="openssl" version="3.5.10"/>
       <metadata artifactType="shared" name="srt" supplier="Haivision and contributors" homepage="https://github.com/Haivision/srt" description="Secure Reliable Transport for live audio and video streams." licenseSignal="yellow">
          <license name="Mozilla Public License 2.0" spdx="MPL-2.0" file="licenses\srt\LICENSE"/>
@@ -22690,6 +22690,7 @@
          <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
          <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
          <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_POLICY_VERSION_MINIMUM:STRING=3.5"/>
          <argument value="-DENABLE_SHARED:BOOL=ON"/>
          <argument value="-DENABLE_STATIC:BOOL=OFF"/>
          <argument value="-DENABLE_APPS:BOOL=OFF"/>
