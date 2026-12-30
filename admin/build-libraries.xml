@@ -22303,7 +22303,7 @@
          <argument value="-DLIBSAMPLERATE_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="libsndfile" version="1.2.2" category="audio" timestamp="2026-12-30T02:32:43Z">
+   <library id="libsndfile" version="1.2.2" category="audio" timestamp="2026-12-30T02:35:14Z">
       <metadata artifactType="shared" name="libsndfile" supplier="libsndfile contributors" homepage="https://github.com/libsndfile/libsndfile" description="Native PCM/WAV audio read-write basis; optional Xiph and MPEG codecs deliberately disabled pending separately pinned licenses and dependencies." licenseSignal="yellow">
          <license name="LGPL-2.1-or-later License" spdx="LGPL-2.1-or-later" file="licenses\libsndfile\COPYING"/>
       </metadata>
@@ -22358,7 +22358,7 @@
          <tree source="include" target="include" optional="false"/>
          <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/>
          <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" optional="false"/>
-         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake"/>
+         <cmake source="cmake" target="lib\cmake"/>
       </publish>
       <smoke id="consumer" scope="package" source="smokes\libsndfile\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="libsndfile-consumer.exe">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
