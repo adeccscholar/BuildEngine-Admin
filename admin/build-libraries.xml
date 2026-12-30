@@ -22303,7 +22303,7 @@
          <argument value="-DLIBSAMPLERATE_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="libsndfile" version="1.2.2" category="audio" timestamp="2026-12-30T02:15:34Z">
+   <library id="libsndfile" version="1.2.2" category="audio" timestamp="2026-12-30T02:22:21Z">
       <metadata artifactType="shared" name="libsndfile" supplier="libsndfile contributors" homepage="https://github.com/libsndfile/libsndfile" description="Native PCM/WAV audio read-write basis; optional Xiph and MPEG codecs deliberately disabled pending separately pinned licenses and dependencies." licenseSignal="yellow">
          <license name="LGPL-2.1-or-later License" spdx="LGPL-2.1-or-later" file="licenses\libsndfile\COPYING"/>
       </metadata>
@@ -22327,6 +22327,7 @@
          <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
          <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
          <argument value="-DCMAKE_POLICY_VERSION_MINIMUM:STRING=3.5"/>
+         <argument value="-DPYTHON_EXECUTABLE:FILEPATH={Tool:python}"/>
          <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
          <argument value="-DBUILD_PROGRAMS:BOOL=OFF"/>
          <argument value="-DBUILD_EXAMPLES:BOOL=OFF"/>
