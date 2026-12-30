@@ -14,13 +14,13 @@ diff --git a/ffbuild/library.mak b/ffbuild/library.mak
  $(SUBDIR)$(SLIBNAME_WITH_MAJOR): $(OBJS) $(SHLIBOBJS) $(SUBDIR)lib$(NAME).ver
 -	$(SLIB_CREATE_DEF_CMD)
  ifeq ($(RESPONSE_FILES),yes)
--	$(Q)echo $(filter %.o,$^) > $@.objs
-+	$(file >$@.objs,$(filter %.o,$^))
-+	$(if $(findstring compat/windows/makedef,$(SLIB_CREATE_DEF_CMD)),$(subst $(OBJS),@$@.objs,$(SLIB_CREATE_DEF_CMD)),$(SLIB_CREATE_DEF_CMD))
+-	$(Q)echo $$(filter %.o,$$^) > $$@.objs
++	$$(file >$$@.objs,$$(filter %.o,$$^))
++	$(if $(findstring compat/windows/makedef,$(SLIB_CREATE_DEF_CMD)),$(subst $(OBJS),@$$@.objs,$(SLIB_CREATE_DEF_CMD)),$(SLIB_CREATE_DEF_CMD))
  	$$(call LINK,$$(call $(NAME)LINK_SO_ARGS) $$(LD_O) @$$@.objs $$(call $(NAME)LINK_EXTRA))
  else
 +	$(SLIB_CREATE_DEF_CMD)
- 	$(call LINK,$(call $(NAME)LINK_SO_ARGS) $(LD_O) $(filter %.o,$^) $(call $(NAME)LINK_EXTRA))
+ 	$$(call LINK,$$(call $(NAME)LINK_SO_ARGS) $$(LD_O) $$(filter %.o,$$^) $$(call $(NAME)LINK_EXTRA))
 diff --git a/compat/windows/makedef b/compat/windows/makedef
 --- a/compat/windows/makedef
 +++ b/compat/windows/makedef
