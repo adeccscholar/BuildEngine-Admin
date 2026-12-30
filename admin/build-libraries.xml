@@ -22666,7 +22666,7 @@
       </smoke>
    </library>
 
-   <library id="srt" version="1.5.4" category="multimedia" timestamp="2026-12-30T06:00:02Z">
+   <library id="srt" version="1.5.4" category="multimedia" timestamp="2026-12-30T06:00:03Z">
       <dependency library="openssl" version="3.5.10"/>
       <metadata artifactType="shared" name="srt" supplier="Haivision and contributors" homepage="https://github.com/Haivision/srt" description="Secure Reliable Transport for live audio and video streams." licenseSignal="yellow">
          <license name="Mozilla Public License 2.0" spdx="MPL-2.0" file="licenses\srt\LICENSE"/>
@@ -22700,7 +22700,10 @@
          <argument value="-DUSE_ENCLIB:STRING=openssl-evp"/>
          <argument value="-DUSE_OPENSSL_PC:BOOL=OFF"/>
          <argument value="-DOPENSSL_USE_STATIC_LIBS:BOOL=OFF"/>
-         <!-- Same FindOpenSSL rule as curl: use the producer variant-specific CMAKE_LIBRARY_PATH. -->
+         <!-- FindOpenSSL 4.1.1 uses LIB_EAY and SSL_EAY on non-MSVC Windows.
+              Bind its actual lookup variables to the managed configuration. -->
+         <argument value="-DLIB_EAY:FILEPATH={DependencyRoot:openssl}\lib\Win64x\{Configuration}\libcrypto.lib"/>
+         <argument value="-DSSL_EAY:FILEPATH={DependencyRoot:openssl}\lib\Win64x\{Configuration}\libssl.lib"/>
          <argument value="-DOPENSSL_INCLUDE_DIR:PATH={DependencyRoot:openssl}\include"/>
          <argument value="-DENABLE_STDCXX_SYNC:BOOL=ON"/>
          <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
