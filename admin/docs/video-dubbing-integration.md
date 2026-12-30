@@ -55,3 +55,7 @@ These three identical blobs are *not* proof of complete ABI or CMake build compa
 ## Version normalization
 
 PocketFFT uses the Gentoo snapshot version 2026.04.10 (not an upstream release tag), pinned to original upstream commit 32424d2067c2e8043dc646a4e49754b2b40cc549. Signalsmith uses upstream tags Stretch 1.4.0 and Linear 0.6.6. Stretch upstream specifies Linear 0.6.4; the deliberate selection of 0.6.6 requires native consumer validation.
+
+## Current contract update (30 December 2026)
+
+The earlier CPU-only ggml and candidate sections above are historical. The current catalog declares combined CPU/Vulkan ggml 1.3.0, Shaderc 2026.4, glslang 16.7.0, llama.cpp 1.2.0, whisper.cpp **1.9.5** (not the earlier examined 1.9.6), SRT 1.5.4 and FFmpeg 8.1.4. Both inference libraries select managed ggml. Native ABI, model-backed tests and Vulkan acceptance remain distinct gates. See the [version-specific package index](packages/README.md). The operator reported earlier audio and CPU ggml production completion and llama.cpp build completion; no blanket current Ready claim is made. Wirecast live translation remains a 10–20 second target.

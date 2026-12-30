@@ -2,13 +2,13 @@
 
 [TOC|Content]
 
-This catalog contains **166 version-specific migration guides** from the public BuildEngine Administration repository. The complete library catalog and configuration are determined by the current `admin/build-libraries.xml`; a documentation page may describe a superseded version or a configuration that has not yet passed native BCC64X builds.
+This catalog contains **177 version-specific migration guides** from the public BuildEngine Administration repository. The complete library catalog and configuration are determined by the current `admin/build-libraries.xml`; a documentation page may describe a superseded version or a configuration that has not yet passed native BCC64X builds.
 
 Each versioned guide documents the intended native C++Builder 13/BCC64X build profile, upstream integration, chosen dependencies, CMake or other build settings, patch decisions, installation artifacts, runtime boundaries and consumer evidence. **The contract describes what should happen, not proof that it happened successfully.**
 
 The XML catalog of 10 December 2026 contained 175 version records; ten then-registered coordinates did not have a version-specific guide in this index. All thirteen new registrations of 10 December 2026 have version-specific guides; the libpqxx 8.0.2 guide records its explicitly requested rebuild against libpq 18.7 and preserves historical notes.
 
-## Versioned package guides: 166 documented coordinates
+## Versioned package guides: 177 documented coordinates
 
 ### archive
 
@@ -90,6 +90,10 @@ The XML catalog of 10 December 2026 contained 175 version records; ten then-regi
 - [winmd 0f1eae3b](/package/winmd/0f1eae3b/migration)
 - [xtl 0.8.0](/package/xtl/0.8.0/migration)
 ### graphics
+
+- [glslang 16.7.0](/package/glslang/16.7.0/migration)
+
+- [shaderc 2026.4](/package/shaderc/2026.4/migration)
 
 - [agg 2.6](/package/agg/2.6/migration)
 - [assimp 6.0.6](/package/assimp/6.0.6/migration)
@@ -173,6 +177,8 @@ The XML catalog of 10 December 2026 contained 175 version records; ten then-regi
 - [tao 4.0.8](/package/tao/4.0.8/migration)
 ### multimedia
 
+- [srt 1.5.4](/package/srt/1.5.4/migration)
+
 - [ffmpeg 8.1.4](/package/ffmpeg/8.1.4/migration)
 
 ### network
@@ -231,3 +237,23 @@ All public server documentation, package migrations, news items and integration 
 ## Microsoft integration retrospective (28 November 2026)
 
 The latest XML catalog declares 116 distinct library IDs and 152 retained versions. The guides above include the new Microsoft native packages, independent GDeflate fork, and DXC / C++/WinRT portability history. Full developer and reduced Windows Server 2025 completion was **operator-reported**; GPU showcase acceptance is a separate verification activity. [Read the engineering retrospective](/news/2026-11-28/).
+
+### audio
+
+- [libsndfile 1.2.2](/package/libsndfile/1.2.2/migration)
+
+- [libsamplerate 0.2.2](/package/libsamplerate/0.2.2/migration)
+
+- [signalsmith-stretch 1.4.0](/package/signalsmith-stretch/1.4.0/migration)
+
+- [signalsmith-linear 0.6.6](/package/signalsmith-linear/0.6.6/migration)
+
+- [pocketfft 2026.04.10](/package/pocketfft/2026.04.10/migration)
+
+### ai
+
+- [whisper.cpp 1.9.5](/package/whisper.cpp/1.9.5/migration)
+
+- [llama.cpp 1.2.0](/package/llama.cpp/1.2.0/migration)
+
+- [ggml 1.3.0](/package/ggml/1.3.0/migration)

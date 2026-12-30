@@ -170,3 +170,25 @@ Release and Debug build, test, install, metadata, publish and smoke phases
 with BCC64X. In particular validate native GNU Make/MSYS command and response
 file handling and the actual Windows COFF artifacts; do not treat these
 contract declarations as completed native build evidence.
+
+## Configure parameter reference
+
+| Options | Purpose |
+|---|---|
+| `--target-os=mingw32 --arch=x86_64` | Upstream GNU-style Windows COFF rules; not GCC selection. MinGW-specific linker assumptions remain a validation gate. |
+| `--enable-asm --enable-x86asm` | Optimized assembly and NASM routines. |
+| `--cc --cxx --host-cc --host-ld --ld --as` | BCC64X wrappers for all compiler/linker roles. |
+| `--ar --nm --ranlib --windres --x86asmexe --pkg-config` | Explicit managed tool wrappers. |
+| `--ln_s=cp -a --enable-response-files` | Copy instead of symlink; response file support. |
+| `--prefix --bindir --shlibdir --libdir --incdir --pkgconfigdir` | Exact package and variant installation paths. |
+| `--enable-shared --disable-static --disable-autodetect` | DLL products and controlled dependency selection. |
+| `--disable-gpl --disable-version3 --disable-nonfree` | Selected LGPL-2.1-or-later profile. |
+| `--enable-network --enable-w32threads --disable-pthreads --disable-iconv` | Native Windows networking and threading; omit POSIX threads and iconv. |
+| `--enable-openssl --enable-libsrt` | Managed TLS and SRT transport. |
+| `--enable-zlib --enable-bzlib --enable-lzma` | Managed compression. |
+| `--enable-libaom --enable-libwebp --enable-libopenjpeg --enable-libxml2` | AV1, WebP, JPEG 2000 and XML support. |
+| `--disable-ffplay --disable-doc --disable-stripping` | Omit player and upstream docs; retain symbols. |
+| `--enable-debug=3 --disable-optimizations --extra-cflags=-O0` | Debug variant. |
+| `--disable-debug --extra-cflags=-DNDEBUG` | Release variant. |
+
+Bridge arguments select source/build/package paths, configuration, exact tool executables, BDS root, UCRT compatibility archive and repeated ID=PATH dependency bindings. Native acceptance after the MemoryBarrier correction remains pending.

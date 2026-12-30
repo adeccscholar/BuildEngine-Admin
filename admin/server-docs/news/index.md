@@ -8,6 +8,12 @@ A chronological engineering account of BuildEngine's growth from an August BCC64
 
 ## Timeline (newest first)
 
+- **[2026-12-30 — VideoDubb: native AI inference, audio processing and live translation](/news/2026-12-30/)**
+
+- **[2026-12-29 — BuildEngine Server and Package Manager: verified installation and application deployment](/news/2026-12-29/)**
+
+- **[2026-12-24 — BuildEngine: independent work and reliable diagnostics](/news/2026-12-24/)**
+
 - **[2026-12-22 — Boost 1.93.0 joins BuildEngine](/news/2026-12-22/)** — Parallel Boost versions, Int128, header-only Container and native consumer integration.
 
 - **[2026-12-15 — Preserving Community Edition compatibility](/news/2026-12-15/)** — Production runtime compatibility decision and separate patched test workstation.
