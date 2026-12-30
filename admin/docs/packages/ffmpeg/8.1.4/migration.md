@@ -204,3 +204,5 @@ FFmpeg 8.1.4 `ffbuild/library.mak` writes object lists to `$@.objs`. The native 
 ## GNU Make object-list creation
 
 The subsequent native log established that the `.objs` file was missing before BCC64X was invoked. Replace the upstream shell `echo` redirection with GNU Make 4.4.1's built-in `file` function, retaining deferred expansion inside `RULES`. The XML contract checks and applies the version-local patch to each configured variant copy before Make starts. This avoids passing the complete object list through a Windows shell command line. No new script is introduced; the existing link bridge is retained pending native validation. The precise shell failure mechanism is not independently established.
+
+The response list is now generated before Windows export definition creation and reused by upstream makedef and the DLL link. The existing makedef accepts an @response argument for its managed LLVM archiver; symbol extraction and filtering remain unchanged. No additional script is introduced. Native validation remains pending.

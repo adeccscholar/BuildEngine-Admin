@@ -10,12 +10,48 @@ diff --git a/ffbuild/library.mak b/ffbuild/library.mak
  	$(AR) $(ARFLAGS) $(AR_O) @$@.objs
  else
  	$(AR) $(ARFLAGS) $(AR_O) $^
-@@ -73,7 +73,7 @@
+@@ -73,7 +73,8 @@
  $(SUBDIR)$(SLIBNAME_WITH_MAJOR): $(OBJS) $(SHLIBOBJS) $(SUBDIR)lib$(NAME).ver
- 	$(SLIB_CREATE_DEF_CMD)
+-	$(SLIB_CREATE_DEF_CMD)
  ifeq ($(RESPONSE_FILES),yes)
--	$(Q)echo $$(filter %.o,$$^) > $$@.objs
-+	$$(file >$$@.objs,$$(filter %.o,$$^))
+-	$(Q)echo $(filter %.o,$^) > $@.objs
++	$(file >$@.objs,$(filter %.o,$^))
++	$(if $(findstring compat/windows/makedef,$(SLIB_CREATE_DEF_CMD)),$(subst $(OBJS),@$@.objs,$(SLIB_CREATE_DEF_CMD)),$(SLIB_CREATE_DEF_CMD))
  	$$(call LINK,$$(call $(NAME)LINK_SO_ARGS) $$(LD_O) @$$@.objs $$(call $(NAME)LINK_EXTRA))
  else
- 	$$(call LINK,$$(call $(NAME)LINK_SO_ARGS) $$(LD_O) $$(filter %.o,$$^) $$(call $(NAME)LINK_EXTRA))
++	$(SLIB_CREATE_DEF_CMD)
+ 	$(call LINK,$(call $(NAME)LINK_SO_ARGS) $(LD_O) $(filter %.o,$^) $(call $(NAME)LINK_EXTRA))
+diff --git a/compat/windows/makedef b/compat/windows/makedef
+--- a/compat/windows/makedef
++++ b/compat/windows/makedef
+@@ -39,8 +39,19 @@
+ for object in "$@"; do
+-    if [ ! -f "$object" ]; then
++    case "$object" in
++    @*)
++        response=${object#@}
++        if [ ! -s "$response" ] || [ -z "$AR" ]; then
++            echo "Missing object response or archiver: $response" >&2
++            exit 1
++        fi
++        ;;
++    *)
++        if [ ! -f "$object" ]; then
+         echo "Object does not exist: ${object}" >&2
+         exit 1
+-    fi
++        fi
++        ;;
++    esac
+ done
+ 
+ # Create a lib temporarily to dump symbols from.
+@@ -51,7 +62,7 @@
+ trap 'rm -f -- $libname' EXIT
+ 
+ if [ -n "$AR" ]; then
+-    $AR rcs ${libname} $@ >/dev/null
++    $AR rcs "${libname}" "$@" >/dev/null
+ else
+     machine_flag=""
+     case "$LDFLAGS" in
