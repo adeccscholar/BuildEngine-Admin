@@ -22312,7 +22312,7 @@
          <extract format="libarchive" root="libsndfile-1.2.2">
             <require path="CMakeLists.txt"/>
             <require path="COPYING"/>
-            <require path="src\sndfile.h.in"/>
+            <require path="include\sndfile.h"/>
          </extract>
       </source>
       <build testsAffectBuild="false">
