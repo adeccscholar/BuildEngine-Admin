@@ -22569,7 +22569,7 @@
       </publish>
 
    </library>
-   <library id="shaderc" version="2026.4" category="graphics" timestamp="2026-12-30T20:01:00Z">
+   <library id="shaderc" version="2026.4" category="graphics" timestamp="2026-12-30T20:05:00Z">
       <dependency library="glslang" version="16.7.0"/>
       <dependency library="spirv-tools" version="2026.4"/>
       <dependency library="spirv-headers" version="v1.202609.0"/>
@@ -22606,8 +22606,7 @@
          <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
          <argument value="-DPython_EXECUTABLE:FILEPATH={Tool:python}"/>
          <argument value="-Dglslang_DIR:PATH={DependencyRoot:glslang}\lib\Win64x\{Configuration}\cmake\glslang"/>
-         <argument value="-DSPIRV-Tools_DIR:PATH={DependencyRoot:spirv-tools}\lib\Win64x\{Configuration}\cmake\SPIRV-Tools"/>
-         <argument value="-DSPIRV-Tools-opt_DIR:PATH={DependencyRoot:spirv-tools}\lib\Win64x\{Configuration}\cmake\SPIRV-Tools-opt"/>
+         <argument value="-DBUILDENGINE_SPIRV_TOOLS_ROOT:PATH={DependencyRoot:spirv-tools}"/>
          <argument value="-DBUILDENGINE_GLSLANG_INCLUDE:PATH={DependencyRoot:glslang}\include"/>
          <argument value="-DBUILDENGINE_SPIRV_HEADERS_ROOT:PATH={DependencyRoot:spirv-headers}"/>
          <argument value="-DSHADERC_SKIP_TESTS:BOOL=ON"/>

@@ -1,13 +1,40 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -135,11 +135,20 @@
+@@ -135,11 +135,47 @@
  
  # Configure subdirectories.
  # We depend on these for later projects, so they should come first.
 -add_subdirectory(third_party)
-+find_package(SPIRV-Tools CONFIG REQUIRED PATHS "${SPIRV-Tools_DIR}" NO_DEFAULT_PATH)
-+find_package(SPIRV-Tools-opt CONFIG REQUIRED PATHS "${SPIRV-Tools-opt_DIR}" NO_DEFAULT_PATH)
++foreach(_adecc_target IN ITEMS SPIRV-Tools SPIRV-Tools-opt)
++  set(_adecc_config "")
++  foreach(_adecc_candidate IN ITEMS
++      "${BUILDENGINE_SPIRV_TOOLS_ROOT}/${_adecc_target}/cmake"
++      "${BUILDENGINE_SPIRV_TOOLS_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/cmake/${_adecc_target}")
++    if(EXISTS "${_adecc_candidate}/${_adecc_target}Config.cmake")
++      set(_adecc_config "${_adecc_candidate}")
++      break()
++    endif()
++  endforeach()
++  if(_adecc_config STREQUAL "")
++    message(FATAL_ERROR "Missing managed ${_adecc_target} CMake config")
++  endif()
++  set("${_adecc_target}_DIR" "${_adecc_config}" CACHE PATH "Exact BuildEngine SPIRV package" FORCE)
++  find_package(${_adecc_target} CONFIG REQUIRED PATHS "${_adecc_config}" NO_DEFAULT_PATH)
++  if(NOT TARGET ${_adecc_target})
++    message(FATAL_ERROR "Missing managed target ${_adecc_target}")
++  endif()
++  get_target_property(_adecc_type ${_adecc_target} TYPE)
++  if(NOT _adecc_type STREQUAL "SHARED_LIBRARY")
++    message(FATAL_ERROR "Shaderc requires dynamic ${_adecc_target}")
++  endif()
++  string(TOUPPER "${CMAKE_BUILD_TYPE}" _adecc_variant)
++  get_target_property(_adecc_dll ${_adecc_target} "IMPORTED_LOCATION_${_adecc_variant}")
++  get_target_property(_adecc_implib ${_adecc_target} "IMPORTED_IMPLIB_${_adecc_variant}")
++  if(NOT EXISTS "${_adecc_dll}" OR NOT EXISTS "${_adecc_implib}")
++    message(FATAL_ERROR "Missing managed ${_adecc_target} variant artifacts")
++  endif()
++endforeach()
 +find_package(glslang CONFIG REQUIRED PATHS "${glslang_DIR}" NO_DEFAULT_PATH)
 +add_library(glslang ALIAS glslang::glslang)
 +add_library(SPIRV ALIAS glslang::SPIRV)
@@ -24,7 +51,7 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
  if(${SHADERC_ENABLE_EXAMPLES})
      add_subdirectory(examples)
  endif()
-@@ -173,5 +182,4 @@
+@@ -173,5 +209,4 @@
  endfunction()
  
  define_pkg_config_file(shaderc -lshaderc_shared)
