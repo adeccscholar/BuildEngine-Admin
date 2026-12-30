@@ -10,7 +10,7 @@ diff --git a/src/ggml-vulkan/CMakeLists.txt b/src/ggml-vulkan/CMakeLists.txt
 +# BuildEngine: use the installed shared Shaderc and SPIRV-Tools packages.
 +add_library(ggml-vulkan::shaderc INTERFACE IMPORTED)
 +set_target_properties(ggml-vulkan::shaderc PROPERTIES
-+    INTERFACE_INCLUDE_DIRECTORIES "${BUILDENGINE_SHADERC_ROOT}/include;${BUILDENGINE_SPIRV_TOOLS_ROOT}/include"
++    INTERFACE_INCLUDE_DIRECTORIES "${BUILDENGINE_SHADERC_ROOT}/include;${BUILDENGINE_SPIRV_TOOLS_ROOT}/include;${BUILDENGINE_SPIRV_HEADERS_ROOT}/include"
 +    INTERFACE_COMPILE_DEFINITIONS SHADERC_SHAREDLIB
 +    INTERFACE_LINK_LIBRARIES "${BUILDENGINE_SHADERC_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/libshaderc_shared.lib;${BUILDENGINE_SPIRV_TOOLS_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/libSPIRV-Tools-shared.lib")
  

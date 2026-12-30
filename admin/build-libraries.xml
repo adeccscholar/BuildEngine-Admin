@@ -22427,10 +22427,11 @@
          <argument value="-DLIBSNDFILE_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="ggml" version="1.3.0" category="ai" timestamp="2026-12-30T21:00:00Z">
+   <library id="ggml" version="1.3.0" category="ai" timestamp="2026-12-30T21:01:00Z">
       <dependency library="shaderc" version="2026.4"/>
       <dependency library="glslang" version="16.7.0"/>
       <dependency library="spirv-tools" version="2026.4"/>
+      <dependency library="spirv-headers" version="v1.202609.0"/>
       <dependency library="vulkan-loader" version="1.4.370"/>
       <dependency library="vulkan-headers" version="1.4.370"/>
       <metadata artifactType="shared" name="ggml" supplier="ggml.org contributors" homepage="https://github.com/ggml-org/ggml" description="Native tensor inference with CPU and Vulkan backends and managed shared shader dependencies." licenseSignal="green">
@@ -22471,6 +22472,7 @@
          <argument value="-DGGML_VULKAN_SHADERC_SHARED:BOOL=OFF"/>
          <argument value="-DBUILDENGINE_SHADERC_ROOT:PATH={DependencyRoot:shaderc}"/>
          <argument value="-DBUILDENGINE_SPIRV_TOOLS_ROOT:PATH={DependencyRoot:spirv-tools}"/>
+         <argument value="-DBUILDENGINE_SPIRV_HEADERS_ROOT:PATH={DependencyRoot:spirv-headers}"/>
          <argument value="-DVulkan_INCLUDE_DIR:PATH={DependencyRoot:vulkan-headers}\include"/>
          <argument value="-DVulkan_LIBRARY:FILEPATH={DependencyRoot:vulkan-loader}\lib\Win64x\{Configuration}\vulkan-1.lib"/>
          <argument value="-DGGML_CUDA:BOOL=OFF"/>
