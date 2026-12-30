@@ -7,4 +7,4 @@ add_executable(ggml-consumer main.cpp)
 target_compile_features(ggml-consumer PRIVATE cxx_std_23)
 target_include_directories(ggml-consumer PRIVATE "${GGML_PACKAGE_ROOT}/include")
 target_link_libraries(ggml-consumer PRIVATE
-   "${GGML_PACKAGE_ROOT}/lib/Win64x/Release/ggml-base.lib")
+   "${GGML_PACKAGE_ROOT}/lib/Win64x/Release/libggml-base.lib")
