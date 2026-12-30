@@ -1,5 +1,7 @@
 #include <pocketfft_hdronly.h>
+#include <algorithm>
 #include <array>
+#include <ranges>
 #include <cmath>
 #include <complex>
 #include <print>
