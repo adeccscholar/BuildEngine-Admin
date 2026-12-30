@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.31)
+project(buildengine_shaderc_consumer LANGUAGES CXX)
+add_executable(shaderc-consumer main.cpp)
+target_compile_features(shaderc-consumer PRIVATE cxx_std_23)
+target_compile_definitions(shaderc-consumer PRIVATE SHADERC_SHAREDLIB)
+target_include_directories(shaderc-consumer PRIVATE "${SHADERC_PACKAGE_ROOT}/include")
+target_link_libraries(shaderc-consumer PRIVATE "${SHADERC_PACKAGE_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/libshaderc_shared.lib")

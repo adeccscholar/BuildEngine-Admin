@@ -1,0 +1,39 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -138,1 +138,10 @@
+-add_subdirectory(third_party)
++find_package(SPIRV-Tools CONFIG REQUIRED PATHS "${SPIRV-Tools_DIR}" NO_DEFAULT_PATH)
++find_package(SPIRV-Tools-opt CONFIG REQUIRED PATHS "${SPIRV-Tools-opt_DIR}" NO_DEFAULT_PATH)
++find_package(glslang CONFIG REQUIRED PATHS "${glslang_DIR}" NO_DEFAULT_PATH)
++add_library(glslang ALIAS glslang::glslang)
++add_library(SPIRV ALIAS glslang::SPIRV)
++if(NOT TARGET SPIRV-Tools)
++  add_library(SPIRV-Tools ALIAS SPIRV-Tools-shared)
++endif()
++set(glslang_SOURCE_DIR "${BUILDENGINE_GLSLANG_INCLUDE}/glslang")
++set(SPIRV-Headers_SOURCE_DIR "${BUILDENGINE_SPIRV_HEADERS_ROOT}")
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -142,1 +142,1 @@
+-add_subdirectory(glslc)
++# BuildEngine publishes the shared library only.
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -176,2 +176,1 @@
+-define_pkg_config_file(shaderc_static "-lshaderc ${EXTRA_STATIC_PKGCONFIG_LIBS} -lshaderc_util")
+-define_pkg_config_file(shaderc_combined -lshaderc_combined)
++# No static product metadata.
+--- a/libshaderc/CMakeLists.txt
++++ b/libshaderc/CMakeLists.txt
+@@ -57,1 +57,1 @@
+-  install(TARGETS shaderc shaderc_shared
++  install(TARGETS shaderc_shared
+--- a/libshaderc/CMakeLists.txt
++++ b/libshaderc/CMakeLists.txt
+@@ -97,5 +97,1 @@
+-shaderc_combine_static_lib(shaderc_combined shaderc)
+-
+-if(SHADERC_ENABLE_INSTALL)
+-  install(TARGETS shaderc_combined DESTINATION ${CMAKE_INSTALL_LIBDIR})
+-endif(SHADERC_ENABLE_INSTALL)
++# No combined static product.

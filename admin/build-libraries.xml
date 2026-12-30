@@ -22569,4 +22569,79 @@
       </publish>
 
    </library>
+   <library id="shaderc" version="2026.4" category="graphics" timestamp="2026-12-30T20:00:00Z">
+      <dependency library="glslang" version="16.7.0"/>
+      <dependency library="spirv-tools" version="2026.4"/>
+      <dependency library="spirv-headers" version="v1.202609.0"/>
+      <metadata artifactType="shared" name="Shaderc" supplier="Google" homepage="https://github.com/google/shaderc" description="GLSL to SPIR-V shader compilation library" licenseSignal="green">
+         <license name="Apache License 2.0" spdx="Apache-2.0" file="licenses\shaderc\LICENSE"/>
+      </metadata>
+      <security><repository url="https://github.com/google/shaderc.git" commit="b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc"/></security>
+      <source>
+         <download url="https://codeload.github.com/google/shaderc/tar.gz/b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc" archive="shaderc-2026.4.tar.gz" sha256="b0f73c2f50df5f24e78fae6d04f1e95131c65ea3ea13fd8998a317a5d632a51f"/>
+         <extract format="libarchive" root="shaderc-b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc">
+            <require path="CMakeLists.txt"/>
+            <require path="libshaderc\include\shaderc\shaderc.h"/>
+            <require path="LICENSE"/>
+         </extract>
+         <copy source="{BuildFileDir}\patches\shaderc\2026.4\managed-dependencies.patch" target="{Workspace}\.buildengine\patches\managed-dependencies.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="apply-managed-dependencies" executable="{Tool:cmake}" workingDirectory="{Workspace}" showOutput="false">
+            <argument value="-DGIT_EXECUTABLE:FILEPATH={Tool:git}"/>
+            <argument value="-DSOURCE_ROOT:PATH={Workspace}"/>
+            <argument value="-DPATCH_FILE:FILEPATH={Workspace}\.buildengine\patches\managed-dependencies.patch"/>
+            <argument value="-P"/>
+            <argument value="{BuildFileDir}\cmake\packages\ApplyIdempotentSourcePatch.cmake"/>
+         </execute>
+      </source>
+      <build testsAffectBuild="false">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DPython_EXECUTABLE:FILEPATH={Tool:python}"/>
+         <argument value="-Dglslang_DIR:PATH={DependencyRoot:glslang}\lib\Win64x\{Configuration}\cmake\glslang"/>
+         <argument value="-DSPIRV-Tools_DIR:PATH={DependencyRoot:spirv-tools}\lib\Win64x\{Configuration}\cmake\SPIRV-Tools"/>
+         <argument value="-DSPIRV-Tools-opt_DIR:PATH={DependencyRoot:spirv-tools}\lib\Win64x\{Configuration}\cmake\SPIRV-Tools-opt"/>
+         <argument value="-DBUILDENGINE_GLSLANG_INCLUDE:PATH={DependencyRoot:glslang}\include"/>
+         <argument value="-DBUILDENGINE_SPIRV_HEADERS_ROOT:PATH={DependencyRoot:spirv-headers}"/>
+         <argument value="-DSHADERC_SKIP_TESTS:BOOL=ON"/>
+         <argument value="-DSHADERC_SKIP_EXAMPLES:BOOL=ON"/>
+         <argument value="-DSHADERC_SKIP_EXECUTABLES:BOOL=ON"/>
+         <argument value="-DSHADERC_SKIP_COPYRIGHT_CHECK:BOOL=ON"/>
+         <argument value="-DSHADERC_ENABLE_HLSL:BOOL=OFF"/>
+         <argument value="-DSHADERC_ENABLE_WERROR_COMPILE:BOOL=OFF"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/></variant>
+         <install>
+            <perVariant>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\shaderc_shared.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libshaderc_shared.lib"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\LICENSE" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\shaderc\LICENSE" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\shaderc\shaderc.h"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" names="libshaderc_shared.lib"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" names="shaderc_shared.dll"/>
+      </publish>
+      <smoke id="consumer" scope="package" source="smokes\shaderc\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="shaderc-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release;{DependencyRoot:glslang}\bin\Win64x\Release;{DependencyRoot:spirv-tools}\bin\Win64x\Release;{ENV:PATH}"/>
+         <argument value="-DSHADERC_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+      </smoke>
+   </library>
 </buildLibraries>
