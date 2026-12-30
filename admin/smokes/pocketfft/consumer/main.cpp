@@ -16,6 +16,7 @@ int main() {
    bool const bPassed=std::ranges::all_of(arrSpectrum,[](std::complex<double> const& theValue) {
       return std::abs(theValue-std::complex<double>{1.0,0.0})<1e-10;
    });
+   std::println("SMOKE|CHECK|functional|{}|pocketfft impulse FFT",bPassed?"PASS":"FAIL");
    std::println("SMOKE|RESULT|{}|pocketfft impulse FFT",bPassed?"PASS":"FAIL");
    return bPassed?0:1;
 }
