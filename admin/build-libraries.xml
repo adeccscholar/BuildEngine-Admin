@@ -22185,7 +22185,37 @@
          <argument value="-DPOCKETFFT_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
+   <library id="signalsmith-linear" version="7bb1c8f36794" category="audio" timestamp="2026-12-30T01:46:00Z">
+      <metadata artifactType="interface" name="signalsmith-linear" supplier="Signalsmith Audio contributors" homepage="https://github.com/Signalsmith-Audio/linear" description="Pinned native Signalsmith FFT/STFT header dependency used by Signalsmith Stretch." licenseSignal="green">
+         <license name="MIT License" spdx="MIT" file="licenses\signalsmith-linear\LICENSE.txt"/>
+      </metadata>
+      <security><repository url="https://github.com/Signalsmith-Audio/linear.git" commit="7bb1c8f36794d6980080ce817c91f8da8fe56a66"/></security>
+      <source>
+         <download url="https://github.com/Signalsmith-Audio/linear/archive/7bb1c8f36794d6980080ce817c91f8da8fe56a66.tar.gz" archive="signalsmith-linear-7bb1c8f36794d6980080ce817c91f8da8fe56a66.tar.gz"/>
+         <extract format="libarchive" root="linear-7bb1c8f36794d6980080ce817c91f8da8fe56a66">
+            <require path="stft.h"/>
+            <require path="fft.h"/>
+            <require path="LICENSE.txt"/>
+         </extract>
+      </source>
+      <install>
+         <copy source="{Workspace}\stft.h" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\signalsmith-linear\stft.h" overwrite="true"/>
+         <copy source="{Workspace}\fft.h" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\signalsmith-linear\fft.h" overwrite="true"/>
+         <copy source="{Workspace}\LICENSE.txt" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\signalsmith-linear\LICENSE.txt" overwrite="true"/>
+         <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\signalsmith-linear\stft.h"/>
+         <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\signalsmith-linear\fft.h"/>
+      </install>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+      </publish>
+      <smoke id="consumer" scope="package" source="smokes\signalsmith-linear\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="signalsmith-linear-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-DSIGNALSMITH_LINEAR_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+      </smoke>
+   </library>
    <library id="signalsmith-stretch" version="88061fd4eda5" category="audio" timestamp="2026-12-30T01:45:00Z">
+      <dependency library="signalsmith-linear" version="7bb1c8f36794"/>
       <metadata artifactType="interface" name="signalsmith-stretch" supplier="Signalsmith Audio contributors" homepage="https://github.com/Signalsmith-Audio/signalsmith-stretch" description="Header-only pitch-preserving native audio time stretching; pinned upstream tree; only the self-contained root header is installed." licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\signalsmith-stretch\LICENSE.txt"/>
       </metadata>
@@ -22210,6 +22240,7 @@
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
          <argument value="-DSIGNALSMITH_STRETCH_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DSIGNALSMITH_LINEAR_PACKAGE_ROOT:PATH={DependencyRoot:signalsmith-linear}"/>
       </smoke>
    </library>
 </buildLibraries>
