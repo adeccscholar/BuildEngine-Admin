@@ -192,3 +192,7 @@ contract declarations as completed native build evidence.
 | `--disable-debug --extra-cflags=-DNDEBUG` | Release variant. |
 
 Bridge arguments select source/build/package paths, configuration, exact tool executables, BDS root, UCRT compatibility archive and repeated ID=PATH dependency bindings. Native acceptance after the MemoryBarrier correction remains pending.
+
+## Native Make recipe shell
+
+Both build and install run through the managed Git Bash and `make-bcc64x.sh`, which invokes the exact managed Strawberry Perl GNU Make and DLLTool. The absolute Bash `SHELL` and `.SHELLFLAGS=-o pipefail -c` force POSIX recipe execution instead of the native direct-exec shortcut (which failed on `printf`). Installation directory overrides are normalized to forward-slash Windows paths. Build parallelism uses the existing `BuildJobs` variable; install remains serial. Output is retained in the action log, not streamed to the console. Native acceptance remains pending.

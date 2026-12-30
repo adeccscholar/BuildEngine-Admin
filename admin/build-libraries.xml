@@ -22818,7 +22818,7 @@
          <argument value="-DSHADERC_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="ffmpeg" version="8.1.4" category="multimedia" timestamp="2026-12-30T15:11:00Z">
+   <library id="ffmpeg" version="8.1.4" category="multimedia" timestamp="2026-12-30T15:28:36Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="bzip2" version="1.0.8"/>
       <dependency library="xz" version="5.8.5"/>
@@ -22892,9 +22892,12 @@
             <argument value="--dependency=openjpeg={DependencyRoot:openjpeg}"/>
             <argument value="--dependency=libxml2={DependencyRoot:libxml2}"/>
          </execute>
-         <target name="build" type="gmake" showOutput="false" executable="{ToolDir:perl}\c\bin\gmake.exe" parallel="true" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source">
-            <argument value="SHELL=sh.exe"/>
-            <argument value="DLLTOOL=dlltool.exe"/>
+         <target name="build" type="gmake" showOutput="false" executable="{Tool:bash}" parallel="false" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source">
+            <argument value="{BuildFileDir}\programs\ffmpeg\make-bcc64x.sh"/>
+            <argument value="{ToolDir:perl}\c\bin\gmake.exe"/>
+            <argument value="{Tool:bash}"/>
+            <argument value="{ToolDir:perl}\c\bin\dlltool.exe"/>
+            <argument value="-j{BuildJobs}"/>
             <argument value="all"/>
          </target>
          <execute name="ffmpeg-version" test="true" executable="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source\ffmpeg.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source" showOutput="false">
@@ -22915,9 +22918,11 @@
                   <argument value="-rf"/>
                   <argument value="{BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
                </execute>
-               <target name="install" type="gmake" showOutput="false" executable="{ToolDir:perl}\c\bin\gmake.exe" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source">
-                  <argument value="SHELL=sh.exe"/>
-                  <argument value="DLLTOOL=dlltool.exe"/>
+               <target name="install" type="gmake" showOutput="false" executable="{Tool:bash}" parallel="false" workingDirectory="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}\source">
+                  <argument value="{BuildFileDir}\programs\ffmpeg\make-bcc64x.sh"/>
+                  <argument value="{ToolDir:perl}\c\bin\gmake.exe"/>
+                  <argument value="{Tool:bash}"/>
+                  <argument value="{ToolDir:perl}\c\bin\dlltool.exe"/>
                   <argument value="BINDIR={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin"/>
                   <argument value="SHLIBDIR={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\bin"/>
                   <argument value="LIBDIR={BuildRoot}\stage\packages\{LibraryId}\{LibraryVersion}\{Configuration}\lib"/>
