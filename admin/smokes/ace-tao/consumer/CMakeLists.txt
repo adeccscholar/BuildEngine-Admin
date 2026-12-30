@@ -8,10 +8,16 @@ if(NOT DEFINED ACE_TAO_PACKAGE_ROOT OR NOT IS_DIRECTORY "${ACE_TAO_PACKAGE_ROOT}
    message(FATAL_ERROR "ACE_TAO_PACKAGE_ROOT must select the installed ACE/TAO package")
 endif()
 get_filename_component(ACE_TAO_PACKAGE_ROOT "${ACE_TAO_PACKAGE_ROOT}" REALPATH)
+# Historical ACE 8.0.6 package layout, confirmed by its install logs.
+set(_ace_tao_arch Win64x)
+get_filename_component(_ace_tao_version "${ACE_TAO_PACKAGE_ROOT}" NAME)
+if(_ace_tao_version STREQUAL "8.0.6")
+   set(_ace_tao_arch win64)
+endif()
 set(_ace_tao_include "${ACE_TAO_PACKAGE_ROOT}/include")
-set(_ace_tao_lib "${ACE_TAO_PACKAGE_ROOT}/lib/Win64x/Release")
-set(_ace_tao_tool "${ACE_TAO_PACKAGE_ROOT}/tools/bin/Win64x/Release")
-set(_ace_tao_service "${ACE_TAO_PACKAGE_ROOT}/services/bin/Win64x/Release/tao_cosnaming.exe")
+set(_ace_tao_lib "${ACE_TAO_PACKAGE_ROOT}/lib/${_ace_tao_arch}/Release")
+set(_ace_tao_tool "${ACE_TAO_PACKAGE_ROOT}/tools/bin/${_ace_tao_arch}/Release")
+set(_ace_tao_service "${ACE_TAO_PACKAGE_ROOT}/services/bin/${_ace_tao_arch}/Release/tao_cosnaming.exe")
 foreach(_ace_tao_required
    "${_ace_tao_include}/ace/ACE.h"
    "${_ace_tao_include}/tao/corba.h"

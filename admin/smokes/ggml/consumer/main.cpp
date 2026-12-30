@@ -4,6 +4,7 @@
 #include <ggml-cpu.h>
 #include <ggml-vulkan.h>
 #include <array>
+#include <cstdio>
 #include <memory>
 #include <print>
 
@@ -33,6 +34,10 @@ bool CheckBackend(ggml_backend_t aBackend) {
 }
 
 int main() {
+   ggml_log_set([](ggml_log_level aLevel, char const* szMessage, void*) {
+      if (aLevel == GGML_LOG_LEVEL_ERROR || aLevel == GGML_LOG_LEVEL_WARN)
+         std::print(stderr, "{}", szMessage);
+      }, nullptr);
    bool const bCpu = CheckBackend(ggml_backend_cpu_init());
    std::println("SMOKE|CHECK|cpu|{}|CPU tensor addition", bCpu ? "PASS" : "FAIL");
    int const iDevices = ggml_backend_vk_get_device_count();
