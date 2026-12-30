@@ -196,3 +196,7 @@ Bridge arguments select source/build/package paths, configuration, exact tool ex
 ## Native Make recipe shell
 
 Both build and install run through the managed Git Bash and `make-bcc64x.sh`, which invokes the exact managed Strawberry Perl GNU Make and DLLTool. The absolute Bash `SHELL` and `.SHELLFLAGS=-o pipefail -c` force POSIX recipe execution instead of the native direct-exec shortcut (which failed on `printf`). Installation directory overrides are normalized to forward-slash Windows paths. Build parallelism uses the existing `BuildJobs` variable; install remains serial. Output is retained in the action log, not streamed to the console. Native acceptance remains pending.
+
+## BCC64X driver response files
+
+FFmpeg 8.1.4 `ffbuild/library.mak` writes object lists to `$@.objs`. The native link failed when LLD received the literal nested `@libavcodec/avcodec-62.dll.objs`. The link bridge now validates and expands those object lists into one complete BCC64X driver response file, using GNU/Clang quoting and forward-slash object paths as in the existing OpenSSL integration. The driver receives only the outer response argument; dynamic RTL and explicit import library mapping remain unchanged. No response list is expanded onto the Windows process command line. Native validation is pending.

@@ -22818,7 +22818,7 @@
          <argument value="-DSHADERC_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="ffmpeg" version="8.1.4" category="multimedia" timestamp="2026-12-30T15:28:36Z">
+   <library id="ffmpeg" version="8.1.4" category="multimedia" timestamp="2026-12-30T15:50:33Z">
       <dependency library="zlib" version="1.4"/>
       <dependency library="bzip2" version="1.0.8"/>
       <dependency library="xz" version="5.8.5"/>

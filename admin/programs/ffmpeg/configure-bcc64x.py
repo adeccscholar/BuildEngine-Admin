@@ -14,6 +14,7 @@ import re
 import shlex
 import shutil
 import subprocess
+import sys
 
 
 def require_file(path):
@@ -184,11 +185,16 @@ def configure(args):
     ]
     for name, file in imports.items():
         link.append(f'    -l:{name}) set -- "$@" {shell_path(file)} ;;')
+    # FFmpeg emits a plain @file containing object names. BCC64X must
+    # consume a complete driver response, not forward a nested @file to LLD.
+    # Use the established GNU tokenization and forward-slash path convention.
+    shutil.copyfile(Path(__file__).with_name("link-bcc64x.py"),
+                    support / "link-bcc64x.py")
     link += [
         '    *) set -- "$@" "$arg" ;;',
         '  esac',
         'done',
-        f'exec {shell_path(bcc)} --rsp-quoting=windows "$mode" -tR "$@" {shell_path(compat)}',
+        f'exec {shell_path(Path(sys.executable))} .buildengine/link-bcc64x.py {shell_path(bcc)} "$mode" -tR "$@" {shell_path(compat)}',
     ]
     write_script(support / "link", link)
 
