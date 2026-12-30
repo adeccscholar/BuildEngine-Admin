@@ -18205,6 +18205,66 @@
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
    </library>
+   <library id="glslang" version="16.7.0" category="graphics" timestamp="2026-12-30T03:37:58Z">
+      <dependency library="spirv-tools" version="2026.4"/>
+      <metadata artifactType="shared" name="glslang" supplier="Khronos Group" homepage="https://github.com/KhronosGroup/glslang" description="GLSL/HLSL to SPIR-V compiler, validator and libraries" licenseSignal="green">
+         <license name="BSD 3-Clause" spdx="BSD-3-Clause" file="licenses\glslang\LICENSE.txt"/>
+      </metadata>
+      <security><repository url="https://github.com/KhronosGroup/glslang.git" ref="16.7.0"/></security>
+      <source>
+         <download url="https://github.com/KhronosGroup/glslang/archive/refs/tags/16.7.0.tar.gz" archive="glslang-16.7.0.tar.gz"/>
+         <extract format="libarchive" root="glslang-16.7.0">
+            <require path="CMakeLists.txt"/>
+            <require path="glslang\Public\ShaderLang.h"/>
+            <require path="LICENSE.txt"/>
+         </extract>
+      </source>
+      <build testsAffectBuild="false">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="CB_WINDOWS_RC" value="{Tool:windows-rc}"/>
+         <argument value="-DPython3_EXECUTABLE:FILEPATH={Tool:python}"/><argument value="-G"/><argument value="Ninja"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DGLSLANG_ENABLE_INSTALL:BOOL=ON"/>
+         <argument value="-DGLSLANG_TESTS:BOOL=OFF"/>
+         <argument value="-DENABLE_SPIRV:BOOL=ON"/>
+         <argument value="-DENABLE_OPT:BOOL=ON"/>
+         <argument value="-DALLOW_EXTERNAL_SPIRV_TOOLS:BOOL=ON"/>
+         <argument value="-DSPIRV-Tools-opt_DIR:PATH={DependencyRoot:spirv-tools}\lib\Win64x\{Configuration}\cmake\SPIRV-Tools-opt"/>
+         <argument value="-DENABLE_HLSL:BOOL=ON"/>
+         <argument value="-DENABLE_GLSLANG_BINARIES:BOOL=OFF"/>
+         <argument value="-DBUILD_EXTERNAL:BOOL=OFF"/>
+         <argument value="-DBUILD_WERROR:BOOL=OFF"/>
+         <argument value="-DENABLE_PCH:BOOL=OFF"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/></variant>
+         <install>
+            <perVariant>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}" kind="directory"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}" kind="directory"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\glslang\Public\ShaderLang.h"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\LICENSE.txt" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\glslang\LICENSE.txt" overwrite="true"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" optional="false"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
+      </publish>
+   </library>
    <library id="spirv-tools" version="2026.4" category="graphics" timestamp="2026-11-26T22:30:00Z">
       <dependency library="spirv-headers" version="v1.202609.0"/>
       <metadata name="SPIRV-Tools" supplier="Khronos Group" homepage="https://github.com/KhronosGroup/SPIRV-Tools" description="SPIR-V assembler, validator, optimizer and associated libraries" licenseSignal="green">
