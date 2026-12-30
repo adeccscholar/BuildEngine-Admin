@@ -22569,7 +22569,7 @@
       </publish>
 
    </library>
-   <library id="shaderc" version="2026.4" category="graphics" timestamp="2026-12-30T20:06:00Z">
+   <library id="shaderc" version="2026.4" category="graphics" timestamp="2026-12-30T20:07:00Z">
       <dependency library="glslang" version="16.7.0"/>
       <dependency library="spirv-tools" version="2026.4"/>
       <dependency library="spirv-headers" version="v1.202609.0"/>
@@ -22634,7 +22634,7 @@
       <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
          <tree source="include" target="include"/>
          <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" names="libshaderc_shared.lib"/>
-         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" names="shaderc_shared.dll"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" names="libshaderc_shared.dll"/>
       </publish>
       <smoke id="consumer" scope="package" source="smokes\shaderc\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="shaderc-consumer.exe">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
