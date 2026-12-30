@@ -5695,7 +5695,7 @@
       <environment name="CB_BDS" value="{BDS}"/>
       <!-- Isolate this version's ACE/TAO DLLs and tools from globally installed versions. -->
       <environment name="ACE_TAO_NAMING_SERVICE" value="{ExtensionInstallRoot}\services\bin\win64\Release\tao_cosnaming.exe"/>
-      <environment name="PATH" value="{ExtensionInstallRoot}\bin\win64\Release;{ExtensionInstallRoot}\tools\bin\win64\Release;{ExtensionInstallRoot}\services\bin\win64\Release;{DependencyRoot:openssl}\bin\Win64x\Release;{DependencyRoot:xerces-c}\bin\Win64x\Release;{DependencyRoot:zlib}\bin\Win64x\Release;{BDS}\bin64;{ENV:SystemRoot}\System32;{ENV:SystemRoot}"/>
+      <environment name="PATH" value="{ExtensionInstallRoot}\bin\Win64x\Release;{ExtensionInstallRoot}\tools\bin\win64\Release;{ExtensionInstallRoot}\services\bin\win64\Release;{DependencyRoot:openssl}\bin\Win64x\Release;{DependencyRoot:xerces-c}\bin\Win64x\Release;{DependencyRoot:zlib}\bin\Win64x\Release;{BDS}\bin64;{ENV:SystemRoot}\System32;{ENV:SystemRoot}"/>
       <argument value="-DACE_TAO_PACKAGE_ROOT:PATH={ExtensionInstallRoot}"/>
    </smoke>
    
