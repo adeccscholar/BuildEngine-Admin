@@ -22438,7 +22438,7 @@
          <argument value="-DGGML_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="llama.cpp" version="1.2.0" category="ai" timestamp="2026-12-30T03:00:57Z">
+   <library id="llama.cpp" version="1.2.0" category="ai" timestamp="2026-12-30T03:22:08Z">
       <dependency library="ggml" version="1.3.0"/>
       <metadata artifactType="shared" name="llama.cpp" supplier="ggml.org contributors" homepage="https://github.com/ggml-org/llama.cpp" description="Native language model inference using the shared ggml package." licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\llama.cpp\LICENSE"/>
@@ -22452,6 +22452,14 @@
             <require path="include\llama.h"/>
             <require path="LICENSE"/>
          </extract>
+         <copy source="{BuildFileDir}\patches\llama.cpp\1.2.0\bcc64x-complete-kpool-layout.patch" target="{Workspace}\.buildengine\patches\bcc64x-complete-kpool-layout.patch" overwrite="true" preserveCurrentArtifact="true"/>
+         <execute name="apply-bcc64x-complete-kpool-layout" executable="{Tool:cmake}" workingDirectory="{Workspace}" showOutput="false">
+            <argument value="-DGIT_EXECUTABLE:FILEPATH={Tool:git}"/>
+            <argument value="-DSOURCE_ROOT:PATH={Workspace}"/>
+            <argument value="-DPATCH_FILE:FILEPATH={Workspace}\.buildengine\patches\bcc64x-complete-kpool-layout.patch"/>
+            <argument value="-P"/>
+            <argument value="{BuildFileDir}\cmake\packages\ApplyIdempotentSourcePatch.cmake"/>
+         </execute>
       </source>
       <build testsAffectBuild="false">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
