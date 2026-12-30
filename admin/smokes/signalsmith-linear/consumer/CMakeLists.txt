@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.31)
+project(buildengine_signalsmith_linear_consumer LANGUAGES CXX)
+if(NOT DEFINED SIGNALSMITH_LINEAR_PACKAGE_ROOT)
+   message(FATAL_ERROR "SIGNALSMITH_LINEAR_PACKAGE_ROOT required")
+endif()
+add_executable(signalsmith-linear-consumer main.cpp)
+target_compile_features(signalsmith-linear-consumer PRIVATE cxx_std_23)
+target_include_directories(signalsmith-linear-consumer PRIVATE "${SIGNALSMITH_LINEAR_PACKAGE_ROOT}/include")
