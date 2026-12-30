@@ -22665,6 +22665,75 @@
          <argument value="-DGGML_PACKAGE_ROOT:PATH={DependencyRoot:ggml}"/>
       </smoke>
    </library>
+
+   <library id="srt" version="1.5.4" category="multimedia" timestamp="2026-12-30T06:00:00Z">
+      <dependency library="openssl" version="3.5.10"/>
+      <metadata artifactType="shared" name="srt" supplier="Haivision and contributors" homepage="https://github.com/Haivision/srt" description="Secure Reliable Transport for live audio and video streams." licenseSignal="yellow">
+         <license name="Mozilla Public License 2.0" spdx="MPL-2.0" file="licenses\srt\LICENSE"/>
+      </metadata>
+      <security><repository url="https://github.com/Haivision/srt.git" ref="v1.5.4"/></security>
+      <source>
+         <download url="https://github.com/Haivision/srt/archive/refs/tags/v1.5.4.tar.gz" archive="srt-1.5.4.tar.gz"/>
+         <extract format="libarchive" root="srt-1.5.4">
+            <require path="CMakeLists.txt"/>
+            <require path="srtcore\srt.h"/>
+            <require path="LICENSE"/>
+         </extract>
+      </source>
+      <build testsAffectBuild="false">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DENABLE_SHARED:BOOL=ON"/>
+         <argument value="-DENABLE_STATIC:BOOL=OFF"/>
+         <argument value="-DENABLE_APPS:BOOL=OFF"/>
+         <argument value="-DENABLE_TESTING:BOOL=OFF"/>
+         <argument value="-DENABLE_UNITTESTS:BOOL=OFF"/>
+         <argument value="-DENABLE_ENCRYPTION:BOOL=ON"/>
+         <argument value="-DUSE_ENCLIB:STRING=openssl-evp"/>
+         <argument value="-DUSE_OPENSSL_PC:BOOL=OFF"/>
+         <argument value="-DOPENSSL_USE_STATIC_LIBS:BOOL=OFF"/>
+         <argument value="-DOPENSSL_ROOT_DIR:PATH={DependencyRoot:openssl}"/>
+         <argument value="-DOPENSSL_INCLUDE_DIR:PATH={DependencyRoot:openssl}\include"/>
+         <argument value="-DOPENSSL_SSL_LIBRARY:FILEPATH={DependencyRoot:openssl}\lib\Win64x\{Configuration}\libssl.lib"/>
+         <argument value="-DOPENSSL_CRYPTO_LIBRARY:FILEPATH={DependencyRoot:openssl}\lib\Win64x\{Configuration}\libcrypto.lib"/>
+         <argument value="-DENABLE_STDCXX_SYNC:BOOL=ON"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/></variant>
+         <install>
+            <perVariant>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libsrt.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libsrt.lib"/>
+            </perVariant>
+            <common>
+               <copy source="{Workspace}\LICENSE" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\srt\LICENSE" overwrite="true"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\srt\srt.h"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\srt\LICENSE"/>
+            </common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" optional="false"/>
+      </publish>
+
+      <smoke id="consumer" scope="package" source="smokes\srt\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="srt-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release;{DependencyRoot:openssl}\bin\Win64x\Release;{ENV:PATH}"/>
+         <argument value="-DSRT_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+      </smoke>
+   </library>
    <library id="shaderc" version="2026.4" category="graphics" timestamp="2026-12-30T20:07:00Z">
       <dependency library="glslang" version="16.7.0"/>
       <dependency library="spirv-tools" version="2026.4"/>
