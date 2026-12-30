@@ -22158,7 +22158,7 @@
       <smoke id="consumer" scope="package" source="smokes\token\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="token-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-Dtoken_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\token"/><argument value="-DCMAKE_MODULE_PATH:PATH={BuildFileDir}\cmake\consumer\modules"/><argument value="-Dnlohmann_json_INCLUDE_DIR:PATH={DependencyRoot:nlohmann-json}\include"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\token\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="token-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-Dtoken_DIR:PATH={ConsumerRoot}\lib\Win64x\{Configuration}\cmake\token"/><argument value="-DCMAKE_MODULE_PATH:PATH={BuildFileDir}\cmake\consumer\modules"/><argument value="-Dnlohmann_json_INCLUDE_DIR:PATH={DependencyRoot:nlohmann-json}\include"/><argument value="-DBUILDENGINE_CONFIGURATION:STRING={Configuration}"/></smoke>
    </library>
-   <library id="pocketfft" version="2026.04.10" category="audio" timestamp="2026-12-30T02:10:24Z">
+   <library id="pocketfft" version="2026.04.10" category="audio" timestamp="2026-12-30T02:15:34Z">
       <metadata artifactType="interface" name="pocketfft" supplier="Martin Reinecke and contributors" homepage="https://github.com/mreineck/pocketfft" description="Header-only multidimensional FFT for native VideoDubbing audio analysis; Gentoo snapshot version 2026.04.10; pinned original upstream source." licenseSignal="green">
          <license name="BSD-3-Clause License" spdx="BSD-3-Clause" file="licenses\pocketfft\LICENSE.md"/>
       </metadata>
@@ -22185,7 +22185,7 @@
          <argument value="-DPOCKETFFT_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="signalsmith-linear" version="0.6.6" category="audio" timestamp="2026-12-30T02:09:16Z">
+   <library id="signalsmith-linear" version="0.6.6" category="audio" timestamp="2026-12-30T02:15:34Z">
       <metadata artifactType="interface" name="signalsmith-linear" supplier="Signalsmith Audio contributors" homepage="https://github.com/Signalsmith-Audio/linear" description="Pinned native Signalsmith FFT/STFT header dependency used by Signalsmith Stretch." licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\signalsmith-linear\LICENSE.txt"/>
       </metadata>
@@ -22214,7 +22214,7 @@
          <argument value="-DSIGNALSMITH_LINEAR_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="signalsmith-stretch" version="1.4.0" category="audio" timestamp="2026-12-30T02:09:16Z">
+   <library id="signalsmith-stretch" version="1.4.0" category="audio" timestamp="2026-12-30T02:15:34Z">
       <dependency library="signalsmith-linear" version="0.6.6"/>
       <metadata artifactType="interface" name="signalsmith-stretch" supplier="Signalsmith Audio contributors" homepage="https://github.com/Signalsmith-Audio/signalsmith-stretch" description="Header-only pitch-preserving native audio time stretching; pinned upstream tree; requires Signalsmith Linear 0.6.6." licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\signalsmith-stretch\LICENSE.txt"/>
@@ -22243,7 +22243,7 @@
          <argument value="-DSIGNALSMITH_LINEAR_PACKAGE_ROOT:PATH={DependencyRoot:signalsmith-linear}"/>
       </smoke>
    </library>
-   <library id="libsamplerate" version="0.2.2" category="audio" timestamp="2026-12-30T01:47:00Z">
+   <library id="libsamplerate" version="0.2.2" category="audio" timestamp="2026-12-30T02:15:34Z">
       <metadata artifactType="shared" name="libsamplerate" supplier="libsamplerate contributors" homepage="https://github.com/libsndfile/libsamplerate" description="Native sample-rate conversion for VideoDubbing PCM alignment; no optional example or test codecs." licenseSignal="green">
          <license name="BSD-2-Clause License" spdx="BSD-2-Clause" file="licenses\libsamplerate\COPYING"/>
       </metadata>
@@ -22266,6 +22266,7 @@
          <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
          <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
          <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_POLICY_VERSION_MINIMUM:STRING=3.5"/>
          <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
          <argument value="-DLIBSAMPLERATE_EXAMPLES:BOOL=OFF"/>
          <argument value="-DLIBSAMPLERATE_INSTALL:BOOL=ON"/>
@@ -22302,7 +22303,7 @@
          <argument value="-DLIBSAMPLERATE_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="libsndfile" version="1.2.2" category="audio" timestamp="2026-12-30T01:47:00Z">
+   <library id="libsndfile" version="1.2.2" category="audio" timestamp="2026-12-30T02:15:34Z">
       <metadata artifactType="shared" name="libsndfile" supplier="libsndfile contributors" homepage="https://github.com/libsndfile/libsndfile" description="Native PCM/WAV audio read-write basis; optional Xiph and MPEG codecs deliberately disabled pending separately pinned licenses and dependencies." licenseSignal="yellow">
          <license name="LGPL-2.1-or-later License" spdx="LGPL-2.1-or-later" file="licenses\libsndfile\COPYING"/>
       </metadata>
@@ -22325,12 +22326,12 @@
          <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
          <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
          <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_POLICY_VERSION_MINIMUM:STRING=3.5"/>
          <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
          <argument value="-DBUILD_PROGRAMS:BOOL=OFF"/>
          <argument value="-DBUILD_EXAMPLES:BOOL=OFF"/>
          <argument value="-DBUILD_TESTING:BOOL=OFF"/>
-         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
-         <argument value="-DENABLE_EXTERNAL_LIBS:BOOL=OFF"/>
+                  <argument value="-DENABLE_EXTERNAL_LIBS:BOOL=OFF"/>
          <argument value="-DENABLE_MPEG:BOOL=OFF"/>
          <argument value="-DENABLE_CPACK:BOOL=OFF"/>
          <argument value="-DENABLE_PACKAGE_CONFIG:BOOL=ON"/>
@@ -22365,7 +22366,7 @@
          <argument value="-DLIBSNDFILE_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="ggml" version="1.3.0" category="ai" timestamp="2026-12-30T01:49:00Z">
+   <library id="ggml" version="1.3.0" category="ai" timestamp="2026-12-30T02:15:34Z">
       <metadata artifactType="shared" name="ggml" supplier="ggml.org contributors" homepage="https://github.com/ggml-org/ggml" description="Native CPU-only tensor inference base, isolated from the embedded ggml revisions in whisper.cpp and llama.cpp; Vulkan requires separately verified shader tools." licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\ggml\LICENSE"/>
       </metadata>
