@@ -22438,7 +22438,7 @@
          <argument value="-DGGML_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
       </smoke>
    </library>
-   <library id="llama.cpp" version="1.2.0" category="ai" timestamp="2026-12-30T03:22:08Z">
+   <library id="llama.cpp" version="1.2.0" category="ai" timestamp="2026-12-30T03:24:43Z">
       <dependency library="ggml" version="1.3.0"/>
       <metadata artifactType="shared" name="llama.cpp" supplier="ggml.org contributors" homepage="https://github.com/ggml-org/llama.cpp" description="Native language model inference using the shared ggml package." licenseSignal="green">
          <license name="MIT License" spdx="MIT" file="licenses\llama.cpp\LICENSE"/>
@@ -22491,7 +22491,7 @@
          <install>
             <perVariant>
                <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
-               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\llama.dll"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\libllama.dll"/>
                <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}\libllama.lib"/>
             </perVariant>
             <common>
