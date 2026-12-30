@@ -1,6 +1,6 @@
 """FFmpeg 8.1.x native Windows GNU Make configuration bridge.
 
-Keep the upstream configure/Makefiles intact. The Windows-native GNU Make
+Keep the upstream Makefiles intact; apply the version-specific fence fix to the variant copy. The Windows-native GNU Make
 provided by managed Strawberry Perl needs an in-tree, per-variant source copy
 to avoid MSYS absolute source paths in GNU Make dependency files.
 """
@@ -85,6 +85,29 @@ def configure(args):
     shutil.copytree(source, variant_source, ignore=shutil.ignore_patterns(".buildengine"))
     support = variant_source / ".buildengine"
     support.mkdir()
+    # FFmpeg 8.1.4 derives atomics_native from the Windows MemoryBarrier
+    # link probe, even when native C11 stdatomic is available. Reuse the
+    # established OpenSSL BCC64X fence compatibility, without faking a probe.
+    fence = (
+        "#if defined(__BORLANDC__) && defined(__clang__) && !defined(MemoryBarrier)\n"
+        "# define MemoryBarrier() __atomic_thread_fence(__ATOMIC_SEQ_CST)\n"
+        "#endif\n"
+    )
+    (support / "bcc64x-memory-barrier.h").write_text(
+        "#include <windows.h>\n" + fence, encoding="utf-8", newline="\n")
+    for path, original, replacement in (
+        (variant_source / "configure",
+         'check_builtin MemoryBarrier windows.h "MemoryBarrier()"',
+         'check_builtin MemoryBarrier bcc64x-memory-barrier.h "MemoryBarrier()" -I.buildengine'),
+        (variant_source / "compat/atomics/win32/stdatomic.h",
+         "#include <windows.h>\n", "#include <windows.h>\n" + fence),
+    ):
+        contents = path.read_text(encoding="utf-8")
+        if contents.count(original) != 1:
+            raise RuntimeError(f"Unexpected FFmpeg 8.1.4 compatibility anchor: {path}")
+        path.write_text(contents.replace(original, replacement, 1),
+                        encoding="utf-8", newline="\n")
+
     pcdir = support / "pkgconfig"
     pcdir.mkdir()
     (support / "tmp").mkdir()
@@ -196,10 +219,7 @@ def configure(args):
                        ("nasm", args.nasm), ("windres", args.windres)):
         write_script(support / name, [f'exec {shell_path(path)} "$@"'])
 
-    # Probe the exact compiler, native make and assembler before configuring.
-    for tool, option in ((bcc, "--version"), (args.make, "--version"),
-                         (args.nasm, "-v"), (args.dlltool, "--version")):
-        subprocess.run([str(tool), option], check=True)
+    # BuildEngine centrally validates the managed tools; do not repeat banners.
 
     cfg = args.configuration
     libdir = package / "lib" / "Win64x" / cfg
@@ -240,8 +260,13 @@ def configure(args):
                    cwd=variant_source, check=True)
     env = os.environ.copy()
     env["TMPDIR"] = ".buildengine/tmp"
-    subprocess.run([str(bash), "./configure", *options], cwd=variant_source,
-                   env=env, check=True)
+    result = subprocess.run([str(bash), "./configure", *options], cwd=variant_source,
+                            env=env, check=False)
+    if result.returncode:
+        config_log = variant_source / "ffbuild/config.log"
+        if config_log.is_file():
+            print(config_log.read_text(encoding="utf-8", errors="replace"), flush=True)
+        result.check_returncode()
 
     macros = (variant_source / "config.h").read_text(encoding="utf-8") + "\n"
     macros += (variant_source / "config_components.h").read_text(encoding="utf-8")
