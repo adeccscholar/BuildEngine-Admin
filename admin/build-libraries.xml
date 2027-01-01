@@ -23111,7 +23111,6 @@
          <tree source="include" target="include" optional="false"/>
          <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/>
          <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll" optional="false"/>
-         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake"/>
       </publish>
 
       <smoke id="consumer" scope="package" source="smokes\qwentts.cpp\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="qwen-consumer.exe">
