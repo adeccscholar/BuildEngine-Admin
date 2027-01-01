@@ -23190,17 +23190,17 @@
          <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe" optional="false"/>
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
-      <smoke id="consumer-release" scope="package" source="smokes\${id}\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="utf8proc-consumer.exe">
+      <smoke id="consumer-release" scope="package" source="smokes\utf8proc\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="utf8proc-consumer.exe">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
-         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\${c};{ENV:PATH}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release;{ENV:PATH}"/>
          <argument value="-DUTF8PROC_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
          <argument value="-DBUILDENGINE_CONFIGURATION:STRING=Release"/>
       </smoke>
-      <smoke id="consumer-debug" scope="package" source="smokes\${id}\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="utf8proc-consumer.exe">
+      <smoke id="consumer-debug" scope="package" source="smokes\utf8proc\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="utf8proc-consumer.exe">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
-         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\${c};{ENV:PATH}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Debug;{ENV:PATH}"/>
          <argument value="-DUTF8PROC_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
          <argument value="-DBUILDENGINE_CONFIGURATION:STRING=Debug"/>
       </smoke>
@@ -23258,19 +23258,17 @@
          <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe" optional="false"/>
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
-      <smoke id="consumer-release" scope="package" source="smokes\${id}\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="protobuf-consumer.exe">
+      <smoke id="consumer-release" scope="package" source="smokes\protobuf\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="protobuf-consumer.exe">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
-         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\${c};{ENV:PATH}"/>
          <argument value="-DPROTOBUF_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
          <argument value="-DBUILDENGINE_CONFIGURATION:STRING=Release"/>
          <argument value="-DABSEIL_PACKAGE_ROOT:PATH={DependencyRoot:abseil}"/>
          <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration};{DependencyRoot:abseil}\bin\Win64x\{Configuration};{ENV:PATH}"/>
       </smoke>
-      <smoke id="consumer-debug" scope="package" source="smokes\${id}\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="protobuf-consumer.exe">
+      <smoke id="consumer-debug" scope="package" source="smokes\protobuf\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="protobuf-consumer.exe">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
-         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\${c};{ENV:PATH}"/>
          <argument value="-DPROTOBUF_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
          <argument value="-DBUILDENGINE_CONFIGURATION:STRING=Debug"/>
          <argument value="-DABSEIL_PACKAGE_ROOT:PATH={DependencyRoot:abseil}"/>
@@ -23326,17 +23324,17 @@
          <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe" optional="false"/>
          <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
       </publish>
-      <smoke id="consumer-release" scope="package" source="smokes\${id}\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="flatbuffers-consumer.exe">
+      <smoke id="consumer-release" scope="package" source="smokes\flatbuffers\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="flatbuffers-consumer.exe">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
-         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\${c};{ENV:PATH}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Release;{ENV:PATH}"/>
          <argument value="-DFLATBUFFERS_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
          <argument value="-DBUILDENGINE_CONFIGURATION:STRING=Release"/>
       </smoke>
-      <smoke id="consumer-debug" scope="package" source="smokes\${id}\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="flatbuffers-consumer.exe">
+      <smoke id="consumer-debug" scope="package" source="smokes\flatbuffers\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="flatbuffers-consumer.exe">
          <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
          <environment name="CB_BDS" value="{BDS}"/>
-         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\${c};{ENV:PATH}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Debug;{ENV:PATH}"/>
          <argument value="-DFLATBUFFERS_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
          <argument value="-DBUILDENGINE_CONFIGURATION:STRING=Debug"/>
       </smoke>
