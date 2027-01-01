@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.25)
+project(utf8proc_consumer LANGUAGES C)
+find_package(utf8proc CONFIG REQUIRED PATHS "${UTF8PROC_ROOT}/lib/Win64x/${BUILDENGINE_CONFIGURATION}/cmake/utf8proc" NO_DEFAULT_PATH)
+add_executable(utf8proc-consumer main.c)
+target_link_libraries(utf8proc-consumer PRIVATE utf8proc::utf8proc)
