@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.25)
+project(flatbuffers_consumer LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 23)
+find_library(FLATBUFFERS_IMPORT NAMES libflatbuffers flatbuffers PATHS "${FLATBUFFERS_PACKAGE_ROOT}/lib/Win64x/${BUILDENGINE_CONFIGURATION}" NO_DEFAULT_PATH REQUIRED)
+add_executable(flatbuffers-consumer main.cpp)
+target_include_directories(flatbuffers-consumer PRIVATE "${FLATBUFFERS_PACKAGE_ROOT}/include")
+target_link_libraries(flatbuffers-consumer PRIVATE "${FLATBUFFERS_IMPORT}")
