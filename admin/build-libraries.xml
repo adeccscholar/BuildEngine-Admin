@@ -23148,4 +23148,197 @@
       <smoke id="consumer" scope="package" source="smokes\safeint\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="safeint-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/></smoke>
       <smoke id="consumer" scope="package" source="smokes\safeint\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="safeint-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/></smoke>
    </library>
+
+   <library id="utf8proc" version="2.12.0" category="data" timestamp="2027-01-01T22:00:00Z">
+      <metadata name="utf8proc" supplier="JuliaStrings contributors" homepage="https://github.com/JuliaStrings/utf8proc" description="UTF-8 processing, Unicode normalization and case folding; shared native C library." licenseSignal="yellow">
+         <license name="MIT and Unicode terms" spdx="MIT" file="licenses\utf8proc\LICENSE.md"/>
+      </metadata>
+      <security><repository url="https://github.com/JuliaStrings/utf8proc.git" ref="v2.12.0"/></security>
+      <source>
+         <download url="https://github.com/JuliaStrings/utf8proc/archive/refs/tags/v2.12.0.tar.gz" archive="utf8proc-2.12.0.tar.gz" sha256="f564011d38b2888d583d510b08e69ffa15aa117155db1b9b49ef1dfe1fa25111"/>
+         <extract format="libarchive" root="utf8proc-2.12.0"><require path="CMakeLists.txt"/><require path="utf8proc.c"/><require path="utf8proc.h"/><require path="LICENSE.md"/></extract>
+      </source>
+      <build>
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DUTF8PROC_INSTALL:BOOL=ON"/>
+         <argument value="-DUTF8PROC_ENABLE_TESTING:BOOL=OFF"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/></variant>
+         <install>
+            <perVariant>
+               <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}" kind="directory"/>
+               <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}" kind="directory"/>
+            </perVariant>
+            <common><copy source="{Workspace}\LICENSE.md" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\utf8proc\LICENSE.md" overwrite="true"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\utf8proc.h"/><require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\utf8proc\LICENSE.md"/></common>
+         </install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe" optional="false"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
+      </publish>
+      <smoke id="consumer-release" scope="package" source="smokes\${id}\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="utf8proc-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\${c};{ENV:PATH}"/>
+         <argument value="-DUTF8PROC_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DBUILDENGINE_CONFIGURATION:STRING=Release"/>
+      </smoke>
+      <smoke id="consumer-debug" scope="package" source="smokes\${id}\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="utf8proc-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\${c};{ENV:PATH}"/>
+         <argument value="-DUTF8PROC_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DBUILDENGINE_CONFIGURATION:STRING=Debug"/>
+      </smoke>
+   </library>
+
+   <library id="protobuf" version="37.0" category="data" timestamp="2027-01-01T22:00:00Z">
+      <dependency library="abseil" version="20260817.0"/>
+      <metadata name="protobuf" supplier="Google" homepage="https://github.com/protocolbuffers/protobuf" description="Protocol Buffers C++ runtime, compiler and generated-message support; shared native binaries." licenseSignal="green"><license name="BSD-3-Clause" spdx="BSD-3-Clause" file="licenses\protobuf\LICENSE"/></metadata>
+      <security><repository url="https://github.com/protocolbuffers/protobuf.git" ref="v37.0"/></security>
+      <source>
+         <download url="https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protobuf-37.0.zip" archive="protobuf-37.0.zip" sha256="8d4bc3e917d6a11ffe29a59d6e36a25d1b85326efa6006c64181c4bb89005fd5"/>
+         <extract format="zip" root="protobuf-37.0"><require path="CMakeLists.txt"/><require path="src\google\protobuf\message.h"/><require path="LICENSE"/></extract>
+      </source>
+      <build>
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-Dprotobuf_INSTALL:BOOL=ON"/>
+         <argument value="-Dprotobuf_BUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-Dprotobuf_BUILD_TESTS:BOOL=OFF"/>
+         <argument value="-Dprotobuf_BUILD_CONFORMANCE:BOOL=OFF"/>
+         <argument value="-Dprotobuf_BUILD_EXAMPLES:BOOL=OFF"/>
+         <argument value="-Dprotobuf_BUILD_PROTOBUF_BINARIES:BOOL=ON"/>
+         <argument value="-Dprotobuf_BUILD_PROTOC_BINARIES:BOOL=ON"/>
+         <argument value="-Dprotobuf_BUILD_LIBPROTOBUF:BOOL=ON"/>
+         <argument value="-Dprotobuf_WITH_ZLIB:BOOL=OFF"/>
+         <argument value="-Dprotobuf_LOCAL_DEPENDENCIES_ONLY:BOOL=ON"/>
+         <argument value="-Dprotobuf_FORCE_FETCH_DEPENDENCIES:BOOL=OFF"/>
+         <argument value="-Dabsl_DIR:PATH={DependencyRoot:abseil}\lib\Win64x\{Configuration}\cmake\absl"/>
+         <argument value="-DCMAKE_PREFIX_PATH:PATH={DependencyRoot:abseil}"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/></variant>
+         <install><perVariant>
+            <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+            <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}" kind="directory"/>
+            <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\protoc.exe"/>
+         </perVariant><common>
+            <copy source="{Workspace}\LICENSE" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\protobuf\LICENSE" overwrite="true"/>
+            <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\google\protobuf\message.h"/>
+            <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\protobuf\LICENSE"/>
+         </common></install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe" optional="false"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
+      </publish>
+      <smoke id="consumer-release" scope="package" source="smokes\${id}\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="protobuf-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\${c};{ENV:PATH}"/>
+         <argument value="-DPROTOBUF_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DBUILDENGINE_CONFIGURATION:STRING=Release"/>
+         <argument value="-DABSEIL_PACKAGE_ROOT:PATH={DependencyRoot:abseil}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration};{DependencyRoot:abseil}\bin\Win64x\{Configuration};{ENV:PATH}"/>
+      </smoke>
+      <smoke id="consumer-debug" scope="package" source="smokes\${id}\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="protobuf-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\${c};{ENV:PATH}"/>
+         <argument value="-DPROTOBUF_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DBUILDENGINE_CONFIGURATION:STRING=Debug"/>
+         <argument value="-DABSEIL_PACKAGE_ROOT:PATH={DependencyRoot:abseil}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration};{DependencyRoot:abseil}\bin\Win64x\{Configuration};{ENV:PATH}"/>
+      </smoke>
+   </library>
+
+   <library id="flatbuffers" version="26.12.11" category="data" timestamp="2027-01-01T22:00:00Z">
+      <metadata name="flatbuffers" supplier="Google" homepage="https://github.com/google/flatbuffers" description="FlatBuffers native shared serialization library and flatc schema compiler." licenseSignal="green"><license name="Apache-2.0" spdx="Apache-2.0" file="licenses\flatbuffers\LICENSE"/></metadata>
+      <security><repository url="https://github.com/google/flatbuffers.git" ref="v26.12.11"/></security>
+      <source>
+         <download url="https://github.com/google/flatbuffers/archive/refs/tags/v26.12.11.tar.gz" archive="flatbuffers-26.12.11.tar.gz" sha256="e08a67d118193cde575ad720f8c153984cfa2309971343cf7196612e689cb301"/>
+         <extract format="libarchive" root="flatbuffers-26.12.11"><require path="CMakeLists.txt"/><require path="include\flatbuffers\flatbuffers.h"/><require path="LICENSE"/></extract>
+      </source>
+      <build>
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <argument value="-G"/><argument value="Ninja"/>
+         <argument value="-DCMAKE_TOOLCHAIN_FILE:FILEPATH={BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake"/>
+         <argument value="-DCMAKE_MAKE_PROGRAM:FILEPATH={Tool:ninja}"/>
+         <argument value="-DCMAKE_INSTALL_PREFIX:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DCMAKE_INSTALL_INCLUDEDIR:STRING=include"/>
+         <argument value="-DCMAKE_INSTALL_LIBDIR:STRING=lib/Win64x/{Configuration}"/>
+         <argument value="-DCMAKE_INSTALL_BINDIR:STRING=bin/Win64x/{Configuration}"/>
+         <argument value="-DBUILD_SHARED_LIBS:BOOL=ON"/>
+         <argument value="-DFLATBUFFERS_INSTALL:BOOL=ON"/>
+         <argument value="-DFLATBUFFERS_BUILD_TESTS:BOOL=OFF"/>
+         <argument value="-DFLATBUFFERS_BUILD_FLATLIB:BOOL=OFF"/>
+         <argument value="-DFLATBUFFERS_BUILD_SHAREDLIB:BOOL=ON"/>
+         <argument value="-DFLATBUFFERS_BUILD_FLATC:BOOL=ON"/>
+         <argument value="-DFLATBUFFERS_STATIC_FLATC:BOOL=OFF"/>
+         <argument value="-DFLATBUFFERS_BUILD_FLATHASH:BOOL=OFF"/>
+         <argument value="-DFLATBUFFERS_BUILD_BENCHMARKS:BOOL=OFF"/>
+         <argument value="-DFLATBUFFERS_BUILD_GRPCTEST:BOOL=OFF"/>
+         <argument value="-DFLATBUFFERS_CPP_STD:STRING=23"/>
+         <cmake mode="configure" executable="{Tool:cmake}" source="{Workspace}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <cmake mode="build" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+         <variant name="Release"><argument value="-DCMAKE_BUILD_TYPE:STRING=Release"/></variant>
+         <variant name="Debug"><argument value="-DCMAKE_BUILD_TYPE:STRING=Debug"/></variant>
+         <install><perVariant>
+            <cmake mode="install" executable="{Tool:cmake}" build="{BuildRoot}\packages\{LibraryId}\{LibraryVersion}\{Configuration}"/>
+            <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\lib\Win64x\{Configuration}" kind="directory"/>
+            <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\{Configuration}\flatc.exe"/>
+         </perVariant><common>
+            <copy source="{Workspace}\LICENSE" target="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\flatbuffers\LICENSE" overwrite="true"/>
+            <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\include\flatbuffers\flatbuffers.h"/>
+            <require path="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\licenses\flatbuffers\LICENSE"/>
+         </common></install>
+      </build>
+      <publish root="Win64x" configuration="Release" consumer="{BuildFileDir}\cmake\consumer">
+         <tree source="include" target="include" optional="false"/>
+         <files source="lib\Win64x\{Configuration}" target="lib" extensions=".lib" optional="false"/>
+         <files source="bin\Win64x\{Configuration}" target="bin" extensions=".dll;.exe" optional="false"/>
+         <cmake source="lib\Win64x\{Configuration}\cmake" target="lib\cmake" optional="true"/>
+      </publish>
+      <smoke id="consumer-release" scope="package" source="smokes\${id}\consumer" configuration="Release" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="flatbuffers-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\${c};{ENV:PATH}"/>
+         <argument value="-DFLATBUFFERS_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DBUILDENGINE_CONFIGURATION:STRING=Release"/>
+      </smoke>
+      <smoke id="consumer-debug" scope="package" source="smokes\${id}\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="flatbuffers-consumer.exe">
+         <environment name="CB_BCC64X" value="{Tool:bcc64x}"/>
+         <environment name="CB_BDS" value="{BDS}"/>
+         <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\${c};{ENV:PATH}"/>
+         <argument value="-DFLATBUFFERS_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
+         <argument value="-DBUILDENGINE_CONFIGURATION:STRING=Debug"/>
+      </smoke>
+   </library>
 </buildLibraries>
