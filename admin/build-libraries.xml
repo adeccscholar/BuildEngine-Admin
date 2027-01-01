@@ -23149,7 +23149,7 @@
       <smoke id="consumer" scope="package" source="smokes\safeint\consumer" configuration="Debug" cmake="{Tool:cmake}" ninja="{Tool:ninja}" toolchain="{BuildFileDir}\cmake\toolchains\bcc64x-buildengine-cxx.cmake" executable="safeint-consumer.exe"><environment name="CB_BCC64X" value="{Tool:bcc64x}"/><environment name="CB_BDS" value="{BDS}"/><argument value="-DBUILDENGINE_PACKAGE_ROOT:PATH={ConsumerRoot}"/></smoke>
    </library>
 
-   <library id="utf8proc" version="2.12.0" category="data" timestamp="2027-01-01T22:00:00Z">
+   <library id="utf8proc" version="2.12.0" category="data" timestamp="2027-01-01T21:00:31Z">
       <metadata name="utf8proc" supplier="JuliaStrings contributors" homepage="https://github.com/JuliaStrings/utf8proc" description="UTF-8 processing, Unicode normalization and case folding; shared native C library." licenseSignal="yellow">
          <license name="MIT and Unicode terms" spdx="MIT" file="licenses\utf8proc\LICENSE.md"/>
       </metadata>
@@ -23206,7 +23206,7 @@
       </smoke>
    </library>
 
-   <library id="protobuf" version="37.0" category="data" timestamp="2027-01-01T22:00:00Z">
+   <library id="protobuf" version="37.0" category="data" timestamp="2027-01-01T21:00:31Z">
       <dependency library="abseil" version="20260817.0"/>
       <metadata name="protobuf" supplier="Google" homepage="https://github.com/protocolbuffers/protobuf" description="Protocol Buffers C++ runtime, compiler and generated-message support; shared native binaries." licenseSignal="green"><license name="BSD-3-Clause" spdx="BSD-3-Clause" file="licenses\protobuf\LICENSE"/></metadata>
       <security><repository url="https://github.com/protocolbuffers/protobuf.git" ref="v37.0"/></security>
@@ -23276,7 +23276,7 @@
       </smoke>
    </library>
 
-   <library id="flatbuffers" version="26.12.11" category="data" timestamp="2027-01-01T22:00:00Z">
+   <library id="flatbuffers" version="26.12.11" category="data" timestamp="2027-01-01T21:00:31Z">
       <metadata name="flatbuffers" supplier="Google" homepage="https://github.com/google/flatbuffers" description="FlatBuffers native shared serialization library and flatc schema compiler." licenseSignal="green"><license name="Apache-2.0" spdx="Apache-2.0" file="licenses\flatbuffers\LICENSE"/></metadata>
       <security><repository url="https://github.com/google/flatbuffers.git" ref="v26.12.11"/></security>
       <source>
