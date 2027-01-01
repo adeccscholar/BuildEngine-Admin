@@ -23126,7 +23126,7 @@
          <environment name="CB_BDS" value="{BDS}"/>
          <environment name="PATH" value="{InstallRoot}\packages\{LibraryId}\{LibraryVersion}\bin\Win64x\Debug;{DependencyRoot:ggml}\bin\Win64x\Debug;{DependencyRoot:shaderc}\bin\Win64x\Debug;{DependencyRoot:glslang}\bin\Win64x\Debug;{DependencyRoot:spirv-tools}\bin\Win64x\Debug;{DependencyRoot:vulkan-loader}\bin\Win64x\Debug;{ENV:PATH}"/>
          <argument value="-DQWEN_PACKAGE_ROOT:PATH={InstallRoot}\packages\{LibraryId}\{LibraryVersion}"/>
-         <argument value="-DQWEN_CONFIGURATION:STRING=Release"/>
+         <argument value="-DQWEN_CONFIGURATION:STRING=Debug"/>
          <argument value="-DGGML_PACKAGE_ROOT:PATH={DependencyRoot:ggml}"/>
       </smoke>
    </library>
