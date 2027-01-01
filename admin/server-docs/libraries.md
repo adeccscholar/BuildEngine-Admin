@@ -2,6 +2,8 @@
 
 [TOC|Content]
 
+**Declared XML catalog (1 January 2027): 138 distinct library IDs, 192 version records, 139 non-superseded version records.** qwentts.cpp is registered; ONNX Runtime and sherpa-onnx remain planned. Counts are declarations, not native-build outcomes.
+
 **Declared XML catalog after FFmpeg registration (30 December 2026): 137 distinct library IDs, 191 version records, 138 non-superseded version records.** These are registration counts, not native-build outcomes.
 
 **Historical library catalog (10 December 2026): 126 distinct library IDs and 175 versioned integrations, including 36 retained superseded versions.** Source: `admin/build-libraries.xml` (schema 17). The version totals cover all retained historical versions; a successor is not counted as a new distinct library.

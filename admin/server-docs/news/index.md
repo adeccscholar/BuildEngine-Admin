@@ -8,6 +8,10 @@ A chronological engineering account of BuildEngine's growth from an August BCC64
 
 ## Timeline (newest first)
 
+- **[2027-01-01 — From VideoDubb to a reusable native AI platform](/news/2027-01-01/)**
+
+- **[2026-12-31 — Local knowledge, multilingual production and reusable inference](/news/2026-12-31/)**
+
 - **[2026-12-30 — VideoDubb: native AI inference, audio processing and live translation](/news/2026-12-30/)**
 
 - **[2026-12-29 — BuildEngine Server and Package Manager: verified installation and application deployment](/news/2026-12-29/)**
