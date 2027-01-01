@@ -5,3 +5,8 @@ find_library(FLATBUFFERS_IMPORT NAMES libflatbuffers flatbuffers PATHS "${FLATBU
 add_executable(flatbuffers-consumer main.cpp)
 target_include_directories(flatbuffers-consumer PRIVATE "${FLATBUFFERS_PACKAGE_ROOT}/include")
 target_link_libraries(flatbuffers-consumer PRIVATE "${FLATBUFFERS_IMPORT}")
+execute_process(COMMAND "${FLATBUFFERS_PACKAGE_ROOT}/bin/Win64x/${BUILDENGINE_CONFIGURATION}/flatc.exe" --version
+   RESULT_VARIABLE _flatc_result OUTPUT_VARIABLE _flatc_version ERROR_VARIABLE _flatc_error)
+if(NOT _flatc_result STREQUAL "0")
+   message(FATAL_ERROR "Installed flatc failed to execute: ${_flatc_error}")
+endif()
