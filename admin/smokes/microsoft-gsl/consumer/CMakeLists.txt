@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.31)
+project(microsoft-gsl_consumer LANGUAGES CXX)
+add_executable(microsoft-gsl-consumer main.cpp)
+target_compile_features(microsoft-gsl-consumer PRIVATE cxx_std_23)
+target_include_directories(microsoft-gsl-consumer PRIVATE "${BUILDENGINE_PACKAGE_ROOT}/include")

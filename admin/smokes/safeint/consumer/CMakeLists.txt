@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.31)
+project(safeint_consumer LANGUAGES CXX)
+add_executable(safeint-consumer main.cpp)
+target_compile_features(safeint-consumer PRIVATE cxx_std_23)
+target_include_directories(safeint-consumer PRIVATE "${BUILDENGINE_PACKAGE_ROOT}/include")
