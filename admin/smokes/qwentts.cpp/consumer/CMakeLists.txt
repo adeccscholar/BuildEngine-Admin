@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.31)
+project(qwen_consumer LANGUAGES CXX)
+add_executable(qwen-consumer main.cpp)
+target_compile_features(qwen-consumer PRIVATE cxx_std_23)
+target_include_directories(qwen-consumer PRIVATE "${QWEN_PACKAGE_ROOT}/include")
+target_link_libraries(qwen-consumer PRIVATE "${QWEN_PACKAGE_ROOT}/lib/Win64x/${CMAKE_BUILD_TYPE}/libqwen.lib")
