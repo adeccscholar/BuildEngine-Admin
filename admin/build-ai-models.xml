@@ -49,4 +49,34 @@
    <model id="speaker-diarization" project="VideoDubb" task="diarization" format="undecided" license="unconfirmed" download="blocked" runtime="blocked">
       <note>Candidate sherpa-onnx not present in current library catalog. No model selected.</note>
    </model>
+   <model id="qwen3-tts-0.6b-base-q8-0" project="VideoDubb" task="tts" format="GGUF" license="Apache-2.0" download="eligible" runtime="blocked">
+      <source repository="Serveurperso/Qwen3-TTS-GGUF" revision="b7ee2e8c7459c3bea99da23e3d178125a7d1713c"/>
+      <artifact path="qwen-talker-0.6b-base-Q8_0.gguf" url="https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-talker-0.6b-base-Q8_0.gguf" sha256="d54dbaf10591421fa764ed630d764efa717ae40cd959bd48c66d4eb1af226426"/>
+      <note>Publisher SHA256 from file page; pinned repository head from history. Local verification required. Native ABI and tensor name qualification pending. Requires qwen3-tts-tokenizer-q8-0.</note>
+   </model>
+   <model id="qwen3-tts-0.6b-customvoice-q8-0" project="VideoDubb" task="tts" format="GGUF" license="Apache-2.0" download="eligible" runtime="blocked">
+      <source repository="Serveurperso/Qwen3-TTS-GGUF" revision="b7ee2e8c7459c3bea99da23e3d178125a7d1713c"/>
+      <artifact path="qwen-talker-0.6b-customvoice-Q8_0.gguf" url="https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-talker-0.6b-customvoice-Q8_0.gguf" sha256="4eb38675c736ed6ac72012846ac8d6ef80e5af8bc05726870f0b3a6569588519"/>
+      <note>Publisher SHA256 from file page; pinned repository head from history. Local verification required. Native ABI and tensor name qualification pending. Requires qwen3-tts-tokenizer-q8-0.</note>
+   </model>
+   <model id="qwen3-tts-1.7b-base-q8-0" project="VideoDubb" task="tts" format="GGUF" license="Apache-2.0" download="eligible" runtime="blocked">
+      <source repository="Serveurperso/Qwen3-TTS-GGUF" revision="b7ee2e8c7459c3bea99da23e3d178125a7d1713c"/>
+      <artifact path="qwen-talker-1.7b-base-Q8_0.gguf" url="https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-talker-1.7b-base-Q8_0.gguf" sha256="4b9a33a236908dd9435a42f7a396e38038329d053b704342a6413c08544c4fda"/>
+      <note>Publisher SHA256 from file page; pinned repository head from history. Local verification required. Native ABI and tensor name qualification pending. Requires qwen3-tts-tokenizer-q8-0.</note>
+   </model>
+   <model id="qwen3-tts-1.7b-customvoice-q8-0" project="VideoDubb" task="tts" format="GGUF" license="Apache-2.0" download="eligible" runtime="blocked">
+      <source repository="Serveurperso/Qwen3-TTS-GGUF" revision="b7ee2e8c7459c3bea99da23e3d178125a7d1713c"/>
+      <artifact path="qwen-talker-1.7b-customvoice-Q8_0.gguf" url="https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-talker-1.7b-customvoice-Q8_0.gguf" sha256="cab2cff67a0a557310febe558dc83076b28ed790e491867eb2751759f4cd89fa"/>
+      <note>Publisher SHA256 from file page; pinned repository head from history. Local verification required. Native ABI and tensor name qualification pending. Requires qwen3-tts-tokenizer-q8-0.</note>
+   </model>
+   <model id="qwen3-tts-1.7b-voicedesign-q8-0" project="VideoDubb" task="tts" format="GGUF" license="Apache-2.0" download="eligible" runtime="blocked">
+      <source repository="Serveurperso/Qwen3-TTS-GGUF" revision="b7ee2e8c7459c3bea99da23e3d178125a7d1713c"/>
+      <artifact path="qwen-talker-1.7b-voicedesign-Q8_0.gguf" url="https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-talker-1.7b-voicedesign-Q8_0.gguf" sha256="575610ab1ddcca4dca6bd9a64bcd859d93bbad8764f9cab24e1dbc0c51f62276"/>
+      <note>Publisher SHA256 from file page; pinned repository head from history. Local verification required. Native ABI and tensor name qualification pending. Requires qwen3-tts-tokenizer-q8-0.</note>
+   </model>
+   <model id="qwen3-tts-tokenizer-q8-0" project="VideoDubb" task="tts-codec" format="GGUF" license="Apache-2.0" download="eligible" runtime="blocked">
+      <source repository="Serveurperso/Qwen3-TTS-GGUF" revision="b7ee2e8c7459c3bea99da23e3d178125a7d1713c"/>
+      <artifact path="qwen-tokenizer-12hz-Q8_0.gguf" url="https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-tokenizer-12hz-Q8_0.gguf" sha256="1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"/>
+      <note>Publisher SHA256 from file page; pinned repository head from history. Local verification required. Native ABI and tensor name qualification pending. Shared codec.</note>
+   </model>
 </modelCatalog>
